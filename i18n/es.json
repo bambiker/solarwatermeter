@@ -451,5 +451,9 @@
  "לא יספיק גם אם יישאר דלוק": "no alcanza aunque siga encendida",
  "⏳ {0} – לא יספיק גם אם יישאר דלוק": "⏳ {0} – no alcanza aunque siga encendida",
  "✅ {0} – בלי תוספת": "✅ {0} – nada extra",
- "בלי תוספת": "nada extra"
+ "בלי תוספת": "nada extra",
+ "יספיק בלי להדליק דוד": "alcanza sin la resistencia",
+ "כבר יספיק עם מה שהדוד חימם": "ya alcanza con lo que calentó la resistencia",
+ "צריך שהדוד יישאר דלוק – הדקות ליד השם": "dejar la resistencia encendida – minutos junto al nombre",
+ "צריך להדליק דוד לפני המקלחת – הדקות ליד השם": "encender la resistencia antes de la ducha – minutos junto al nombre"
 }
