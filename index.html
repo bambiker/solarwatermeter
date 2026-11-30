@@ -11,6 +11,7 @@
   gtag('config', 'G-C3D1WL4QBC');
 </script>
 <meta charset="utf-8">
+<script src="i18n.js?v=20261130b"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מתי להדליק את הדוד? מחשבון דוד שמש לפי מזג האוויר | מד דוד שמש</title>
 <meta name="description" content="כמה מקלחות חמות יהיו הערב בדוד השמש? מחשבון חינמי לפי השמש והעננים אצלכם: כמה דקות להדליק את הדוד החשמלי, מתי הכי כדאי להתקלח – ולומד את הדוד והמשפחה שלכם.">
@@ -70,6 +71,8 @@
   }
   body.has-actions { padding-bottom: 88px; }
   main { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+  .lang-row { display: flex; justify-content: flex-end; margin-bottom: -6px; }
+  .lang-pick { font: inherit; font-size: .85rem; border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; background: var(--surface); color: inherit; }
   h1 { font-size: 1.6rem; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
   h1 .logo { width: 44px; height: 44px; }
   .install { margin-inline-start: auto; font-size: .85rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; border-color: var(--sun); color: var(--sun); }
@@ -356,9 +359,24 @@
  "description": "כמה מקלחות חמות יהיו הערב בדוד השמש? מחשבון חינמי לפי השמש והעננים אצלכם: כמה דקות להדליק את הדוד החשמלי, מתי הכי כדאי להתקלח – ולומד את הדוד והמשפחה שלכם."
 }
 </script>
+<link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/">
+<link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/">
+<link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/">
+<link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/">
+<link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/">
+<link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/">
+<link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/">
+<link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/">
+<link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/">
+<link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/">
+<link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/">
+<link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/">
 </head>
 <body data-tab="today">
 <main>
+  <div class="lang-row"><select class="lang-pick" aria-label="שפה · Language"></select></div>
   <h1><img src="logo.png" alt="" class="logo">מד דוד שמש<button type="button" id="install" class="install" hidden>📲 התקנה</button></h1>
   <div id="installHelp" class="card install-help" hidden></div>
   <p class="sub" data-pane="today">האתר בודק כמה שמש הייתה היום, ומכך מסיק לכמה אנשים יספיק דוד השמש.<br>ככל שתשתמשו באתר יותר, הוא יכיר אתכם יותר וידייק את התחזית שלו.<br><a href="faq.html">שאלות ותשובות ❓</a> · <a href="contact.html">צרו קשר ✉️</a></p>
@@ -499,21 +517,21 @@
   const WORLD_BEST = 5.5;
   const indexOf = (kwh) => Math.min(100, Math.round(kwh / WORLD_BEST * 100));
   function rating(score) {
-    if (score >= 55) return { t: 'מחמם מצוין', c: 'good' };
-    if (score >= 40) return { t: 'מחמם טוב', c: 'good' };
-    if (score >= 20) return { t: 'מחמם חלקית', c: 'mid' };
-    if (score >= 5) return { t: 'מחמם מעט', c: 'bad' };
-    return { t: 'כמעט לא מחמם', c: 'bad' };
+    if (score >= 55) return { t: $t`מחמם מצוין`, c: 'good' };
+    if (score >= 40) return { t: $t`מחמם טוב`, c: 'good' };
+    if (score >= 20) return { t: $t`מחמם חלקית`, c: 'mid' };
+    if (score >= 5) return { t: $t`מחמם מעט`, c: 'bad' };
+    return { t: $t`כמעט לא מחמם`, c: 'bad' };
   }
 
   // what the forecast is for, said plainly for someone new ("המיקום שלי" alone reads like a heading)
-  const placeLabel = (l) => (l.geo ? '📍 משתמש במיקום שלך' : '📍 משתמש במיקום: ' + l.name);
+  const placeLabel = (l) => (l.geo ? $t`📍 משתמש במיקום שלך` : $t`📍 משתמש במיקום: ` + l.name);
 
   // ---------- Data ----------
   async function load() {
     if (!loc) return;
     $('place').textContent = placeLabel(loc);
-    $('status').textContent = 'טוען נתונים…';
+    $('status').textContent = $t`טוען נתונים…`;
     $('status').classList.remove('err');
     const url = (tilt, az) => 'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat + '&longitude=' + loc.lon +
       '&hourly=global_tilted_irradiance,shortwave_radiation,cloud_cover,temperature_2m&tilt=' + tilt + '&azimuth=' + az +
@@ -529,7 +547,7 @@
       render(data);
       $('status').textContent = '';
     } catch (e) {
-      $('status').textContent = 'שגיאה בטעינת הנתונים: ' + e.message;
+      $('status').textContent = $t`שגיאה בטעינת הנתונים: ` + e.message;
       $('status').classList.add('err');
     }
   }
@@ -588,7 +606,7 @@
       const daylight = hours.filter(x => x.clear > 20);
       const cloudAvg = daylight.length ? sum(daylight, x => x.cloud ?? 0) / daylight.length : null;
       return {
-        date, hours, label: date === today ? 'היום' : 'אתמול',
+        date, hours, label: date === today ? $t`היום` : $t`אתמול`,
         actual, heat, heatSoFar, clearHeat,
         score: indexOf(heat), scoreSoFar: indexOf(heatSoFar), clearScore: indexOf(clearHeat),
         cloudAvg
@@ -597,9 +615,9 @@
   }
 
   // ---------- Rendering ----------
-  const fmt = (n, d = 1) => n.toLocaleString('he-IL', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmt = (n, d = 1) => n.toLocaleString(window.HWM_LOCALE || 'he-IL', { minimumFractionDigits: d, maximumFractionDigits: d });
   const ltr = (x) => `<span dir="ltr">${x}</span>`;
-  const fmtDate = (s) => new Date(s + 'T12:00:00Z').toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'numeric', timeZone: 'UTC' });
+  const fmtDate = (s) => new Date(s + 'T12:00:00Z').toLocaleDateString(window.HWM_LOCALE || 'he-IL', { weekday: 'long', day: 'numeric', month: 'numeric', timeZone: 'UTC' });
 
   function render(data) {
     renderDays(data);
@@ -624,15 +642,15 @@
 
   // The world-wide number, near the top for those who like a number to compare days and places
   function renderIndex(days) {
-    const t = days.find(d => d.label === 'היום'), y = days.find(d => d.label === 'אתמול');
+    const t = days.find(d => d.label === $t`היום`), y = days.find(d => d.label === $t`אתמול`);
     if (!t) { $('indexCard').innerHTML = ''; return; }
     const r = rating(t.score);
-    $('indexCard').innerHTML = `<section class="card idx">
+    $('indexCard').innerHTML = $t`<section class="card idx">
       <div class="idx-num"><b>${t.score}</b><span>מתוך 100</span></div>
       <div class="idx-main">
         <div class="idx-h"><b>מדד חימום סולארי היום</b><a href="faq.html#index">מה זה?</a></div>
         <div class="bar" role="img" aria-label="${t.score} מתוך 100; ביום בהיר כאן ${t.clearScore}"><i style="width:${t.score}%"></i><b style="inset-inline-start:${Math.min(99, t.clearScore)}%"></b></div>
-        <p class="note">${r.t}${y ? ` · אתמול ${y.score}` : ''} · ביום בהיר כאן ${t.clearScore}${sunAhead(t) ? ' · כולל תחזית לשעות שנותרו' : ''}</p>
+        <p class="note">${r.t}${y ? $t` · אתמול ${y.score}` : ''} · ביום בהיר כאן ${t.clearScore}${sunAhead(t) ? $t` · כולל תחזית לשעות שנותרו` : ''}</p>
       </div>
     </section>`;
   }
@@ -648,14 +666,14 @@
   function dayCard(d, yMax) {
     const r = rating(d.score);
     const el = document.createElement('section');
-    el.className = 'card day ' + (d.label === 'היום' ? 'today' : 'yesterday');
-    el.innerHTML = `
+    el.className = 'card day ' + (d.label === $t`היום` ? 'today' : 'yesterday');
+    el.innerHTML = $t`
       <h2>${d.label}</h2>
       <div class="date">${fmtDate(d.date)}</div>
       <div class="score"><span class="num">${d.score}</span><span class="of">/ 100</span>
         <span class="badge ${r.c}">${r.t}</span></div>
       <p class="note">מדד חימום סולארי עולמי · 100 = היום הכי טוב בעולם</p>
-      ${sunAhead(d) ? `<p class="note">כולל תחזית לשעות השמש שנותרו${d.scoreSoFar ? ` – עד עכשיו ${d.scoreSoFar}` : ''}</p>` : ''}
+      ${sunAhead(d) ? $t`<p class="note">כולל תחזית לשעות השמש שנותרו${d.scoreSoFar ? $t` – עד עכשיו ${d.scoreSoFar}` : ''}</p>` : ''}
       <div class="stats">
         <div class="stat"><div class="k">חום שימושי לקולט</div><div class="v">${ltr(fmt(d.heat, 1) + ' kWh/m²')}</div></div>
         <div class="stat"><div class="k">ביום בהיר כאן</div><div class="v">${d.clearScore}</div></div>
@@ -679,7 +697,7 @@
     const bw = (W - padL - padR) / n;
     const y = v => padT + (H - padT - padB) * (1 - v / yMax);
     // SVG is drawn LTR (time flows left→right like a clock axis)
-    let s = `<svg viewBox="0 0 ${W} ${H}" direction="ltr" role="img" aria-label="קרינה שעתית ${d.label}">`;
+    let s = $t`<svg viewBox="0 0 ${W} ${H}" direction="ltr" role="img" aria-label="קרינה שעתית ${d.label}">`;
     const step = yMax > 800 ? 250 : 200;
     for (let v = 0; v <= yMax; v += step) {
       s += `<line x1="${padL}" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/>`;
@@ -711,7 +729,7 @@
       const cx = padL + (i + 0.5) * bw;
       cross.setAttribute('x1', cx); cross.setAttribute('x2', cx); cross.setAttribute('visibility', 'visible');
       const startH = String((x.hour + 23) % 24).padStart(2, '0'), endH = String(x.hour).padStart(2, '0');
-      tip.innerHTML = `<b>${ltr(startH + ':00–' + endH + ':00')}</b>${x.future ? ' (תחזית)' : ''}<br>על הקולט: ${ltr(Math.round(x.gti) + ' W/m²')}<br>חום שימושי: ${ltr(Math.round(useful(x.gti, x.ta)) + ' W/m²')} (אוויר ${ltr(Math.round(x.ta) + '°')})<br>יום בהיר: ${ltr(Math.round(x.clear) + ' W/m²')}<br>עננות: ${x.cloud ?? '–'}%`;
+      tip.innerHTML = $t`<b>${ltr(startH + ':00–' + endH + ':00')}</b>${x.future ? $t` (תחזית)` : ''}<br>על הקולט: ${ltr(Math.round(x.gti) + ' W/m²')}<br>חום שימושי: ${ltr(Math.round(useful(x.gti, x.ta)) + ' W/m²')} (אוויר ${ltr(Math.round(x.ta) + '°')})<br>יום בהיר: ${ltr(Math.round(x.clear) + ' W/m²')}<br>עננות: ${x.cloud ?? '–'}%`;
       tip.style.display = 'block';
       const box = host.getBoundingClientRect();
       let left = ev.clientX - box.left + 12;
@@ -729,10 +747,10 @@
     if (days.length < 2) { $('compare').hidden = true; return; }
     const [y, t] = days;
     const diff = t.score - y.score;
-    const word = diff >= 3 ? 'מחמם יותר' : diff <= -3 ? 'מחמם פחות' : 'דומה';
+    const word = diff >= 3 ? $t`מחמם יותר` : diff <= -3 ? $t`מחמם פחות` : $t`דומה`;
     $('compare').hidden = false;
-    $('compare').innerHTML = `<b>היום לעומת אתמול:</b> ${word} – <strong>${t.score}</strong> מול <strong>${y.score}</strong>
-      (${ltr((diff >= 0 ? '+' : '') + diff)} נק׳)${sunAhead(t) ? ' <span class="note">(היום כולל תחזית לשעות השמש שנותרו)</span>' : ''}`;
+    $('compare').innerHTML = $t`<b>היום לעומת אתמול:</b> ${word} – <strong>${t.score}</strong> מול <strong>${y.score}</strong>
+      (${ltr((diff >= 0 ? '+' : '') + diff)} נק׳)${sunAhead(t) ? $t` <span class="note">(היום כולל תחזית לשעות השמש שנותרו)</span>` : ''}`;
   }
 
   // ---------- Location ----------
@@ -783,17 +801,17 @@
 
   // onFail runs when location is unavailable (denied, unsupported, timeout)
   function useMyLocation(onFail) {
-    if (!navigator.geolocation) { onFail('הדפדפן לא תומך במיקום'); return; }
-    $('place').textContent = '📍 מאתר מיקום…';
+    if (!navigator.geolocation) { onFail($t`הדפדפן לא תומך במיקום`); return; }
+    $('place').textContent = $t`📍 מאתר מיקום…`;
     navigator.geolocation.getCurrentPosition(
-      p => setLoc({ name: inFamily() ? 'הבית' : 'המיקום שלי', lat: +p.coords.latitude.toFixed(4), lon: +p.coords.longitude.toFixed(4), geo: true }),
-      e => onFail('לא ניתן לקבל מיקום: ' + e.message),
+      p => setLoc({ name: inFamily() ? $t`הבית` : $t`המיקום שלי`, lat: +p.coords.latitude.toFixed(4), lon: +p.coords.longitude.toFixed(4), geo: true }),
+      e => onFail($t`לא ניתן לקבל מיקום: ` + e.message),
       { timeout: 10000, maximumAge: 3600000 }
     );
   }
   $('geo').addEventListener('click', () => useMyLocation(msg => {
     $('place').textContent = loc ? placeLabel(loc) : '';
-    $('status').textContent = msg + (loc ? '' : ' – אפשר לחפש עיר.');
+    $('status').textContent = msg + (loc ? '' : $t` – אפשר לחפש עיר.`);
   }));
 
   let searchSeq = 0; // searching as you type: only the latest answer counts
@@ -801,13 +819,13 @@
     const q = $('q').value.trim();
     if (!q) return;
     const seq = ++searchSeq;
-    $('results').textContent = 'מחפש…';
+    $('results').textContent = $t`מחפש…`;
     try {
-      const r = await fetch('https://geocoding-api.open-meteo.com/v1/search?count=6&language=he&name=' + encodeURIComponent(q));
+      const r = await fetch('https://geocoding-api.open-meteo.com/v1/search?count=6&language=' + (window.HWM_LANG || 'he') + '&name=' + encodeURIComponent(q));
       const j = await r.json();
       if (seq !== searchSeq) return;
       const list = j.results || [];
-      $('results').innerHTML = list.length ? '' : 'לא נמצאו תוצאות';
+      $('results').innerHTML = list.length ? '' : $t`לא נמצאו תוצאות`;
       list.forEach(c => {
         const b = document.createElement('button');
         b.type = 'button';
@@ -815,7 +833,7 @@
         b.onclick = () => setLoc({ name: c.name, lat: c.latitude, lon: c.longitude });
         $('results').appendChild(b);
       });
-    } catch (e) { if (seq === searchSeq) $('results').textContent = 'שגיאה בחיפוש: ' + e.message; }
+    } catch (e) { if (seq === searchSeq) $('results').textContent = $t`שגיאה בחיפוש: ` + e.message; }
   }
   $('search').addEventListener('click', search);
   $('locEdit').addEventListener('click', () => { $('locCard').classList.add('editing'); $('q').focus(); });
@@ -867,16 +885,16 @@
     btn.addEventListener('click', async () => {
       if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; return; }
       help.innerHTML = (ios
-        ? '<p><b>התקנה באייפון:</b> לוחצים על כפתור השיתוף <span dir="ltr">⬆️</span> בתחתית Safari ← "הוסף למסך הבית" ← "הוסף".</p>'
-        : '<p><b>התקנה:</b> בתפריט הדפדפן (⋮) בוחרים "התקנת אפליקציה" או "הוספה למסך הבית".</p>')
-        + '<p class="note">האתר יופיע במסך הבית עם הלוגו, ויפתח כמו אפליקציה. <button type="button" class="linkish" id="installDone">כבר התקנתי – להסתיר</button></p>';
+        ? $t`<p><b>התקנה באייפון:</b> לוחצים על כפתור השיתוף <span dir="ltr">⬆️</span> בתחתית Safari ← "הוסף למסך הבית" ← "הוסף".</p>`
+        : $t`<p><b>התקנה:</b> בתפריט הדפדפן (⋮) בוחרים "התקנת אפליקציה" או "הוספה למסך הבית".</p>`)
+        + $t`<p class="note">האתר יופיע במסך הבית עם הלוגו, ויפתח כמו אפליקציה. <button type="button" class="linkish" id="installDone">כבר התקנתי – להסתיר</button></p>`;
       help.hidden = !help.hidden;
     });
     help.addEventListener('click', (e) => { if (e.target.id === 'installDone') { mark(); hide(); } });
   })();
 </script>
 <!-- ?v= changes with each release, so a phone never pairs a new page with an old cached script -->
-<script src="config.js?v=20261130a"></script>
-<script src="family.js?v=20261130a"></script>
+<script src="config.js?v=20261130b"></script>
+<script src="family.js?v=20261130b"></script>
 </body>
 </html>
