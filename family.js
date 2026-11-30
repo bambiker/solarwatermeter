@@ -1812,7 +1812,12 @@
         <button type="button" id="resetLearn">↺ איפוס הלמידה</button>
       </div>
       <p class="note">${sync.conf ? 'ההגדרות ומיקום הבית משותפים לכל המשפחה.' : 'בלי שיתוף, הנתונים נשמרים רק בדפדפן הזה.'}</p>
-    </details>`;
+    </details>
+    <div class="card contact-card" data-pane="settings">
+      <b>✉️ צרו קשר</b>
+      <p class="note">שאלה, רעיון לשיפור, או משהו שלא עובד? נשמח לשמוע.</p>
+      <a class="btn" href="contact.html">לשליחת הודעה</a> <a href="faq.html">או לשאלות ותשובות</a>
+    </div>`;
 
     drawTankChart($('tankChart'), now);
     placeHome();

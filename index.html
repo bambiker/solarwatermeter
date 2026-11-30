@@ -333,6 +333,9 @@
   .countdown b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
   .countdown .linkish { color: inherit; text-decoration: underline; font-size: .82rem; }
 
+  .contact-card { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .contact-card .note { margin: 0; }
+  .contact-card a.btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; }
   footer { color: var(--ink-3); font-size: .8rem; margin-top: 24px; }
   footer a { color: var(--accent); }
 </style>
@@ -358,7 +361,7 @@
 <main>
   <h1><img src="logo.png" alt="" class="logo">מד דוד שמש<button type="button" id="install" class="install" hidden>📲 התקנה</button></h1>
   <div id="installHelp" class="card install-help" hidden></div>
-  <p class="sub" data-pane="today">האתר בודק כמה שמש הייתה היום, ומכך מסיק לכמה אנשים יספיק דוד השמש.<br>ככל שתשתמשו באתר יותר, הוא יכיר אתכם יותר וידייק את התחזית שלו.<br><a href="faq.html">שאלות ותשובות ❓</a></p>
+  <p class="sub" data-pane="today">האתר בודק כמה שמש הייתה היום, ומכך מסיק לכמה אנשים יספיק דוד השמש.<br>ככל שתשתמשו באתר יותר, הוא יכיר אתכם יותר וידייק את התחזית שלו.<br><a href="faq.html">שאלות ותשובות ❓</a> · <a href="contact.html">צרו קשר ✉️</a></p>
 
   <p id="famPlace" class="note" data-pane="today" hidden></p>
 
@@ -873,7 +876,7 @@
   })();
 </script>
 <!-- ?v= changes with each release, so a phone never pairs a new page with an old cached script -->
-<script src="config.js?v=20261115b"></script>
-<script src="family.js?v=20261115b"></script>
+<script src="config.js?v=20261130a"></script>
+<script src="family.js?v=20261130a"></script>
 </body>
 </html>
