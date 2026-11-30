@@ -443,5 +443,7 @@
  "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – {0}: {1} בלי להדליק דוד (במקום {2}). השמש תספיק לחמם את הדוד מחדש עד הערב.{3}</p></div>": "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>İpucu:</b> akşam yerine gün içinde duş – {0}: rezistansı açmadan {1} (şu an: {2}). Güneş, depoyu akşama kadar yeniden ısıtır.{3}</p></div>",
  "{0} (עד {1})": "{0} (en geç {1})",
  "בדוד נשאר מספיק לעוד מקלחת אחת בלי דוד": "Depoda rezistans açmadan bir duş daha yetecek kadar su var",
- "בדוד נשאר מספיק לעוד ~{0} מקלחות בלי דוד": "Depoda rezistans açmadan ~{0} duş daha yetecek kadar su var"
+ "בדוד נשאר מספיק לעוד ~{0} מקלחות בלי דוד": "Depoda rezistans açmadan ~{0} duş daha yetecek kadar su var",
+ "ייגמר באמצע": "Yarıda bitecek",
+ "בלי מים חמים": "Sıcak su yok"
 }

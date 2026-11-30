@@ -443,5 +443,7 @@
  "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – {0}: {1} בלי להדליק דוד (במקום {2}). השמש תספיק לחמם את הדוד מחדש עד הערב.{3}</p></div>": "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>Tipp:</b> tagsüber statt abends duschen – {0}: dann {1} ohne Heizstab (statt {2}). Die Sonne heizt den Speicher bis zum Abend wieder auf.{3}</p></div>",
  "{0} (עד {1})": "{0} (bis {1})",
  "בדוד נשאר מספיק לעוד מקלחת אחת בלי דוד": "Im Speicher reicht es noch für eine Dusche ohne Heizstab",
- "בדוד נשאר מספיק לעוד ~{0} מקלחות בלי דוד": "Im Speicher reicht es noch für ~{0} Duschen ohne Heizstab"
+ "בדוד נשאר מספיק לעוד ~{0} מקלחות בלי דוד": "Im Speicher reicht es noch für ~{0} Duschen ohne Heizstab",
+ "ייגמר באמצע": "Reicht nur zum Teil",
+ "בלי מים חמים": "Kein warmes Wasser"
 }

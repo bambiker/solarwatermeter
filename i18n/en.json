@@ -443,5 +443,7 @@
  "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – {0}: {1} בלי להדליק דוד (במקום {2}). השמש תספיק לחמם את הדוד מחדש עד הערב.{3}</p></div>": "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>Tip:</b> Shower during the day instead of the evening – {0}: {1} without the heater (instead of {2}). The sun will have time to reheat the tank by evening.{3}</p></div>",
  "{0} (עד {1})": "{0} (by {1})",
  "בדוד נשאר מספיק לעוד מקלחת אחת בלי דוד": "There’s enough left in the tank for one more shower without the heater",
- "בדוד נשאר מספיק לעוד ~{0} מקלחות בלי דוד": "There’s enough left in the tank for ~{0} more showers without the heater"
+ "בדוד נשאר מספיק לעוד ~{0} מקלחות בלי דוד": "There’s enough left in the tank for ~{0} more showers without the heater",
+ "ייגמר באמצע": "Will run out partway",
+ "בלי מים חמים": "No hot water"
 }

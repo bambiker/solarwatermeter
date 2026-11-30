@@ -443,5 +443,7 @@
  "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – {0}: {1} בלי להדליק דוד (במקום {2}). השמש תספיק לחמם את הדוד מחדש עד הערב.{3}</p></div>": "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>Astuce :</b> douche en journée plutôt que le soir – {0} : {1} sans allumer la résistance (au lieu de {2}). Le soleil aura le temps de réchauffer le ballon d’ici le soir.{3}</p></div>",
  "{0} (עד {1})": "{0} (avant {1})",
  "בדוד נשאר מספיק לעוד מקלחת אחת בלי דוד": "Il reste assez d’eau chaude pour encore une douche sans la résistance",
- "בדוד נשאר מספיק לעוד ~{0} מקלחות בלי דוד": "Il reste assez d’eau chaude pour encore ~{0} douches sans la résistance"
+ "בדוד נשאר מספיק לעוד ~{0} מקלחות בלי דוד": "Il reste assez d’eau chaude pour encore ~{0} douches sans la résistance",
+ "ייגמר באמצע": "S’arrêtera en cours",
+ "בלי מים חמים": "Pas d’eau chaude"
 }
