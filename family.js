@@ -1305,6 +1305,7 @@
         <div class="big">${all ? (tn.total === 1 ? $t`מספיק` : $t`לכולם`) : tn.ok ? $t`ל־${ltr(tn.ok)} מתוך ${ltr(tn.total)}` : $t`לאף אחד`}</div>`;
       const row = new Map((kept || he.rows).map(r => [r.m.id, r]));
       const done = sh.done;
+      const seen = new Set();
       const item = (m) => {
         const r = row.get(m.id);
         if (done.has(m.id)) return $t`<li class="ok"><button type="button" data-away="${m.id}" aria-pressed="false" disabled><span class="dot">${CHECK}</span>${esc(m.name)}<span class="st">כבר התקלח/ה</span></button></li>`;
@@ -1312,8 +1313,11 @@
         // with the boiler on, each name shows only its own part (the advice under the list gives the total)
         const st = !r.min ? (on ? $t`מספיק כבר` : $t`בלי דוד`)
           : on && r.after ? (r.own ? $t`+${ltr(r.own)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}` : r.capped ? $t`לא יספיק גם אם יישאר דלוק` : $t`בלי תוספת`)
-          : $t`${on ? $t`עוד` : '🔌'} ${ltr(on ? r.own : r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;
-        return `<li class="${r.min ? 'heat' : 'ok'}"><button type="button" data-away="${m.id}" aria-pressed="false"><span class="dot">${r.min ? '' : CHECK}</span>${esc(m.name)}${isElastic(m) ? $t` <span aria-label="מתקלח/ת עד שהמים החמים נגמרים">⏳</span>` : ''}<span class="st">${st}</span></button></li>`;
+          : $t`${on ? $t`עוד` : ''} ${ltr(on ? r.own : r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;
+        // the icon says how their water is (a check mark looked like "selected" – tapping a name is about who showers)
+        const ic = r.min ? '🔌' : on ? '♨️' : '☀️';
+        seen.add(ic);
+        return `<li class="${r.min ? 'heat' : 'ok'}"><button type="button" data-away="${m.id}" aria-pressed="false"><span class="dot ic" aria-hidden="true">${ic}</span>${esc(m.name)}${isElastic(m) ? $t` <span aria-label="מתקלח/ת עד שהמים החמים נגמרים">⏳</span>` : ''}<span class="st">${st}</span></button></li>`;
       };
       // someone who uses up the hot water, with others still to shower after them: they'd better go last
       const order = (kept || he.rows).map(r => r.m);
@@ -1323,9 +1327,13 @@
       const moveRow = (m, i) => $t`<li class="mv"><span class="n">${ltr(i + 1)}.</span> ${esc(m.name)}
         <button type="button" data-move="${m.id}" data-dir="-1" aria-label="${esc(m.name)} – מוקדם יותר" ${i ? '' : 'disabled'}>▲</button>
         <button type="button" data-move="${m.id}" data-dir="1" aria-label="${esc(m.name)} – מאוחר יותר" ${i < list.length - 1 ? '' : 'disabled'}>▼</button></li>`;
-      const orderCtl = list.length > 1 ? (reorder
+      list.forEach(item); // which icons the list will show, for the legend under it
+      const legend = !reorder && seen.size ? `<p class="note legend-ic">${[['☀️', $t`יספיק בלי להדליק דוד`], ['♨️', $t`כבר יספיק עם מה שהדוד חימם`],
+        ['🔌', on ? $t`צריך שהדוד יישאר דלוק – הדקות ליד השם` : $t`צריך להדליק דוד לפני המקלחת – הדקות ליד השם`]]
+        .filter(([ic]) => seen.has(ic)).map(([ic, t]) => `${ic} ${t}`).join(' · ')}</p>` : '';
+      const orderCtl = legend + (list.length > 1 ? (reorder
         ? $t`<p class="order-ctl"><button type="button" class="linkish" data-reorder="done">✓ סיום</button>${todayOrder() ? $t` · <button type="button" class="linkish" data-reorder="reset">לסדר הרגיל</button>` : ''}</p>`
-        : $t`<p class="order-ctl"><button type="button" class="linkish" data-reorder="on">↕ שינוי סדר המקלחות${todayOrder() ? $t` (היום בסדר אחר)` : $t` להיום`}</button></p>`) : '';
+        : $t`<p class="order-ctl"><button type="button" class="linkish" data-reorder="on">↕ שינוי סדר המקלחות${todayOrder() ? $t` (היום בסדר אחר)` : $t` להיום`}</button></p>`) : '');
       body = $t`${reorder ? `<ul class="people order">${list.map(moveRow).join('')}</ul>` : `<ul class="people">${list.map(item).join('')}</ul>`}
         ${orderCtl}
         ${elasticNote}

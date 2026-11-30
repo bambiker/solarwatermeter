@@ -357,15 +357,15 @@
  },
  {
   "key": "עוד",
-  "ctx": "family.js: : $t`${on ? $t`עוד` : '🔌'} ${ltr(on ? r.own : r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;"
+  "ctx": "family.js: : $t`${on ? $t`עוד` : ''} ${ltr(on ? r.own : r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;"
  },
  {
   "key": "{0} {1} דק׳{2}",
-  "ctx": "family.js: : $t`${on ? $t`עוד` : '🔌'} ${ltr(on ? r.own : r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;"
+  "ctx": "family.js: : $t`${on ? $t`עוד` : ''} ${ltr(on ? r.own : r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;"
  },
  {
   "key": " <span aria-label=\"מתקלח/ת עד שהמים החמים נגמרים\">⏳</span>",
-  "ctx": "family.js: return `<li class=\"${r.min ? 'heat' : 'ok'}\"><button type=\"button\" data-away=\"${m.id}\" aria-pressed=\"false\"><span class=\"dot\">${r.min ? '' : CHECK}</span>${esc(m.name)}${isElastic(m) ? $t` <span aria-"
+  "ctx": "family.js: return `<li class=\"${r.min ? 'heat' : 'ok'}\"><button type=\"button\" data-away=\"${m.id}\" aria-pressed=\"false\"><span class=\"dot ic\" aria-hidden=\"true\">${ic}</span>${esc(m.name)}${isElastic(m) ? $t` <span"
  },
  {
   "key": "מתקלחים",
@@ -404,6 +404,22 @@
   "ctx": "family.js: const moveRow = (m, i) => $t`<li class=\"mv\"><span class=\"n\">${ltr(i + 1)}.</span> ${esc(m.name)}"
  },
  {
+  "key": "יספיק בלי להדליק דוד",
+  "ctx": "family.js: const legend = !reorder && seen.size ? `<p class=\"note legend-ic\">${[['☀️', $t`יספיק בלי להדליק דוד`], ['♨️', $t`כבר יספיק עם מה שהדוד חימם`],"
+ },
+ {
+  "key": "כבר יספיק עם מה שהדוד חימם",
+  "ctx": "family.js: const legend = !reorder && seen.size ? `<p class=\"note legend-ic\">${[['☀️', $t`יספיק בלי להדליק דוד`], ['♨️', $t`כבר יספיק עם מה שהדוד חימם`],"
+ },
+ {
+  "key": "צריך שהדוד יישאר דלוק – הדקות ליד השם",
+  "ctx": "family.js: ['🔌', on ? $t`צריך שהדוד יישאר דלוק – הדקות ליד השם` : $t`צריך להדליק דוד לפני המקלחת – הדקות ליד השם`]]"
+ },
+ {
+  "key": "צריך להדליק דוד לפני המקלחת – הדקות ליד השם",
+  "ctx": "family.js: ['🔌', on ? $t`צריך שהדוד יישאר דלוק – הדקות ליד השם` : $t`צריך להדליק דוד לפני המקלחת – הדקות ליד השם`]]"
+ },
+ {
   "key": " · <button type=\"button\" class=\"linkish\" data-reorder=\"reset\">לסדר הרגיל</button>",
   "ctx": "family.js: ? $t`<p class=\"order-ctl\"><button type=\"button\" class=\"linkish\" data-reorder=\"done\">✓ סיום</button>${todayOrder() ? $t` · <button type=\"button\" class=\"linkish\" data-reorder=\"reset\">לסדר הרגיל</button>"
  },
@@ -413,15 +429,15 @@
  },
  {
   "key": " (היום בסדר אחר)",
-  "ctx": "family.js: : $t`<p class=\"order-ctl\"><button type=\"button\" class=\"linkish\" data-reorder=\"on\">↕ שינוי סדר המקלחות${todayOrder() ? $t` (היום בסדר אחר)` : $t` להיום`}</button></p>`) : '';"
+  "ctx": "family.js: : $t`<p class=\"order-ctl\"><button type=\"button\" class=\"linkish\" data-reorder=\"on\">↕ שינוי סדר המקלחות${todayOrder() ? $t` (היום בסדר אחר)` : $t` להיום`}</button></p>`) : '');"
  },
  {
   "key": " להיום",
-  "ctx": "family.js: : $t`<p class=\"order-ctl\"><button type=\"button\" class=\"linkish\" data-reorder=\"on\">↕ שינוי סדר המקלחות${todayOrder() ? $t` (היום בסדר אחר)` : $t` להיום`}</button></p>`) : '';"
+  "ctx": "family.js: : $t`<p class=\"order-ctl\"><button type=\"button\" class=\"linkish\" data-reorder=\"on\">↕ שינוי סדר המקלחות${todayOrder() ? $t` (היום בסדר אחר)` : $t` להיום`}</button></p>`) : '');"
  },
  {
   "key": "<p class=\"order-ctl\"><button type=\"button\" class=\"linkish\" data-reorder=\"on\">↕ שינוי סדר המקלחות{0}</button></p>",
-  "ctx": "family.js: : $t`<p class=\"order-ctl\"><button type=\"button\" class=\"linkish\" data-reorder=\"on\">↕ שינוי סדר המקלחות${todayOrder() ? $t` (היום בסדר אחר)` : $t` להיום`}</button></p>`) : '';"
+  "ctx": "family.js: : $t`<p class=\"order-ctl\"><button type=\"button\" class=\"linkish\" data-reorder=\"on\">↕ שינוי סדר המקלחות${todayOrder() ? $t` (היום בסדר אחר)` : $t` להיום`}</button></p>`) : '');"
  },
  {
   "key": "<p class=\"advice warn\">🔌 כל אחד מדליק את הדוד לפני המקלחת שלו, לפי הדקות שליד השם – סה״כ כ-{0} דקות.{1}</p>",

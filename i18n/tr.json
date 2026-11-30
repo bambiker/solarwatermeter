@@ -451,5 +451,9 @@
  "לא יספיק גם אם יישאר דלוק": "açık kalsa da yetmez",
  "⏳ {0} – לא יספיק גם אם יישאר דלוק": "⏳ {0} – açık kalsa da yetmez",
  "✅ {0} – בלי תוספת": "✅ {0} – ek süre yok",
- "בלי תוספת": "ek süre yok"
+ "בלי תוספת": "ek süre yok",
+ "יספיק בלי להדליק דוד": "rezistanssız yeter",
+ "כבר יספיק עם מה שהדוד חימם": "rezistansın ısıttığıyla zaten yeter",
+ "צריך שהדוד יישאר דלוק – הדקות ליד השם": "rezistans açık kalmalı – dakikalar ismin yanında",
+ "צריך להדליק דוד לפני המקלחת – הדקות ליד השם": "duştan önce rezistansı açın – dakikalar ismin yanında"
 }
