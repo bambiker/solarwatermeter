@@ -946,7 +946,9 @@
   // they get a hot shower right after the ones before them. The last one's number is how long to keep it on
   // for everyone – so the list and the advice always agree.
   function keepOn(p) {
-    return p.rows.map((r, i) => {
+    // own: this person's part only – the minutes beyond what the ones before them already need (they add up to the total)
+    const own = (rows) => rows.map((r, i) => Object.assign(r, { own: Math.max(0, r.min - (i ? rows[i - 1].min : 0)), after: i > 0 && rows[i - 1].min > 0 }));
+    return own(p.rows.map((r, i) => {
       const first = p.rows.slice(0, i + 1).map(x => x.m);
       const okAll = (min) => {
         let s = heatS(p.S0, min);
@@ -959,7 +961,7 @@
       let lo = 0, hi = max;
       while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (okAll(mid)) hi = mid; else lo = mid; }
       return Object.assign({}, r, { min: Math.max(1, hi), capped: false });
-    });
+    }));
   }
   function keepOnAdvice(rows) {
     if (!rows.length) return '';
@@ -1307,7 +1309,10 @@
         const r = row.get(m.id);
         if (done.has(m.id)) return $t`<li class="ok"><button type="button" data-away="${m.id}" aria-pressed="false" disabled><span class="dot">${CHECK}</span>${esc(m.name)}<span class="st">כבר התקלח/ה</span></button></li>`;
         if (!r) return `<li class="away"><button type="button" data-away="${m.id}" aria-pressed="true"><span class="dot"></span>${esc(m.name)}<span class="st">${sh.isNow ? $t`לא עכשיו` : $t`לא הערב`}</span></button></li>`;
-        const st = !r.min ? (on ? $t`מספיק כבר` : $t`בלי דוד`) : $t`${on ? $t`עוד` : '🔌'} ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;
+        // with the boiler on, each name shows only its own part (the advice under the list gives the total)
+        const st = !r.min ? (on ? $t`מספיק כבר` : $t`בלי דוד`)
+          : on && r.after ? (r.own ? $t`+${ltr(r.own)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}` : r.capped ? $t`לא יספיק גם אם יישאר דלוק` : $t`בלי תוספת`)
+          : $t`${on ? $t`עוד` : '🔌'} ${ltr(on ? r.own : r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;
         return `<li class="${r.min ? 'heat' : 'ok'}"><button type="button" data-away="${m.id}" aria-pressed="false"><span class="dot">${r.min ? '' : CHECK}</span>${esc(m.name)}${isElastic(m) ? $t` <span aria-label="מתקלח/ת עד שהמים החמים נגמרים">⏳</span>` : ''}<span class="st">${st}</span></button></li>`;
       };
       // someone who uses up the hot water, with others still to shower after them: they'd better go last
@@ -1516,7 +1521,7 @@
       const eve = he.p, each = he.rows.filter(r => r.min), kept = on ? keepOn(eve) : [];
       html = on ? $t`<h2>🔥 הדוד דלוק מאז ${ltr(hhmm(on.t))}</h2>
           <p class="note">${on.min != null ? $t`ייכבה בערך ב-${ltr(hhmm(on.t + on.min * 60000))}` : $t`${ltr(mins)} דק׳ עד עכשיו`}</p>
-          ${kept.some(r => r.min) ? `<ul class="who">${kept.map(r => `<li>${r.min ? $t`⏳ ${esc(r.m.name)} – עוד ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}` : $t`✅ ${esc(r.m.name)} – מספיק כבר`}</li>`).join('')}</ul>` : ''}
+          ${kept.some(r => r.min) ? `<ul class="who">${kept.map(r => `<li>${!r.min ? $t`✅ ${esc(r.m.name)} – מספיק כבר` : r.after && !r.own ? (r.capped ? $t`⏳ ${esc(r.m.name)} – לא יספיק גם אם יישאר דלוק` : $t`✅ ${esc(r.m.name)} – בלי תוספת`) : r.after ? $t`⏳ ${esc(r.m.name)} – עוד ${ltr(r.own)} דק׳ אחרי הקודמים${r.capped ? $t` (גם אז לא עד הסוף)` : ''}` : $t`⏳ ${esc(r.m.name)} – עוד ${ltr(r.own)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`}</li>`).join('')}</ul>` : ''}
           ${eve.rows.length ? keepOnAdvice(kept) : adviceHtml(eve, true)}
           <button type="button" class="big-btn primary" data-sheet-boil-off>כיביתי את הדוד</button>`
         : $t`<h2>הדלקתם את הדוד? לכמה זמן?</h2>
