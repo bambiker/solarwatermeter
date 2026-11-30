@@ -445,5 +445,11 @@
  "בדוד נשאר מספיק לעוד מקלחת אחת בלי דוד": "There’s enough left in the tank for one more shower without the heater",
  "בדוד נשאר מספיק לעוד ~{0} מקלחות בלי דוד": "There’s enough left in the tank for ~{0} more showers without the heater",
  "ייגמר באמצע": "Will run out partway",
- "בלי מים חמים": "No hot water"
+ "בלי מים חמים": "No hot water",
+ "+{0} דק׳{1}": "+{0} min{1}",
+ "⏳ {0} – עוד {1} דק׳ אחרי הקודמים{2}": "⏳ {0} – {1} more min after the ones before{2}",
+ "לא יספיק גם אם יישאר דלוק": "not enough even if left on",
+ "⏳ {0} – לא יספיק גם אם יישאר דלוק": "⏳ {0} – not enough even if left on",
+ "✅ {0} – בלי תוספת": "✅ {0} – nothing extra",
+ "בלי תוספת": "nothing extra"
 }

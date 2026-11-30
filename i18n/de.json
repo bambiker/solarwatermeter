@@ -445,5 +445,11 @@
  "בדוד נשאר מספיק לעוד מקלחת אחת בלי דוד": "Im Speicher reicht es noch für eine Dusche ohne Heizstab",
  "בדוד נשאר מספיק לעוד ~{0} מקלחות בלי דוד": "Im Speicher reicht es noch für ~{0} Duschen ohne Heizstab",
  "ייגמר באמצע": "Reicht nur zum Teil",
- "בלי מים חמים": "Kein warmes Wasser"
+ "בלי מים חמים": "Kein warmes Wasser",
+ "+{0} דק׳{1}": "+{0} Min.{1}",
+ "⏳ {0} – עוד {1} דק׳ אחרי הקודמים{2}": "⏳ {0} – noch {1} Min. nach den vorigen{2}",
+ "לא יספיק גם אם יישאר דלוק": "reicht nicht, auch wenn er anbleibt",
+ "⏳ {0} – לא יספיק גם אם יישאר דלוק": "⏳ {0} – reicht nicht, auch wenn er anbleibt",
+ "✅ {0} – בלי תוספת": "✅ {0} – nichts zusätzlich",
+ "בלי תוספת": "nichts zusätzlich"
 }

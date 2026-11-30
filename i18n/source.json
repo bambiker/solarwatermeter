@@ -333,23 +333,35 @@
  },
  {
   "key": "מספיק כבר",
-  "ctx": "family.js: const st = !r.min ? (on ? $t`מספיק כבר` : $t`בלי דוד`) : $t`${on ? $t`עוד` : '🔌'} ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;"
+  "ctx": "family.js: const st = !r.min ? (on ? $t`מספיק כבר` : $t`בלי דוד`)"
  },
  {
   "key": "בלי דוד",
-  "ctx": "family.js: const st = !r.min ? (on ? $t`מספיק כבר` : $t`בלי דוד`) : $t`${on ? $t`עוד` : '🔌'} ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;"
- },
- {
-  "key": "עוד",
-  "ctx": "family.js: const st = !r.min ? (on ? $t`מספיק כבר` : $t`בלי דוד`) : $t`${on ? $t`עוד` : '🔌'} ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;"
+  "ctx": "family.js: const st = !r.min ? (on ? $t`מספיק כבר` : $t`בלי דוד`)"
  },
  {
   "key": " (גם אז לא עד הסוף)",
-  "ctx": "family.js: const st = !r.min ? (on ? $t`מספיק כבר` : $t`בלי דוד`) : $t`${on ? $t`עוד` : '🔌'} ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;"
+  "ctx": "family.js: : on && r.after ? (r.own ? $t`+${ltr(r.own)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}` : r.capped ? $t`לא יספיק גם אם יישאר דלוק` : $t`בלי תוספת`)"
+ },
+ {
+  "key": "+{0} דק׳{1}",
+  "ctx": "family.js: : on && r.after ? (r.own ? $t`+${ltr(r.own)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}` : r.capped ? $t`לא יספיק גם אם יישאר דלוק` : $t`בלי תוספת`)"
+ },
+ {
+  "key": "לא יספיק גם אם יישאר דלוק",
+  "ctx": "family.js: : on && r.after ? (r.own ? $t`+${ltr(r.own)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}` : r.capped ? $t`לא יספיק גם אם יישאר דלוק` : $t`בלי תוספת`)"
+ },
+ {
+  "key": "בלי תוספת",
+  "ctx": "family.js: : on && r.after ? (r.own ? $t`+${ltr(r.own)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}` : r.capped ? $t`לא יספיק גם אם יישאר דלוק` : $t`בלי תוספת`)"
+ },
+ {
+  "key": "עוד",
+  "ctx": "family.js: : $t`${on ? $t`עוד` : '🔌'} ${ltr(on ? r.own : r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;"
  },
  {
   "key": "{0} {1} דק׳{2}",
-  "ctx": "family.js: const st = !r.min ? (on ? $t`מספיק כבר` : $t`בלי דוד`) : $t`${on ? $t`עוד` : '🔌'} ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;"
+  "ctx": "family.js: : $t`${on ? $t`עוד` : '🔌'} ${ltr(on ? r.own : r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;"
  },
  {
   "key": " <span aria-label=\"מתקלח/ת עד שהמים החמים נגמרים\">⏳</span>",
@@ -552,12 +564,24 @@
   "ctx": "family.js: <p class=\"note\">${on.min != null ? $t`ייכבה בערך ב-${ltr(hhmm(on.t + on.min * 60000))}` : $t`${ltr(mins)} דק׳ עד עכשיו`}</p>"
  },
  {
-  "key": "⏳ {0} – עוד {1} דק׳{2}",
-  "ctx": "family.js: ${kept.some(r => r.min) ? `<ul class=\"who\">${kept.map(r => `<li>${r.min ? $t`⏳ ${esc(r.m.name)} – עוד ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}` : $t`✅ ${esc(r.m.name)} – מספיק כבר`}"
+  "key": "✅ {0} – מספיק כבר",
+  "ctx": "family.js: ${kept.some(r => r.min) ? `<ul class=\"who\">${kept.map(r => `<li>${!r.min ? $t`✅ ${esc(r.m.name)} – מספיק כבר` : r.after && !r.own ? (r.capped ? $t`⏳ ${esc(r.m.name)} – לא יספיק גם אם יישאר דלוק` : $t`"
  },
  {
-  "key": "✅ {0} – מספיק כבר",
-  "ctx": "family.js: ${kept.some(r => r.min) ? `<ul class=\"who\">${kept.map(r => `<li>${r.min ? $t`⏳ ${esc(r.m.name)} – עוד ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}` : $t`✅ ${esc(r.m.name)} – מספיק כבר`}"
+  "key": "⏳ {0} – לא יספיק גם אם יישאר דלוק",
+  "ctx": "family.js: ${kept.some(r => r.min) ? `<ul class=\"who\">${kept.map(r => `<li>${!r.min ? $t`✅ ${esc(r.m.name)} – מספיק כבר` : r.after && !r.own ? (r.capped ? $t`⏳ ${esc(r.m.name)} – לא יספיק גם אם יישאר דלוק` : $t`"
+ },
+ {
+  "key": "✅ {0} – בלי תוספת",
+  "ctx": "family.js: ${kept.some(r => r.min) ? `<ul class=\"who\">${kept.map(r => `<li>${!r.min ? $t`✅ ${esc(r.m.name)} – מספיק כבר` : r.after && !r.own ? (r.capped ? $t`⏳ ${esc(r.m.name)} – לא יספיק גם אם יישאר דלוק` : $t`"
+ },
+ {
+  "key": "⏳ {0} – עוד {1} דק׳ אחרי הקודמים{2}",
+  "ctx": "family.js: ${kept.some(r => r.min) ? `<ul class=\"who\">${kept.map(r => `<li>${!r.min ? $t`✅ ${esc(r.m.name)} – מספיק כבר` : r.after && !r.own ? (r.capped ? $t`⏳ ${esc(r.m.name)} – לא יספיק גם אם יישאר דלוק` : $t`"
+ },
+ {
+  "key": "⏳ {0} – עוד {1} דק׳{2}",
+  "ctx": "family.js: ${kept.some(r => r.min) ? `<ul class=\"who\">${kept.map(r => `<li>${!r.min ? $t`✅ ${esc(r.m.name)} – מספיק כבר` : r.after && !r.own ? (r.capped ? $t`⏳ ${esc(r.m.name)} – לא יספיק גם אם יישאר דלוק` : $t`"
  },
  {
   "key": "<h2>🔥 הדוד דלוק מאז {0}</h2>\n          <p class=\"note\">{1}</p>\n          {2}\n          {3}\n          <button type=\"button\" class=\"big-btn primary\" data-sheet-boil-off>כיביתי את הדוד</button>",

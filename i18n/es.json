@@ -445,5 +445,11 @@
  "בדוד נשאר מספיק לעוד מקלחת אחת בלי דוד": "En el tanque queda para una ducha más sin encender la resistencia",
  "בדוד נשאר מספיק לעוד ~{0} מקלחות בלי דוד": "En el tanque queda para ~{0} duchas más sin encender la resistencia",
  "ייגמר באמצע": "Se acabará a la mitad",
- "בלי מים חמים": "Sin agua caliente"
+ "בלי מים חמים": "Sin agua caliente",
+ "+{0} דק׳{1}": "+{0} min{1}",
+ "⏳ {0} – עוד {1} דק׳ אחרי הקודמים{2}": "⏳ {0} – {1} min más después de los anteriores{2}",
+ "לא יספיק גם אם יישאר דלוק": "no alcanza aunque siga encendida",
+ "⏳ {0} – לא יספיק גם אם יישאר דלוק": "⏳ {0} – no alcanza aunque siga encendida",
+ "✅ {0} – בלי תוספת": "✅ {0} – nada extra",
+ "בלי תוספת": "nada extra"
 }
