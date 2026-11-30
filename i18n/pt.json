@@ -30,12 +30,8 @@
  "<p class=\"advice warn\">🔥 להשאיר דלוק עוד כ-{0} דקות – ואז יספיק לכולם ברצף.{1}</p>": "<p class=\"advice warn\">🔥 Deixe ligada mais uns {0} minutos – aí dá para todos em sequência.{1}</p>",
  "{0} מתוך {1}": "{0} de {1}",
  "~{0} מקלחות": "~{0} banhos",
- "{0} עד {1}": "{0} até as {1}",
- "יתקלחו": "tomarem banho",
- "יתקלח/תתקלח": "tomar banho",
  "יספיק לכולם": "vai dar para todos",
  "יספיק ל-{0} מתוך {1}": "vai dar para {0} de {1}",
- "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> אם {0} {1} במהלך היום במקום בערב – {2} בלי להדליק דוד (במקום {3}). השמש תספיק לחמם את הדוד מחדש עד הערב.{4}</p></div>": "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>Dica:</b> se {0} {1} durante o dia em vez de à noite, {2} sem ligar a resistência (em vez de {3}). O sol consegue esquentar o boiler de novo até a noite.{4}</p></div>",
  "<section class=\"card know money\">\n      <div class=\"know-h\">💰 השמש חסכה לכם</div>\n      <div class=\"money-row\">\n        <div><b>{0}</b><span>מאז שהתחלתם להשתמש ({1})</span></div>\n      </div>\n      <p class=\"note\">לעומת דוד חשמלי בלבד: {2} המקלחות שנרשמו צריכות כ-{3} קוט״ש, ובפועל הדוד החשמלי עבד כ-{4} קוט״ש. לפי {5} {6} לקוט״ש. <a href=\"faq.html#savings\">איך מחשבים?</a></p>\n    </section>": "<section class=\"card know money\">\n      <div class=\"know-h\">💰 O sol economizou para vocês</div>\n      <div class=\"money-row\">\n        <div><b>{0}</b><span>desde que vocês começaram a usar ({1})</span></div>\n      </div>\n      <p class=\"note\">Comparado a só aquecimento elétrico: os {2} banhos registrados precisariam de cerca de {3} kWh, e a resistência elétrica gastou na prática uns {4} kWh. A {5} {6} por kWh. <a href=\"faq.html#savings\">Como calculamos?</a></p>\n    </section>",
  "הוסיפו את בני הבית (בלשונית \"משפחה\"), וכל אחד יילמד בנפרד": "Adicionem as pessoas da casa (na aba \"Família\"), e cada uma será aprendida separadamente",
  "עוד {0} מקלחות של {1}, ונכיר גם אותן": "Mais {0} banhos de {1}, e conheceremos esses também",
@@ -71,9 +67,6 @@
  "עם הדוד שדלוק עכשיו": "com a resistência ligada agora",
  "כולם כבר התקלחו": "Todos já tomaram banho",
  "אף אחד לא מתקלח": "Ninguém vai tomar banho",
- "מקלחת": "banho",
- "מקלחות": "banhos",
- "בדוד נשאר מספיק לעוד ~{0} {1} בלי דוד": "O boiler ainda tem o suficiente para mais ~{0} {1} sem resistência",
  "למקלחת נוספת צריך להדליק דוד כ-{0} דקות": "Para mais um banho, ligue a resistência uns {0} minutos",
  "מספיק": "Dá, sim",
  "לכולם": "Para todos",
@@ -446,5 +439,9 @@
  "חזרה לאתר עכשיו": "Voltar ao site agora",
  "ההודעה נשלחת למפעיל האתר. אם צירפתם מייל – נענה אליו.": "A mensagem vai para quem mantém o site. Se você deixou um e-mail, vamos responder nele.",
  "<a href=\"./\">→ חזרה למד דוד שמש</a> · <a href=\"faq.html\">שאלות ותשובות</a>": "<a href=\"./\">← Voltar ao Medidor do Aquecedor Solar</a> · <a href=\"faq.html\">Perguntas e respostas</a>",
- "דוד שמש": "Aquecedor Solar"
+ "דוד שמש": "Aquecedor Solar",
+ "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – {0}: {1} בלי להדליק דוד (במקום {2}). השמש תספיק לחמם את הדוד מחדש עד הערב.{3}</p></div>": "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>Dica:</b> banho durante o dia em vez de à noite – {0}: {1} sem ligar a resistência (em vez de {2}). O sol consegue esquentar o boiler de novo até a noite.{3}</p></div>",
+ "{0} (עד {1})": "{0} (até {1})",
+ "בדוד נשאר מספיק לעוד מקלחת אחת בלי דוד": "Ainda dá para mais um banho sem ligar a resistência",
+ "בדוד נשאר מספיק לעוד ~{0} מקלחות בלי דוד": "Ainda dá para mais ~{0} banhos sem ligar a resistência"
 }

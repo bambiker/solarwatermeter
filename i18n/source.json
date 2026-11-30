@@ -128,28 +128,20 @@
   "ctx": "family.js: const say = (x) => x.total != null ? $t`${ltr(x.ok)} מתוך ${ltr(x.total)}` : $t`~${ltr(x.n)} מקלחות`;"
  },
  {
-  "key": "{0} עד {1}",
-  "ctx": "family.js: const who = andJoin(Object.entries(byTime).map(([t, names]) => $t`${andJoin(names)} עד ${ltr(hhmm(+t))}`));"
- },
- {
-  "key": "יתקלחו",
-  "ctx": "family.js: const plural = tip.moves.length > 1 ? $t`יתקלחו` : $t`יתקלח/תתקלח`;"
- },
- {
-  "key": "יתקלח/תתקלח",
-  "ctx": "family.js: const plural = tip.moves.length > 1 ? $t`יתקלחו` : $t`יתקלח/תתקלח`;"
+  "key": "{0} (עד {1})",
+  "ctx": "family.js: const who = andJoin(Object.entries(byTime).map(([t, names]) => $t`${andJoin(names)} (עד ${ltr(hhmm(+t))})`));"
  },
  {
   "key": "יספיק לכולם",
-  "ctx": "family.js: return $t`<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> אם ${who} ${plural} במהלך היום במקום בערב – ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך"
+  "ctx": "family.js: return $t`<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – ${who}: ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך ${ltr"
  },
  {
   "key": "יספיק ל-{0} מתוך {1}",
-  "ctx": "family.js: return $t`<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> אם ${who} ${plural} במהלך היום במקום בערב – ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך"
+  "ctx": "family.js: return $t`<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – ${who}: ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך ${ltr"
  },
  {
-  "key": "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> אם {0} {1} במהלך היום במקום בערב – {2} בלי להדליק דוד (במקום {3}). השמש תספיק לחמם את הדוד מחדש עד הערב.{4}</p></div>",
-  "ctx": "family.js: return $t`<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> אם ${who} ${plural} במהלך היום במקום בערב – ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך"
+  "key": "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – {0}: {1} בלי להדליק דוד (במקום {2}). השמש תספיק לחמם את הדוד מחדש עד הערב.{3}</p></div>",
+  "ctx": "family.js: return $t`<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – ${who}: ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך ${ltr"
  },
  {
   "key": "<section class=\"card know money\">\n      <div class=\"know-h\">💰 השמש חסכה לכם</div>\n      <div class=\"money-row\">\n        <div><b>{0}</b><span>מאז שהתחלתם להשתמש ({1})</span></div>\n      </div>\n      <p class=\"note\">לעומת דוד חשמלי בלבד: {2} המקלחות שנרשמו צריכות כ-{3} קוט״ש, ובפועל הדוד החשמלי עבד כ-{4} קוט״ש. לפי {5} {6} לקוט״ש. <a href=\"faq.html#savings\">איך מחשבים?</a></p>\n    </section>",
@@ -288,20 +280,16 @@
   "ctx": "family.js: <div class=\"big\">${sh.done.size ? $t`כולם כבר התקלחו` : $t`אף אחד לא מתקלח`}</div>"
  },
  {
-  "key": "מקלחת",
-  "ctx": "family.js: <p class=\"note\">${n ? $t`בדוד נשאר מספיק לעוד ~${ltr(n)} ${n === 1 ? $t`מקלחת` : $t`מקלחות`} בלי דוד` : $t`למקלחת נוספת צריך להדליק דוד כ-${ltr(mins)} דקות`}</p>`;"
+  "key": "בדוד נשאר מספיק לעוד מקלחת אחת בלי דוד",
+  "ctx": "family.js: <p class=\"note\">${n === 1 ? $t`בדוד נשאר מספיק לעוד מקלחת אחת בלי דוד` : n ? $t`בדוד נשאר מספיק לעוד ~${ltr(n)} מקלחות בלי דוד` : $t`למקלחת נוספת צריך להדליק דוד כ-${ltr(mins)} דקות`}</p>`;"
  },
  {
-  "key": "מקלחות",
-  "ctx": "family.js: <p class=\"note\">${n ? $t`בדוד נשאר מספיק לעוד ~${ltr(n)} ${n === 1 ? $t`מקלחת` : $t`מקלחות`} בלי דוד` : $t`למקלחת נוספת צריך להדליק דוד כ-${ltr(mins)} דקות`}</p>`;"
- },
- {
-  "key": "בדוד נשאר מספיק לעוד ~{0} {1} בלי דוד",
-  "ctx": "family.js: <p class=\"note\">${n ? $t`בדוד נשאר מספיק לעוד ~${ltr(n)} ${n === 1 ? $t`מקלחת` : $t`מקלחות`} בלי דוד` : $t`למקלחת נוספת צריך להדליק דוד כ-${ltr(mins)} דקות`}</p>`;"
+  "key": "בדוד נשאר מספיק לעוד ~{0} מקלחות בלי דוד",
+  "ctx": "family.js: <p class=\"note\">${n === 1 ? $t`בדוד נשאר מספיק לעוד מקלחת אחת בלי דוד` : n ? $t`בדוד נשאר מספיק לעוד ~${ltr(n)} מקלחות בלי דוד` : $t`למקלחת נוספת צריך להדליק דוד כ-${ltr(mins)} דקות`}</p>`;"
  },
  {
   "key": "למקלחת נוספת צריך להדליק דוד כ-{0} דקות",
-  "ctx": "family.js: <p class=\"note\">${n ? $t`בדוד נשאר מספיק לעוד ~${ltr(n)} ${n === 1 ? $t`מקלחת` : $t`מקלחות`} בלי דוד` : $t`למקלחת נוספת צריך להדליק דוד כ-${ltr(mins)} דקות`}</p>`;"
+  "ctx": "family.js: <p class=\"note\">${n === 1 ? $t`בדוד נשאר מספיק לעוד מקלחת אחת בלי דוד` : n ? $t`בדוד נשאר מספיק לעוד ~${ltr(n)} מקלחות בלי דוד` : $t`למקלחת נוספת צריך להדליק דוד כ-${ltr(mins)} דקות`}</p>`;"
  },
  {
   "key": "מספיק",

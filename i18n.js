@@ -15,8 +15,22 @@
     if (key === undefined) { key = strings.map((s, i) => (i ? '{' + (i - 1) + '}' : '') + s).join(''); cache.set(strings, key); }
     const tr = D[key];
     if (tr == null) return strings.reduce((a, s, i) => a + (i ? String(vals[i - 1]) : '') + s, '');
-    return tr.replace(/\{(\d+)\}/g, (m, n) => (+n < vals.length ? String(vals[+n]) : m));
+    return tr.replace(/\{(\d+)\|([^{}]*)\}/g, (m, n, forms) => plural(vals[+n], forms.split('|')))
+      .replace(/\{(\d+)\}/g, (m, n) => (+n < vals.length ? String(vals[+n]) : m));
   };
+  // Plural forms in a translation: {0|душ|душа|душей} – the word for the number in {0}, its forms in the order
+  // of the language's plural categories (Russian: one|few|many, Arabic: zero|one|two|few|many|other…)
+  const ORDER = ['zero', 'one', 'two', 'few', 'many', 'other'];
+  let rules = null;
+  function plural(v, forms) {
+    const x = parseFloat(String(v ?? '').replace(/<[^>]*>/g, '').replace(/[^\d.,-]/g, '').replace(',', '.'));
+    try {
+      rules ||= new Intl.PluralRules(LOCALE);
+      const cats = ORDER.filter(c => rules.resolvedOptions().pluralCategories.includes(c));
+      const i = cats.indexOf(isFinite(x) ? rules.select(x) : 'other');
+      return forms[Math.min(i < 0 ? forms.length - 1 : i, forms.length - 1)];
+    } catch { return forms[forms.length - 1]; }
+  }
 
   // Numbers and dates in the page's language (always with Western digits, like the rest of the site)
   const LOCALE = { he: 'he-IL', en: 'en-GB', ar: 'ar', ru: 'ru-RU', el: 'el-GR', tr: 'tr-TR', de: 'de-DE', es: 'es-ES', pt: 'pt-BR', fr: 'fr-FR', it: 'it-IT', zh: 'zh-CN', hi: 'hi-IN' }[lang] || 'en-GB';

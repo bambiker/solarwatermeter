@@ -30,12 +30,8 @@
  "<p class=\"advice warn\">🔥 להשאיר דלוק עוד כ-{0} דקות – ואז יספיק לכולם ברצף.{1}</p>": "<p class=\"advice warn\">🔥 Yaklaşık {0} dakika daha açık bırakın – sonra arka arkaya herkese yeter.{1}</p>",
  "{0} מתוך {1}": "{1} kişiden {0}",
  "~{0} מקלחות": "~{0} duş",
- "{0} עד {1}": "{0} saat {1} civarı",
- "יתקלחו": "duş alırsa",
- "יתקלח/תתקלח": "duş alırsa",
  "יספיק לכולם": "herkese yeter",
  "יספיק ל-{0} מתוך {1}": "{1} kişiden {0} kişiye yeter",
- "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> אם {0} {1} במהלך היום במקום בערב – {2} בלי להדליק דוד (במקום {3}). השמש תספיק לחמם את הדוד מחדש עד הערב.{4}</p></div>": "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>İpucu:</b> {0} akşam yerine gün içinde {1}, rezistansı açmadan {2} (şu an: {3}). Güneş, depoyu akşama kadar yeniden ısıtır.{4}</p></div>",
  "<section class=\"card know money\">\n      <div class=\"know-h\">💰 השמש חסכה לכם</div>\n      <div class=\"money-row\">\n        <div><b>{0}</b><span>מאז שהתחלתם להשתמש ({1})</span></div>\n      </div>\n      <p class=\"note\">לעומת דוד חשמלי בלבד: {2} המקלחות שנרשמו צריכות כ-{3} קוט״ש, ובפועל הדוד החשמלי עבד כ-{4} קוט״ש. לפי {5} {6} לקוט״ש. <a href=\"faq.html#savings\">איך מחשבים?</a></p>\n    </section>": "<section class=\"card know money\">\n      <div class=\"know-h\">💰 Güneşin size kazandırdığı</div>\n      <div class=\"money-row\">\n        <div><b>{0}</b><span>kullanmaya başladığınızdan beri ({1})</span></div>\n      </div>\n      <p class=\"note\">Sadece elektrikli ısıtıcıya göre: kaydedilen {2} duş yaklaşık {3} kWh gerektirir, rezistans ise aslında yaklaşık {4} kWh harcadı. kWh başına {5} {6} üzerinden. <a href=\"faq.html#savings\">Nasıl hesaplanıyor?</a></p>\n    </section>",
  "הוסיפו את בני הבית (בלשונית \"משפחה\"), וכל אחד יילמד בנפרד": "Ev halkını ekleyin (\"Aile\" sekmesinde), her biri ayrı ayrı öğrenilsin",
  "עוד {0} מקלחות של {1}, ונכיר גם אותן": "{1} için {0} duş daha kaydedin, onu da tanıyalım",
@@ -71,9 +67,6 @@
  "עם הדוד שדלוק עכשיו": "şu an açık olan rezistansla",
  "כולם כבר התקלחו": "Herkes duşunu aldı",
  "אף אחד לא מתקלח": "Kimse duş almıyor",
- "מקלחת": "duş",
- "מקלחות": "duş",
- "בדוד נשאר מספיק לעוד ~{0} {1} בלי דוד": "Depoda rezistanssız ~{0} {1} daha yetecek su var",
  "למקלחת נוספת צריך להדליק דוד כ-{0} דקות": "Bir duş daha için rezistansı yaklaşık {0} dakika açmak gerekir",
  "מספיק": "Yeterli",
  "לכולם": "Herkese yeter",
@@ -446,5 +439,9 @@
  "חזרה לאתר עכשיו": "Şimdi siteye dön",
  "ההודעה נשלחת למפעיל האתר. אם צירפתם מייל – נענה אליו.": "Mesaj site işletmecisine gönderilir. E-posta eklediyseniz ona yanıt veririz.",
  "<a href=\"./\">→ חזרה למד דוד שמש</a> · <a href=\"faq.html\">שאלות ותשובות</a>": "<a href=\"./\">← Güneş Su Isıtıcısı Ölçer'e dön</a> · <a href=\"faq.html\">Sık Sorulan Sorular</a>",
- "דוד שמש": "Güneş Su"
+ "דוד שמש": "Güneş Su",
+ "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – {0}: {1} בלי להדליק דוד (במקום {2}). השמש תספיק לחמם את הדוד מחדש עד הערב.{3}</p></div>": "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>İpucu:</b> akşam yerine gün içinde duş – {0}: rezistansı açmadan {1} (şu an: {2}). Güneş, depoyu akşama kadar yeniden ısıtır.{3}</p></div>",
+ "{0} (עד {1})": "{0} (en geç {1})",
+ "בדוד נשאר מספיק לעוד מקלחת אחת בלי דוד": "Depoda rezistans açmadan bir duş daha yetecek kadar su var",
+ "בדוד נשאר מספיק לעוד ~{0} מקלחות בלי דוד": "Depoda rezistans açmadan ~{0} duş daha yetecek kadar su var"
 }

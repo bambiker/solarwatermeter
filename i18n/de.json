@@ -30,12 +30,8 @@
  "<p class=\"advice warn\">🔥 להשאיר דלוק עוד כ-{0} דקות – ואז יספיק לכולם ברצף.{1}</p>": "<p class=\"advice warn\">🔥 Noch ca. {0} Minuten anlassen – dann reicht es für alle nacheinander.{1}</p>",
  "{0} מתוך {1}": "{0} von {1}",
  "~{0} מקלחות": "~{0} Duschen",
- "{0} עד {1}": "{0} bis {1}",
- "יתקלחו": "duschen",
- "יתקלח/תתקלח": "duscht",
  "יספיק לכולם": "reicht es für alle",
  "יספיק ל-{0} מתוך {1}": "reicht es für {0} von {1}",
- "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> אם {0} {1} במהלך היום במקום בערב – {2} בלי להדליק דוד (במקום {3}). השמש תספיק לחמם את הדוד מחדש עד הערב.{4}</p></div>": "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>Tipp:</b> Wenn {0} tagsüber statt abends {1}, {2} ohne Heizstab (statt {3}). Die Sonne heizt den Speicher bis zum Abend wieder auf.{4}</p></div>",
  "<section class=\"card know money\">\n      <div class=\"know-h\">💰 השמש חסכה לכם</div>\n      <div class=\"money-row\">\n        <div><b>{0}</b><span>מאז שהתחלתם להשתמש ({1})</span></div>\n      </div>\n      <p class=\"note\">לעומת דוד חשמלי בלבד: {2} המקלחות שנרשמו צריכות כ-{3} קוט״ש, ובפועל הדוד החשמלי עבד כ-{4} קוט״ש. לפי {5} {6} לקוט״ש. <a href=\"faq.html#savings\">איך מחשבים?</a></p>\n    </section>": "<section class=\"card know money\">\n      <div class=\"know-h\">💰 Das hat euch die Sonne gespart</div>\n      <div class=\"money-row\">\n        <div><b>{0}</b><span>seit ihr dabei seid ({1})</span></div>\n      </div>\n      <p class=\"note\">Verglichen mit rein elektrischem Heizen: Die {2} eingetragenen Duschen brauchen ca. {3} kWh, tatsächlich lief der Heizstab für ca. {4} kWh. Bei {5} {6} pro kWh. <a href=\"faq.html#savings\">Wie wird das berechnet?</a></p>\n    </section>",
  "הוסיפו את בני הבית (בלשונית \"משפחה\"), וכל אחד יילמד בנפרד": "Fügt die Leute im Haushalt hinzu (im Tab „Familie“), dann lernt die Seite jede Person einzeln",
  "עוד {0} מקלחות של {1}, ונכיר גם אותן": "Noch {0} Duschen von {1}, dann kennen wir auch sie",
@@ -71,9 +67,6 @@
  "עם הדוד שדלוק עכשיו": "mit dem Heizstab, der gerade an ist,",
  "כולם כבר התקלחו": "Alle haben schon geduscht",
  "אף אחד לא מתקלח": "Niemand duscht",
- "מקלחת": "Dusche",
- "מקלחות": "Duschen",
- "בדוד נשאר מספיק לעוד ~{0} {1} בלי דוד": "Im Speicher ist noch genug für ~{0} {1} ohne Heizstab",
  "למקלחת נוספת צריך להדליק דוד כ-{0} דקות": "Für eine weitere Dusche den Heizstab ca. {0} Minuten einschalten",
  "מספיק": "genug",
  "לכולם": "für alle",
@@ -446,5 +439,9 @@
  "חזרה לאתר עכשיו": "Jetzt zurück zur Seite",
  "ההודעה נשלחת למפעיל האתר. אם צירפתם מייל – נענה אליו.": "Die Nachricht geht an den Betreiber der Seite. Wenn ihr eine E-Mail angegeben habt, antworten wir dorthin.",
  "<a href=\"./\">→ חזרה למד דוד שמש</a> · <a href=\"faq.html\">שאלות ותשובות</a>": "<a href=\"./\">← Zurück zum Solar-Warmwasser-Rechner</a> · <a href=\"faq.html\">Fragen & Antworten</a>",
- "דוד שמש": "Solar-Rechner"
+ "דוד שמש": "Solar-Rechner",
+ "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – {0}: {1} בלי להדליק דוד (במקום {2}). השמש תספיק לחמם את הדוד מחדש עד הערב.{3}</p></div>": "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>Tipp:</b> tagsüber statt abends duschen – {0}: dann {1} ohne Heizstab (statt {2}). Die Sonne heizt den Speicher bis zum Abend wieder auf.{3}</p></div>",
+ "{0} (עד {1})": "{0} (bis {1})",
+ "בדוד נשאר מספיק לעוד מקלחת אחת בלי דוד": "Im Speicher reicht es noch für eine Dusche ohne Heizstab",
+ "בדוד נשאר מספיק לעוד ~{0} מקלחות בלי דוד": "Im Speicher reicht es noch für ~{0} Duschen ohne Heizstab"
 }
