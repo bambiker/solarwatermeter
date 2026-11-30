@@ -1,0 +1,33 @@
+{
+  "name": "Misuratore Solare",
+  "short_name": "Boiler solare",
+  "lang": "it",
+  "dir": "ltr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f3",
+  "theme_color": "#e08a00",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "description": "Quante docce calde darà stasera lo scaldabagno solare? Calcolatore gratuito in base al sole e alle nuvole da voi: quanti minuti accendere la resistenza elettrica, quando conviene fare la doccia – e impara il vostro boiler e la vostra famiglia.",
+  "id": "./",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://bambiker.github.io/solarwatermeter/it/manifest.webmanifest"
+    }
+  ],
+  "scope": "./"
+}

@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="hi">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-C3D1WL4QBC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-C3D1WL4QBC');
+</script>
+<meta charset="utf-8"/>
+<script src="../i18n/hi.js?v=20261130b"></script>
+<script src="../i18n.js?v=20261130b"></script>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>गीज़र कब चालू करें? मौसम के हिसाब से सोलर वॉटर हीटर कैलकुलेटर | सोलर हीटर मीटर</title>
+<meta content="आज शाम सोलर वॉटर हीटर में कितने लोगों के लिए गरम पानी होगा? आपके यहाँ की धूप और बादलों के हिसाब से मुफ़्त कैलकुलेटर: गीज़र कितने मिनट चालू करें, कब नहाना सबसे अच्छा है – और यह आपकी टंकी और परिवार के बारे में सीखता है।" name="description"/>
+<link href="https://bambiker.github.io/solarwatermeter/hi/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="hi_IN" property="og:locale"/>
+<meta content="सोलर हीटर मीटर" property="og:site_name"/>
+<meta content="गीज़र कब चालू करें? मौसम के हिसाब से सोलर वॉटर हीटर कैलकुलेटर | सोलर हीटर मीटर" property="og:title"/>
+<meta content="आज शाम सोलर वॉटर हीटर में कितने लोगों के लिए गरम पानी होगा? आपके यहाँ की धूप और बादलों के हिसाब से मुफ़्त कैलकुलेटर: गीज़र कितने मिनट चालू करें, कब नहाना सबसे अच्छा है – और यह आपकी टंकी और परिवार के बारे में सीखता है।" property="og:description"/>
+<meta content="https://bambiker.github.io/solarwatermeter/hi/" property="og:url"/>
+<meta content="https://bambiker.github.io/solarwatermeter/og-image.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="../apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#e08a00" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --surface: #ffffff;
+    --ink: #1d1d1f;
+    --ink-2: #55555c;
+    --ink-3: #8a8a92;
+    --line: #e4e2dd;
+    --sun: #e08a00;
+    --sun-soft: #f3c77a;
+    --clear: #9a9aa2;
+    --good: #2e7d32;
+    --mid: #b26a00;
+    --bad: #c62828;
+    --accent: #1f5fbf;
+    --hot: #d84315;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141416; --surface: #1d1d20; --ink: #f2f2f4; --ink-2: #b5b5bc; --ink-3: #85858d;
+      --line: #313136; --sun: #f5a524; --sun-soft: #7a5a22; --clear: #7c7c85;
+      --good: #66bb6a; --mid: #f0a040; --bad: #ef6b6b; --accent: #6ea2f0; --hot: #ff7a50;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141416; --surface: #1d1d20; --ink: #f2f2f4; --ink-2: #b5b5bc; --ink-3: #85858d;
+    --line: #313136; --sun: #f5a524; --sun-soft: #7a5a22; --clear: #7c7c85;
+    --good: #66bb6a; --mid: #f0a040; --bad: #ef6b6b; --accent: #6ea2f0; --hot: #ff7a50;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  span[dir="ltr"] { unicode-bidi: isolate; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: Heebo, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; line-height: 1.5;
+  }
+  body.has-actions { padding-bottom: 88px; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+  .lang-row { display: flex; justify-content: flex-end; margin-bottom: -6px; }
+  .lang-pick { font: inherit; font-size: .85rem; border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; background: var(--surface); color: inherit; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+  h1 .logo { width: 44px; height: 44px; }
+  .install { margin-inline-start: auto; font-size: .85rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; border-color: var(--sun); color: var(--sun); }
+  .install-help { margin-bottom: 16px; font-size: .92rem; }
+  .install-help p { margin: 0 0 6px; }
+  .sub { color: var(--ink-2); margin: 0 0 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .loc { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+  .loc .place { font-weight: 600; margin-inline-end: auto; }
+  .loc-q { display: flex; gap: 8px; }
+  /* once the place is known it's a slim bar; "שינוי" opens the search again */
+  .loc #locEdit { display: none; }
+  #locHome .loc:not(.asking):not(.editing) { padding: 10px 16px; }
+  #locHome .loc:not(.asking):not(.editing) > :not(.place):not(#locEdit) { display: none; }
+  #locHome .loc:not(.asking):not(.editing) #locEdit { display: inline; }
+  .loc .ask-only { display: none; }
+  /* first visit: what this is, then just the town – no permission prompt unless they choose it */
+  .loc.asking { flex-direction: column; align-items: stretch; gap: 12px; padding: 24px 20px; border-radius: 22px; }
+  .loc.asking .place:empty { display: none; }
+  .loc.asking .ask-only { display: block; margin: 0; }
+  .loc.asking .loc-q input { flex: 1; min-height: 50px; border-radius: 14px; font-size: 1.05rem; }
+  .loc.asking .loc-q button { min-height: 50px; border-radius: 14px; padding: 0 18px; background: var(--accent); border-color: var(--accent); color: var(--surface); font-weight: 700; }
+  .loc.asking #results button { min-height: 46px; border-radius: 12px; padding: 8px 14px; }
+  .loc.asking #geo { min-height: 46px; border-radius: 14px; border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .loc-ask { flex-basis: 100%; }
+  .loc-ask h2 { font-size: 1.8rem; line-height: 1.15; font-weight: 800; margin: 0 0 8px; }
+  .loc-ask p { margin: 0; color: var(--ink-2); font-size: 1.05rem; }
+  .how { list-style: none; counter-reset: how; margin: 14px 0 4px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .how li { counter-increment: how; display: flex; gap: 10px; align-items: center; }
+  .how li::before { content: counter(how); flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .9rem; color: var(--mid); background: color-mix(in srgb, var(--sun) 18%, var(--surface)); }
+  .loc-ask label { display: block; margin-top: 14px; font-weight: 700; color: var(--ink); }
+  .loc .or { text-align: center; }
+  #locSlot .loc { border: none; padding: 0; margin: 8px 0 0; background: none; }
+  .home-loc { margin: 12px 0 4px; }
+  .home-loc .k { color: var(--ink-2); font-size: .9rem; font-weight: 600; }
+  #famPlace { font-weight: 600; color: var(--ink-2); margin: -12px 0 16px; }
+  input, button, select {
+    font: inherit; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px;
+  }
+  a { color: var(--accent); }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--ink-3); }
+  button:disabled { opacity: .45; cursor: default; }
+  #results { display: flex; flex-direction: column; gap: 4px; }
+  #results button { text-align: start; }
+  .days { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; align-items: start; }
+  .day.today { border: 2px solid var(--sun); }
+  .day.today .score .num { font-size: 4.2rem; }
+  .day.yesterday .score .num { font-size: 2.2rem; }
+  .day.yesterday h2 { color: var(--ink-2); }
+  @media (max-width: 720px) { .days { grid-template-columns: 1fr; } }
+  .day h2 { font-size: 1.1rem; margin: 0; }
+  .day .date { color: var(--ink-3); font-size: .9rem; }
+  .score { display: flex; align-items: baseline; gap: 10px; margin: 12px 0 4px; }
+  .score .num { font-size: 3.2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .score .of { color: var(--ink-3); }
+  .badge { font-size: .85rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; border: 1px solid currentColor; }
+  .badge.good { color: var(--good); } .badge.mid { color: var(--mid); } .badge.bad { color: var(--bad); }
+  .note { color: var(--ink-2); font-size: .85rem; margin: 0 0 10px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+  .stat .k { color: var(--ink-3); font-size: .8rem; }
+  .stat .v { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .chart { position: relative; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .8rem; color: var(--ink-2); margin-top: 6px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-inline-end: 4px; }
+  .tip {
+    position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 8px; padding: 6px 8px; font-size: .8rem; box-shadow: 0 4px 14px rgba(0,0,0,.12);
+    white-space: nowrap; display: none; z-index: 2;
+  }
+  .compare { margin-top: 16px; }
+  .compare strong { font-variant-numeric: tabular-nums; }
+  .grid-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
+  .grid-inputs label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--ink-2); }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: start; }
+  th { color: var(--ink-3); font-weight: 500; font-size: .85rem; }
+  .err { color: var(--bad); }
+  .fam { margin-top: 16px; }
+  .fam h2 { font-size: 1.15rem; margin: 0 0 10px; }
+  details.fam summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; }
+  .tank-now { display: flex; gap: 32px; flex-wrap: wrap; margin-bottom: 8px; }
+  .tank-now .k { color: var(--ink-3); font-size: .8rem; }
+  .tank-now .big { font-size: 2.6rem; font-weight: 700; line-height: 1.1; color: var(--hot); font-variant-numeric: tabular-nums; }
+  .acc { font-weight: 600; margin: 4px 0 8px; }
+  .about { margin-top: 28px; color: var(--ink-2); font-size: .92rem; }
+  .about h2 { font-size: 1.05rem; color: var(--ink); margin: 0 0 6px; }
+  .about ul { padding-inline-start: 20px; margin: 6px 0; }
+  .about a { color: var(--accent); }
+  .welcome { margin-bottom: 12px; border: none; border-radius: 22px; padding: 18px 20px; background: color-mix(in srgb, var(--accent) 11%, var(--surface)); }
+  .welcome h2 { font-size: 1.2rem; font-weight: 800; margin: 0 0 8px; }
+  .welcome p { margin: 0 0 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+  .chips span { background: color-mix(in srgb, var(--sun) 15%, transparent); border-radius: 999px; padding: 2px 10px; font-weight: 600; }
+  .journal-h { font-weight: 600; margin: 16px 0 4px; }
+  .log-scroll { overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .log-scroll .logs { margin-top: 0; }
+  .log-scroll thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+  .boil-row td { color: var(--ink-2); }
+  a.why { font-weight: 400; font-size: .85rem; white-space: nowrap; }
+  .tank-now .drop { align-self: end; max-width: 260px; margin: 0 0 6px; }
+  .slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 14px; }
+  .slot { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; border-inline-start: 4px solid var(--line); }
+  .slot.ok { border-inline-start-color: var(--good); }
+  .slot.partial { border-inline-start-color: var(--mid); }
+  .slot.cold { border-inline-start-color: var(--bad); }
+  .slot-t { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .who { list-style: none; padding: 0; margin: 6px 0; }
+  .who li { padding: 2px 0; }
+  .advice { margin: 6px 0 0; font-weight: 600; font-size: .9rem; }
+  .advice.ok { color: var(--good); } .advice.warn { color: var(--mid); }
+  .log-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 10px; }
+  .log-form label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--ink-2); }
+  .log-form label.chk { flex-direction: row; align-items: center; gap: 6px; padding-bottom: 8px; }
+  .out-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+  .out-btns button { padding: 10px 14px; font-weight: 600; }
+  .logs, .members { margin-top: 12px; }
+  .members input:not([type=checkbox]) { width: 100%; min-width: 60px; }
+  .add-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .x { padding: 2px 8px; color: var(--ink-3); }
+  .x.arm { color: var(--surface); background: var(--bad); border-color: var(--bad); font-weight: 700; white-space: nowrap; }
+  .toast { position: fixed; inset-inline: 16px; bottom: calc(150px + env(safe-area-inset-bottom)); z-index: 30; max-width: 560px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 14px;
+    background: var(--ink); color: var(--bg); box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+  .toast button { border: none; background: none; color: inherit; font-weight: 800; text-decoration: underline; padding: 6px 4px; }
+  .x:disabled { opacity: .3; cursor: default; }
+  button.primary { background: var(--sun); border-color: var(--sun); color: #fff; font-weight: 600; padding: 8px 16px; }
+  button.linkish { border: none; background: none; color: var(--accent); padding: 0; font-size: .85rem; }
+  details.adv { margin-top: 14px; }
+  .boiler-on { font-weight: 600; color: var(--mid); margin: 4px 0 10px; }
+  details.adv summary { cursor: pointer; color: var(--ink-2); font-size: .9rem; }
+  .file-btn { font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+
+  /* ---------- The answer first: tonight's showers, the solar index, a tip, how well we know you ---------- */
+  .hero { display: flex; flex-direction: column; gap: 14px; margin-bottom: 12px; border-radius: 22px; padding: 18px; }
+  .hero-top { display: flex; gap: 16px; align-items: center; }
+  .hero .tank { flex: none; width: 64px; height: auto; }
+  .hero .k { color: var(--ink-2); font-size: .95rem; }
+  .hero .big { font-size: 2.3rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .hero .icons { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; color: var(--hot); }
+  .hero .icons .off { color: var(--line); }
+  .hero .note { margin: 0; }
+  .hero .advice { margin: 0; }
+  .people { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
+  .people li { background: var(--bg); border-radius: 12px; }
+  .people button { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: none; border-radius: 12px;
+    background: none; color: inherit; font-weight: 500; text-align: start; }
+  .people button:disabled { opacity: 1; cursor: default; }
+  .people .dot { flex: none; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+  .people .ok .dot { background: var(--hot); color: var(--surface); }
+  .people .heat .dot { border: 2px solid var(--accent); }
+  .people .heat { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+  .people .away { opacity: .6; }
+  .people .away .dot { border: 2px dashed var(--ink-3); }
+  .people .st { margin-inline-start: auto; font-size: .8rem; color: var(--ink-2); white-space: nowrap; }
+  .people .heat .st { color: var(--accent); font-weight: 700; }
+  .seg { display: flex; gap: 4px; background: var(--bg); border-radius: 999px; padding: 3px; align-self: flex-start; }
+  .seg button { border: none; background: none; color: var(--ink-2); font: inherit; font-weight: 600; font-size: .9rem; padding: 6px 14px; border-radius: 999px; min-height: 36px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .people.order { grid-template-columns: 1fr; }
+  .people .mv { display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 10px; min-height: 44px; font-weight: 500; }
+  .people .mv .n { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .people .mv button { width: 44px; min-height: 40px; justify-content: center; background: var(--surface); border: 1px solid var(--line); padding: 0; }
+  .people .mv button:first-of-type { margin-inline-start: auto; }
+  .people .mv button:disabled { opacity: .35; }
+  .order-ctl { margin: -6px 0 0; font-size: .9rem; }
+  .hero-strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: .92rem; color: var(--ink-2); }
+  .hero-strip a { margin-inline-start: auto; font-weight: 700; color: var(--accent); text-decoration: none; }
+  .idx { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; padding: 12px 16px; border-radius: 18px; }
+  .idx-num { display: flex; flex-direction: column; align-items: center; min-width: 56px; }
+  .idx-num b { font-size: 2rem; font-weight: 800; line-height: 1; color: var(--mid); font-variant-numeric: tabular-nums; }
+  .idx-num span { font-size: .75rem; color: var(--ink-2); }
+  .idx-main { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .idx-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .idx-h a { font-size: .85rem; color: var(--accent); text-decoration: none; white-space: nowrap; }
+  .idx .note { margin: 0; }
+  .bar { position: relative; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--sun) 16%, var(--surface)); }
+  .bar > i { display: block; height: 100%; border-radius: 4px; background: var(--sun); }
+  .bar > b { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--ink-2); }
+  .tip-card { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; padding: 12px 14px; border-radius: 18px; background: color-mix(in srgb, var(--sun) 15%, var(--surface)); }
+  .tip-card p { margin: 0; }
+  .fault { margin: 0 0 12px; border: 2px solid var(--bad); border-radius: 18px; padding: 12px 14px; }
+  .fault p { margin: 0 0 6px; }
+  .fault .note { margin: 0; }
+  .know { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; padding: 12px 14px; border-radius: 18px; }
+  .know-h { display: flex; justify-content: space-between; font-weight: 700; }
+  .know-h span, .learned .know-h span { color: var(--accent); }
+  .know .bar, .learned .bar { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+  .know .bar > i, .learned .bar > i { background: var(--accent); }
+  .know .note { margin: 0; }
+  .money-row { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+  .money-row div { display: flex; flex-direction: column; }
+  .money-row b { font-size: 1.8rem; font-weight: 800; line-height: 1.1; color: var(--good); font-variant-numeric: tabular-nums; }
+  .money-row span { font-size: .85rem; color: var(--ink-2); }
+  details.more { margin: 4px 0 16px; }
+  details.more > summary { cursor: pointer; list-style: none; font-weight: 700; color: var(--accent); padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  details.more > summary::-webkit-details-marker { display: none; }
+  details.more[open] > summary { margin-bottom: 12px; }
+  details.more .compare { margin: 16px 0; }
+
+  /* ---------- Quick actions (bottom bar) and their sheets ---------- */
+  .actions { position: fixed; inset-inline: 0; bottom: 0; z-index: 10; max-width: 980px; margin: 0 auto; display: flex; gap: 8px;
+    padding: 14px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 40%); }
+  .actions button { min-height: 56px; border-radius: 28px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; }
+  .act-shower { flex: 1; background: var(--hot); border-color: var(--hot); color: var(--surface); font-weight: 800 !important; font-size: 1.1rem; box-shadow: 0 6px 18px color-mix(in srgb, var(--hot) 30%, transparent); }
+  .act-shower:hover { border-color: var(--hot); }
+  .act-boil { padding: 0 16px; }
+  .act-boil.on { border-color: var(--mid); color: var(--mid); }
+  .sheet-wrap { position: fixed; inset: 0; z-index: 20; background: rgba(20, 20, 22, .45); display: flex; align-items: flex-end; justify-content: center; }
+  .sheet { position: relative; width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; background: var(--surface); border-radius: 24px 24px 0 0;
+    padding: 10px 20px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 16px; }
+  .sheet .grab { width: 44px; height: 5px; border-radius: 3px; background: var(--line); align-self: center; }
+  .sheet h2 { font-size: 1.3rem; font-weight: 800; margin: 0; }
+  .sheet .note { margin: 0; }
+  .sheet-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .sheet .k { font-weight: 700; color: var(--ink-2); }
+  .sheet-close { position: absolute; top: 10px; inset-inline-end: 12px; border: none; background: none; font-size: 1.2rem; color: var(--ink-2); padding: 6px 10px; }
+  .who-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .who-chips button { min-height: 44px; border-radius: 22px; padding: 0 16px; }
+  .who-chips button[aria-pressed="true"] { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--accent); font-weight: 700; }
+  .who-chips .add { border-style: dashed; color: var(--ink-2); }
+  .outs { display: flex; flex-direction: column; gap: 8px; }
+  .outs button { min-height: 58px; border-radius: 16px; display: flex; align-items: center; gap: 12px; padding: 8px 14px; font-weight: 700; text-align: start; }
+  .outs svg { flex: none; }
+  .boil-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .boil-grid button { min-height: 52px; border-radius: 14px; font-weight: 700; }
+  .boil-grid .wide { grid-column: 1 / -1; }
+  .done-ic { align-self: center; width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--good); background: color-mix(in srgb, var(--good) 15%, var(--surface)); }
+  .done-h { text-align: center; }
+  .done-h h2 { font-size: 1.6rem; }
+  .learned { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+  .learned p { margin: 0; }
+  .big-btn { min-height: 52px; border-radius: 26px; font-weight: 700; }
+  .big-btn.dark { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+  /* ---------- Bottom navigation: today / journal / family / settings ---------- */
+  .tabs { position: fixed; inset-inline: 0; bottom: 0; z-index: 11; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  .tabs button { border: none; border-radius: 0; background: none; min-height: 60px; padding: 4px 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 2px; font-size: .8rem; color: var(--ink-2); }
+  .tabs button[aria-current="page"] { color: var(--accent); font-weight: 700; }
+  body.has-tabs { padding-bottom: 150px; }
+  body.has-tabs .actions { bottom: calc(60px + env(safe-area-inset-bottom)); padding-bottom: 10px; }
+  body[data-tab="today"] [data-pane]:not([data-pane="today"]),
+  body[data-tab="log"] [data-pane]:not([data-pane="log"]),
+  body[data-tab="family"] [data-pane]:not([data-pane="family"]),
+  body[data-tab="settings"] [data-pane]:not([data-pane="settings"]) { display: none !important; }
+
+  .learned-box { margin: 14px 0; }
+  .learned-box h3 { font-size: 1rem; margin: 0 0 4px; }
+  .months td { font-size: .9rem; white-space: nowrap; }
+  .mbar { display: inline-block; width: 70px; height: 8px; border-radius: 4px; vertical-align: middle; background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+  .mbar > i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+
+  .countdown { position: fixed; top: calc(8px + env(safe-area-inset-top)); inset-inline: 16px; z-index: 25; max-width: 560px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 8px 14px; border-radius: 14px;
+    background: var(--ink); color: var(--bg); box-shadow: 0 6px 18px rgba(0, 0, 0, .25); font-size: .95rem; }
+  .countdown b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .countdown .linkish { color: inherit; text-decoration: underline; font-size: .82rem; }
+
+  .contact-card { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .contact-card .note { margin: 0; }
+  .contact-card a.btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; }
+  footer { color: var(--ink-3); font-size: .8rem; margin-top: 24px; }
+  footer a { color: var(--accent); }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "सोलर हीटर मीटर",
+ "url": "https://bambiker.github.io/solarwatermeter/",
+ "inLanguage": "he",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "Any",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "ILS"
+ },
+ "description": "आज शाम सोलर वॉटर हीटर में कितने लोगों के लिए गरम पानी होगा? आपके यहाँ की धूप और बादलों के हिसाब से मुफ़्त कैलकुलेटर: गीज़र कितने मिनट चालू करें, कब नहाना सबसे अच्छा है – और यह आपकी टंकी और परिवार के बारे में सीखता है।"
+}
+</script>
+<link href="https://bambiker.github.io/solarwatermeter/" hreflang="he" rel="alternate"/>
+<link href="https://bambiker.github.io/solarwatermeter/en/" hreflang="en" rel="alternate"/>
+<link href="https://bambiker.github.io/solarwatermeter/ar/" hreflang="ar" rel="alternate"/>
+<link href="https://bambiker.github.io/solarwatermeter/ru/" hreflang="ru" rel="alternate"/>
+<link href="https://bambiker.github.io/solarwatermeter/el/" hreflang="el" rel="alternate"/>
+<link href="https://bambiker.github.io/solarwatermeter/tr/" hreflang="tr" rel="alternate"/>
+<link href="https://bambiker.github.io/solarwatermeter/de/" hreflang="de" rel="alternate"/>
+<link href="https://bambiker.github.io/solarwatermeter/es/" hreflang="es" rel="alternate"/>
+<link href="https://bambiker.github.io/solarwatermeter/pt/" hreflang="pt-BR" rel="alternate"/>
+<link href="https://bambiker.github.io/solarwatermeter/fr/" hreflang="fr" rel="alternate"/>
+<link href="https://bambiker.github.io/solarwatermeter/it/" hreflang="it" rel="alternate"/>
+<link href="https://bambiker.github.io/solarwatermeter/zh/" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://bambiker.github.io/solarwatermeter/hi/" hreflang="hi" rel="alternate"/>
+<link href="https://bambiker.github.io/solarwatermeter/" hreflang="x-default" rel="alternate"/>
+<link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/">
+<link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/">
+<link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/">
+<link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/">
+<link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/">
+<link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/">
+<link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/">
+<link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/">
+<link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/">
+<link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/">
+<link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/">
+<link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/">
+</head>
+<body data-tab="today">
+<main>
+<div class="lang-row"><select aria-label="भाषा · Language" class="lang-pick"></select></div>
+<h1><img alt="" class="logo" src="../logo.png"/>सोलर हीटर मीटर<button class="install" hidden="" id="install" type="button">📲 इंस्टॉल करें</button></h1>
+<div class="card install-help" hidden="" id="installHelp"></div>
+<p class="sub" data-pane="today">साइट देखती है कि आज कितनी धूप रही, और उससे अंदाज़ा लगाती है कि सोलर वॉटर हीटर कितने लोगों के लिए काफ़ी होगा।<br/>आप साइट जितना ज़्यादा इस्तेमाल करेंगे, वह आपको उतना बेहतर जानेगी और उसका अनुमान उतना सटीक होगा।<br/><a href="faq.html">सवाल-जवाब ❓</a> · <a href="contact.html">संपर्क करें ✉️</a></p>
+<p class="note" data-pane="today" hidden="" id="famPlace"></p>
+<div data-pane="today" id="locHome"><div class="card loc" id="locCard">
+<div class="loc-ask" hidden="" id="locAsk">
+<h2>आज शाम गरम पानी होगा?</h2>
+<p>साइट देखती है कि आज आपके यहाँ कितनी धूप है, और बताती है कि सोलर वॉटर हीटर कितने लोगों के नहाने के लिए काफ़ी होगा – और गीज़र कब चालू करना ठीक रहेगा।</p>
+<ol class="how">
+<li>अपना शहर चुनें</li>
+<li>देखें कि आज शाम कितने लोग गरम पानी से नहा सकेंगे</li>
+<li>नहाने के बाद बताएँ कि पानी कैसा था – और अनुमान सटीक होता जाता है</li>
+</ol>
+<label for="q">घर किस शहर में है?</label>
+</div>
+<span class="place" id="place">…</span>
+<button class="linkish" id="locEdit" type="button">लोकेशन बदलें</button>
+<div class="loc-q">
+<input aria-label="शहर खोजें" autocomplete="off" id="q" placeholder="जैसे: जयपुर" type="search"/>
+<button id="search" type="button">खोजें</button>
+</div>
+<div id="results" style="flex-basis:100%"></div>
+<p class="note ask-only or">या</p>
+<button id="geo" type="button">📍 फ़ोन की लोकेशन से</button>
+<p class="note ask-only">फ़ोन अनुमति माँगेगा। लोकेशन सिर्फ़ आपके डिवाइस में सेव रहती है और सिर्फ़ धूप के अनुमान के लिए इस्तेमाल होती है। न रजिस्ट्रेशन, न निजी जानकारी।</p>
+</div></div>
+<noscript><p class="card">मौसम के हिसाब से टंकी का हाल निकालने के लिए साइट को JavaScript चाहिए।</p></noscript>
+<div class="note" id="status"></div>
+<div data-pane="today" id="summary"></div>
+<div data-pane="today" id="indexCard"></div>
+<div data-pane="today" id="tips"></div>
+<div data-pane="today" id="welcome"></div>
+<details class="more" data-pane="today" hidden="" id="moreBox">
+<summary>📊 विवरण और ग्राफ़ – पूरे दिन धूप और टंकी</summary>
+<div class="days" id="days"></div>
+<div class="card compare" hidden="" id="compare"></div>
+<div id="tankSlot"></div>
+</details>
+<div id="family"></div>
+<section class="about" data-pane="today">
+<h2>सोलर वॉटर हीटर कैलकुलेटर: आज शाम कितना गरम पानी होगा?</h2>
+<p>सोलर हीटर मीटर आपकी जगह के लिए धूप और बादलों का पूर्वानुमान देखता है (<a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo</a> का डेटा), और अंदाज़ा लगाता है कि आज टंकी कितनी गरम होगी और आज शाम बिना गीज़र चालू किए कितने लोग गरम पानी से नहा सकेंगे।</p>
+<ul>
+<li><b>गीज़र कब और कितनी देर चालू करें</b> – अगर आज शाम सबके लिए काफ़ी नहीं होगा, तो साइट बताती है कि नहाने से पहले गीज़र कितने मिनट चालू करें।</li>
+<li><b>नहाने का सबसे अच्छा समय</b> – जब तक धूप है, दिन में नहाने से धूप को शाम तक टंकी फिर से गरम करने का समय मिल जाता है।</li>
+<li><b>आपकी टंकी और परिवार के बारे में सीखता है</b> – टंकी या सोलर पैनलों का साइज़ जानने की ज़रूरत नहीं: हर बार नहाने के बाद दर्ज करें कि आख़िर तक गरम पानी था या नहीं, और साइट सटीक होती जाती है।</li>
+<li><b>परिवार की साझा डायरी</b> – घर के सब लोग अपने फ़ोन से दर्ज करते हैं, मुफ़्त में।</li>
+</ul>
+<p>आम सवाल: <a href="faq.html#how-long">गीज़र कितनी देर चालू करें?</a> · <a href="faq.html#heat-each-or-all">हर एक से पहले चालू करें या सबके लिए एक साथ?</a> · <a href="faq.html#best-time">नहाने का सबसे अच्छा समय कौन-सा है?</a> · <a href="faq.html">सोलर वॉटर हीटर पर और सवाल</a></p>
+</section>
+<footer><a href="faq.html">❓ सोलर वॉटर हीटर पर सवाल-जवाब</a> · <a href="contact.html">✉️ संपर्क करें</a> ·
+    डेटा: <a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo</a> – झुके हुए पैनल पर धूप, बादल और हवा का तापमान।
+    इंडेक्स एक स्टैंडर्ड पैनल के लिए निकाला जाता है (45° दक्षिण की ओर, पानी 50° तक), "साफ़ धूप वाला दिन" Haurwitz मॉडल से। जो घंटे अभी बीते नहीं, वे अनुमान हैं।
+    टंकी का तापमान एक सिमुलेशन है जो दर्ज किए गए नहाने से सीखता है।</footer>
+</main>
+<div class="actions" hidden="" id="actions"></div>
+<nav aria-label="मुख्य नेविगेशन" class="tabs" hidden="" id="tabs">
+<button aria-current="page" data-tab="today" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"></path></svg>आज</button>
+<button data-tab="log" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>डायरी</button>
+<button data-tab="family" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><circle cx="17" cy="9" r="2.5"></circle><path d="M17 14a5 5 0 0 1 4.5 5"></path></svg>परिवार</button>
+<button data-tab="settings" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>सेटिंग</button>
+</nav>
+<div class="sheet-wrap" hidden="" id="sheet"></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+
+  const saved = store.get('hwm.loc', null);
+  let loc = saved; // null until the user picks one
+  // In a family the home location is shared (family.js keeps it in the family settings)
+  const inFamily = () => !!store.get('hwm.sync', null) || /join=/.test(location.hash);
+
+  // ---------- Sun geometry & clear-sky model ----------
+  const rad = Math.PI / 180;
+  // Sun position at a UTC Date for lat/lon (NOAA approximation): cos(zenith), declination, hour angle
+  function sunPos(date, lat, lon) {
+    const start = Date.UTC(date.getUTCFullYear(), 0, 1);
+    const doy = (date - start) / 86400000; // fractional day of year (0-based)
+    const g = 2 * Math.PI / 365 * doy;
+    const decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g)
+      - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g)
+      - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    const eqt = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g)
+      - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g)); // minutes
+    const utcMin = date.getUTCHours() * 60 + date.getUTCMinutes() + date.getUTCSeconds() / 60;
+    const solarMin = utcMin + eqt + 4 * lon;
+    const ha = (solarMin / 4 - 180) * rad;
+    const phi = lat * rad;
+    const cz = Math.sin(phi) * Math.sin(decl) + Math.cos(phi) * Math.cos(decl) * Math.cos(ha);
+    return { cz, decl, ha, phi };
+  }
+  // Clear-sky irradiance on a collector (W/m²): Haurwitz GHI, split ~80% beam / 20% diffuse,
+  // beam projected onto the plane (tilt from horizontal, azimuth 0 = south, + = west, as Open-Meteo)
+  function clearSkyTilted(date, lat, lon, tilt, az) {
+    const { cz, decl, ha, phi } = sunPos(date, lat, lon);
+    if (cz <= 0.01) return 0;
+    const ghi = 1098 * cz * Math.exp(-0.057 / cz);
+    const sz = Math.sqrt(1 - cz * cz);
+    const cosAz = Math.max(-1, Math.min(1, (cz * Math.sin(phi) - Math.sin(decl)) / (sz * Math.cos(phi) || 1e-9)));
+    const sunAz = Math.sign(ha) * Math.acos(cosAz); // from south, + = west
+    const b = tilt * rad;
+    const cosInc = cz * Math.cos(b) + sz * Math.sin(b) * Math.cos(sunAz - az * rad);
+    const beam = 0.8 * ghi / Math.max(cz, 0.05) * Math.max(0, cosInc);
+    const diffuse = 0.2 * ghi * (1 + Math.cos(b)) / 2;
+    const ground = 0.2 * ghi * (1 - Math.cos(b)) / 2;
+    return beam + diffuse + ground;
+  }
+  // Open-Meteo radiation is the mean over the preceding hour → average 12 samples in that hour
+  function clearSkyHourMean(endUtcMs, lat, lon, tilt, az) {
+    let s = 0;
+    for (let i = 0; i < 12; i++) s += clearSkyTilted(new Date(endUtcMs - (i * 5 + 2.5) * 60000), lat, lon, tilt, az);
+    return s / 12;
+  }
+  // Collector orientation lives in the tank settings (family.js stores them in hwm.tank)
+  const panel = () => { const c = store.get('hwm.tank', {}); return { tilt: c.tilt ?? 45, az: c.azimuth ?? 0 }; };
+
+  // ---------- Solar heating index (the same for everyone at a place, whatever their tank) ----------
+  // A standard flat-plate collector, 45° facing south, heating water to 50°C: per hour it delivers
+  // max(0, η0·G − UL·(50 − air)). Cold air and weak sun can make that zero even with some sunshine.
+  const STD = { tilt: 45, az: 0, eta0: 0.7, ul: 5, water: 50 };
+  const useful = (G, ta) => Math.max(0, STD.eta0 * G - STD.ul * (STD.water - ta)); // W/m²
+  // 100 = the best clear day in the world for that collector (high, dry desert ≈ 5.5 kWh/m² of useful heat).
+  // In Israel clear days score about 45 (winter) to 68 (spring/autumn).
+  const WORLD_BEST = 5.5;
+  const indexOf = (kwh) => Math.min(100, Math.round(kwh / WORLD_BEST * 100));
+  function rating(score) {
+    if (score >= 55) return { t: $t`מחמם מצוין`, c: 'good' };
+    if (score >= 40) return { t: $t`מחמם טוב`, c: 'good' };
+    if (score >= 20) return { t: $t`מחמם חלקית`, c: 'mid' };
+    if (score >= 5) return { t: $t`מחמם מעט`, c: 'bad' };
+    return { t: $t`כמעט לא מחמם`, c: 'bad' };
+  }
+
+  // what the forecast is for, said plainly for someone new ("המיקום שלי" alone reads like a heading)
+  const placeLabel = (l) => (l.geo ? $t`📍 משתמש במיקום שלך` : $t`📍 משתמש במיקום: ` + l.name);
+
+  // ---------- Data ----------
+  async function load() {
+    if (!loc) return;
+    $('place').textContent = placeLabel(loc);
+    $('status').textContent = $t`טוען נתונים…`;
+    $('status').classList.remove('err');
+    const url = (tilt, az) => 'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat + '&longitude=' + loc.lon +
+      '&hourly=global_tilted_irradiance,shortwave_radiation,cloud_cover,temperature_2m&tilt=' + tilt + '&azimuth=' + az +
+      '&past_days=92&forecast_days=2&timezone=auto&timeformat=unixtime'; // 3 months back (the most the forecast gives): the family model learns from it
+    const get = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+    try {
+      // the index uses the standard collector; the tank model needs the family's own orientation
+      const { tilt, az } = panel();
+      const [data, own] = await Promise.all([get(url(STD.tilt, STD.az)),
+        tilt === STD.tilt && az === STD.az ? null : get(url(tilt, az))]);
+      data.hourly.tank_gti = (own || data).hourly.global_tilted_irradiance;
+      localTimes(data);
+      render(data);
+      $('status').textContent = '';
+    } catch (e) {
+      $('status').textContent = $t`שגיאה בטעינת הנתונים: ` + e.message;
+      $('status').classList.add('err');
+    }
+  }
+
+  // The hours come as UTC instants (unix): with local wall times, the hours before a change of clock
+  // (summer → winter time) would be read with today's offset and land an hour off. The local wall time of
+  // each hour is worked out here, in the location's own time zone.
+  function localTimes(data) {
+    const h = data.hourly;
+    if (!h.time.length || typeof h.time[0] !== 'number') return;
+    h.unix = h.time.map(t => t * 1000);
+    let fmt = null;
+    try { fmt = new Intl.DateTimeFormat('sv-SE', { timeZone: data.timezone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); } catch {}
+    const off = data.utc_offset_seconds * 1000;
+    h.time = h.unix.map(t => fmt ? fmt.format(t).replace(' ', 'T') : new Date(t + off).toISOString().slice(0, 16));
+  }
+
+  function buildDays(data) {
+    const off = data.utc_offset_seconds * 1000;
+    const nowUtc = Date.now();
+    const h = data.hourly;
+    const byDate = new Map();
+    // local "today" at the location; yesterday is the day before it
+    const today = new Date(nowUtc + off).toISOString().slice(0, 10);
+    const yday = new Date(Date.parse(today + 'T12:00:00Z') - 86400000).toISOString().slice(0, 10);
+    const monthAgo = new Date(Date.parse(today + 'T12:00:00Z') - 30 * 86400000).toISOString().slice(0, 10);
+    // Typical air temperature for each hour of the day over the last month: the clear-day ceiling
+    // uses it, so it reflects the season rather than whether today happened to be warm or cold
+    const typical = Array.from({ length: 24 }, (_, hr) => {
+      const v = h.time.map((t, i) => (t >= monthAgo && +t.slice(11, 13) === hr ? h.temperature_2m[i] : null)).filter(x => x != null);
+      return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 20;
+    });
+    h.time.forEach((t, i) => {
+      if (t.slice(0, 10) !== today && t.slice(0, 10) !== yday) return; // only the two days shown
+      // t is local wall time "YYYY-MM-DDTHH:MM"; convert to a UTC instant
+      const endUtc = h.unix ? h.unix[i] : Date.parse(t + ':00Z') - off;
+      const date = t.slice(0, 10);
+      if (!byDate.has(date)) byDate.set(date, []);
+      byDate.get(date).push({
+        hour: +t.slice(11, 13),
+        gti: (h.global_tilted_irradiance || h.shortwave_radiation)[i] ?? 0, // on the standard collector
+        ta: h.temperature_2m[i] ?? 20,
+        taTypical: typical[+t.slice(11, 13)],
+        cloud: h.cloud_cover[i],
+        clear: clearSkyHourMean(endUtc, data.latitude, data.longitude, STD.tilt, STD.az),
+        future: endUtc > nowUtc
+      });
+    });
+    return [yday, today].filter(d => byDate.has(d)).map((date) => {
+      const hours = byDate.get(date);
+      const sum = (arr, f) => arr.reduce((s, x) => s + f(x), 0);
+      const actual = sum(hours, x => x.gti) / 1000;     // kWh/m² on the collector
+      const heat = sum(hours, x => useful(x.gti, x.ta)) / 1000; // kWh/m² of useful heat
+      const heatSoFar = sum(hours.filter(x => !x.future), x => useful(x.gti, x.ta)) / 1000;
+      const clearHeat = sum(hours, x => useful(x.clear, x.taTypical)) / 1000;
+      const daylight = hours.filter(x => x.clear > 20);
+      const cloudAvg = daylight.length ? sum(daylight, x => x.cloud ?? 0) / daylight.length : null;
+      return {
+        date, hours, label: date === today ? $t`היום` : $t`אתמול`,
+        actual, heat, heatSoFar, clearHeat,
+        score: indexOf(heat), scoreSoFar: indexOf(heatSoFar), clearScore: indexOf(clearHeat),
+        cloudAvg
+      };
+    });
+  }
+
+  // ---------- Rendering ----------
+  const fmt = (n, d = 1) => n.toLocaleString(window.HWM_LOCALE || 'he-IL', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const ltr = (x) => `<span dir="ltr">${x}</span>`;
+  const fmtDate = (s) => new Date(s + 'T12:00:00Z').toLocaleDateString(window.HWM_LOCALE || 'he-IL', { weekday: 'long', day: 'numeric', month: 'numeric', timeZone: 'UTC' });
+
+  function render(data) {
+    renderDays(data);
+    // the navigation belongs to the page, so it shows even before family.js has run
+    $('tabs').hidden = false;
+    document.body.classList.add('has-tabs');
+    // kept so family.js can pick it up even if it loads after this fires
+    window.HWM.weather = data;
+    document.dispatchEvent(new CustomEvent('hwm:weather', { detail: data }));
+  }
+
+  function renderDays(data) {
+    const days = buildDays(data);
+    const yMax = Math.max(...days.flatMap(d => d.hours.map(x => Math.max(x.gti, x.clear))), 100);
+    $('days').innerHTML = '';
+    // today first: it's the one that matters (top on mobile, right side in RTL)
+    [...days].reverse().forEach(d => $('days').appendChild(dayCard(d, yMax)));
+    renderCompare(days);
+    renderIndex(days);
+    $('moreBox').hidden = false;
+  }
+
+  // The world-wide number, near the top for those who like a number to compare days and places
+  function renderIndex(days) {
+    const t = days.find(d => d.label === $t`היום`), y = days.find(d => d.label === $t`אתמול`);
+    if (!t) { $('indexCard').innerHTML = ''; return; }
+    const r = rating(t.score);
+    $('indexCard').innerHTML = $t`<section class="card idx">
+      <div class="idx-num"><b>${t.score}</b><span>מתוך 100</span></div>
+      <div class="idx-main">
+        <div class="idx-h"><b>מדד חימום סולארי היום</b><a href="faq.html#index">מה זה?</a></div>
+        <div class="bar" role="img" aria-label="${t.score} מתוך 100; ביום בהיר כאן ${t.clearScore}"><i style="width:${t.score}%"></i><b style="inset-inline-start:${Math.min(99, t.clearScore)}%"></b></div>
+        <p class="note">${r.t}${y ? $t` · אתמול ${y.score}` : ''} · ביום בהיר כאן ${t.clearScore}${sunAhead(t) ? $t` · כולל תחזית לשעות שנותרו` : ''}</p>
+      </div>
+    </section>`;
+  }
+  {
+    const more = $('moreBox'), key = 'hwm.open.moreBox';
+    if (store.get(key, true)) more.open = true; // open unless closed before: the charts show what the site does
+    more.addEventListener('toggle', () => store.set(key, more.open));
+  }
+
+  // the sun can still add heat today (false after sunset: the day's number is final)
+  const sunAhead = (d) => d.heat - d.heatSoFar >= 0.02;
+
+  function dayCard(d, yMax) {
+    const r = rating(d.score);
+    const el = document.createElement('section');
+    el.className = 'card day ' + (d.label === $t`היום` ? 'today' : 'yesterday');
+    el.innerHTML = $t`
+      <h2>${d.label}</h2>
+      <div class="date">${fmtDate(d.date)}</div>
+      <div class="score"><span class="num">${d.score}</span><span class="of">/ 100</span>
+        <span class="badge ${r.c}">${r.t}</span></div>
+      <p class="note">מדד חימום סולארי עולמי · 100 = היום הכי טוב בעולם</p>
+      ${sunAhead(d) ? $t`<p class="note">כולל תחזית לשעות השמש שנותרו${d.scoreSoFar ? $t` – עד עכשיו ${d.scoreSoFar}` : ''}</p>` : ''}
+      <div class="stats">
+        <div class="stat"><div class="k">חום שימושי לקולט</div><div class="v">${ltr(fmt(d.heat, 1) + ' kWh/m²')}</div></div>
+        <div class="stat"><div class="k">ביום בהיר כאן</div><div class="v">${d.clearScore}</div></div>
+        <div class="stat"><div class="k">עננות ממוצעת</div><div class="v">${d.cloudAvg == null ? '–' : Math.round(d.cloudAvg) + '%'}</div></div>
+      </div>
+      <div class="chart"></div>
+      <div class="legend">
+        <span><i style="background:var(--sun)"></i>קרינה שמחממת (W/m²)</span>
+        <span><i style="background:var(--clear);opacity:.45"></i>חלשה מדי לחימום</span>
+        <span><i style="background:var(--sun-soft)"></i>תחזית</span>
+        <span><i style="background:none;border-top:2px dashed var(--clear);border-radius:0;height:0"></i>יום בהיר</span>
+      </div>`;
+    drawChart(el.querySelector('.chart'), d, yMax);
+    return el;
+  }
+
+  function drawChart(host, d, yMax) {
+    const W = 440, H = 200, padL = 34, padR = 8, padT = 10, padB = 22;
+    const hours = d.hours;
+    const n = hours.length;
+    const bw = (W - padL - padR) / n;
+    const y = v => padT + (H - padT - padB) * (1 - v / yMax);
+    // SVG is drawn LTR (time flows left→right like a clock axis)
+    let s = $t`<svg viewBox="0 0 ${W} ${H}" direction="ltr" role="img" aria-label="קרינה שעתית ${d.label}">`;
+    const step = yMax > 800 ? 250 : 200;
+    for (let v = 0; v <= yMax; v += step) {
+      s += `<line x1="${padL}" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/>`;
+      s += `<text x="${padL - 4}" y="${y(v) + 4}" font-size="10" text-anchor="end" fill="var(--ink-3)">${v}</text>`;
+    }
+    hours.forEach((x, i) => {
+      if (x.gti <= 0) return;
+      const bx = padL + i * bw + 1, w = Math.max(bw - 2, 1), top = y(x.gti), bh = y(0) - top;
+      const r = Math.min(3, w / 2, bh);
+      // rounded top, square base
+      const heats = useful(x.gti, x.ta) > 0;
+      s += `<path d="M${bx},${y(0)} V${top + r} Q${bx},${top} ${bx + r},${top} H${bx + w - r} Q${bx + w},${top} ${bx + w},${top + r} V${y(0)} Z" fill="${!heats ? 'var(--clear)' : x.future ? 'var(--sun-soft)' : 'var(--sun)'}"${heats ? '' : ' opacity=".45"'}/>`;
+    });
+    const pts = hours.map((x, i) => `${padL + (i + 0.5) * bw},${y(x.clear)}`).join(' ');
+    s += `<polyline points="${pts}" fill="none" stroke="var(--clear)" stroke-width="2" stroke-dasharray="4 3"/>`;
+    for (let i = 0; i < n; i += 3) {
+      s += `<text x="${padL + (i + 0.5) * bw}" y="${H - 6}" font-size="10" text-anchor="middle" fill="var(--ink-3)">${String(hours[i].hour).padStart(2, '0')}</text>`;
+    }
+    s += `<line class="cross" y1="${padT}" y2="${y(0)}" stroke="var(--ink-3)" stroke-width="1" visibility="hidden"/>`;
+    s += `<rect class="hit" x="${padL}" y="0" width="${W - padL - padR}" height="${H}" fill="transparent"/></svg><div class="tip"></div>`;
+    host.innerHTML = s;
+
+    const svg = host.querySelector('svg'), tip = host.querySelector('.tip'), cross = host.querySelector('.cross');
+    const move = (ev) => {
+      const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY;
+      const sp = p.matrixTransform(svg.getScreenCTM().inverse());
+      const i = Math.max(0, Math.min(n - 1, Math.floor((sp.x - padL) / bw)));
+      const x = hours[i];
+      const cx = padL + (i + 0.5) * bw;
+      cross.setAttribute('x1', cx); cross.setAttribute('x2', cx); cross.setAttribute('visibility', 'visible');
+      const startH = String((x.hour + 23) % 24).padStart(2, '0'), endH = String(x.hour).padStart(2, '0');
+      tip.innerHTML = $t`<b>${ltr(startH + ':00–' + endH + ':00')}</b>${x.future ? $t` (תחזית)` : ''}<br>על הקולט: ${ltr(Math.round(x.gti) + ' W/m²')}<br>חום שימושי: ${ltr(Math.round(useful(x.gti, x.ta)) + ' W/m²')} (אוויר ${ltr(Math.round(x.ta) + '°')})<br>יום בהיר: ${ltr(Math.round(x.clear) + ' W/m²')}<br>עננות: ${x.cloud ?? '–'}%`;
+      tip.style.display = 'block';
+      const box = host.getBoundingClientRect();
+      let left = ev.clientX - box.left + 12;
+      if (left + tip.offsetWidth > box.width) left = ev.clientX - box.left - tip.offsetWidth - 12;
+      tip.style.left = Math.max(0, left) + 'px';
+      tip.style.top = Math.max(0, ev.clientY - box.top - tip.offsetHeight - 8) + 'px';
+    };
+    const leave = () => { tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); };
+    svg.addEventListener('pointermove', move);
+    svg.addEventListener('pointerdown', move);
+    svg.addEventListener('pointerleave', leave);
+  }
+
+  function renderCompare(days) {
+    if (days.length < 2) { $('compare').hidden = true; return; }
+    const [y, t] = days;
+    const diff = t.score - y.score;
+    const word = diff >= 3 ? $t`מחמם יותר` : diff <= -3 ? $t`מחמם פחות` : $t`דומה`;
+    $('compare').hidden = false;
+    $('compare').innerHTML = $t`<b>היום לעומת אתמול:</b> ${word} – <strong>${t.score}</strong> מול <strong>${y.score}</strong>
+      (${ltr((diff >= 0 ? '+' : '') + diff)} נק׳)${sunAhead(t) ? $t` <span class="note">(היום כולל תחזית לשעות השמש שנותרו)</span>` : ''}`;
+  }
+
+  // ---------- Location ----------
+  // fromFamily: the change came from the shared family settings, so don't echo it back
+  function setLoc(l, fromFamily) {
+    loc = l;
+    store.set('hwm.loc', l);
+    $('results').innerHTML = '';
+    $('q').value = '';
+    $('locAsk').hidden = true;
+    $('locCard').classList.remove('asking', 'editing');
+    load();
+    if (!fromFamily) document.dispatchEvent(new CustomEvent('hwm:loc', { detail: l }));
+  }
+
+  function askLoc() {
+    $('locAsk').hidden = false;
+    $('locCard').classList.add('asking');
+    $('place').textContent = '';
+  }
+
+  // ---------- Bottom navigation (each tab is a #hash, so the phone's back button returns to "today") ----------
+  const TABS = ['today', 'log', 'family', 'settings'];
+  // a tab's collapsible cards open by themselves – they are the whole page there
+  function applyTab() {
+    const t = document.body.dataset.tab;
+    if (t !== 'today') document.querySelectorAll(`details[data-pane="${t}"]`).forEach(d => { d.open = true; });
+  }
+  function showTab(tab, push) {
+    if (!TABS.includes(tab)) tab = 'today';
+    const changed = document.body.dataset.tab !== tab;
+    document.body.dataset.tab = tab;
+    document.querySelectorAll('#tabs [data-tab]').forEach(b => {
+      if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    applyTab();
+    if (push && changed) history.pushState(null, '', tab === 'today' ? location.pathname + location.search : '#' + tab);
+    if (changed) { scrollTo(0, 0); document.dispatchEvent(new CustomEvent('hwm:tab', { detail: tab })); }
+  }
+  $('tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab, true); });
+  addEventListener('popstate', () => showTab(location.hash.slice(1), false));
+  if (TABS.includes(location.hash.slice(1))) showTab(location.hash.slice(1), false);
+
+  window.HWM = {
+    get loc() { return loc; }, setLoc: (l) => setLoc(l, true), askLoc,
+    reload: () => load(), showTab: (t) => showTab(t, true), applyTab
+  };
+
+  // onFail runs when location is unavailable (denied, unsupported, timeout)
+  function useMyLocation(onFail) {
+    if (!navigator.geolocation) { onFail($t`הדפדפן לא תומך במיקום`); return; }
+    $('place').textContent = $t`📍 מאתר מיקום…`;
+    navigator.geolocation.getCurrentPosition(
+      p => setLoc({ name: inFamily() ? $t`הבית` : $t`המיקום שלי`, lat: +p.coords.latitude.toFixed(4), lon: +p.coords.longitude.toFixed(4), geo: true }),
+      e => onFail($t`לא ניתן לקבל מיקום: ` + e.message),
+      { timeout: 10000, maximumAge: 3600000 }
+    );
+  }
+  $('geo').addEventListener('click', () => useMyLocation(msg => {
+    $('place').textContent = loc ? placeLabel(loc) : '';
+    $('status').textContent = msg + (loc ? '' : $t` – אפשר לחפש עיר.`);
+  }));
+
+  let searchSeq = 0; // searching as you type: only the latest answer counts
+  async function search() {
+    const q = $('q').value.trim();
+    if (!q) return;
+    const seq = ++searchSeq;
+    $('results').textContent = $t`מחפש…`;
+    try {
+      const r = await fetch('https://geocoding-api.open-meteo.com/v1/search?count=6&language=' + (window.HWM_LANG || 'he') + '&name=' + encodeURIComponent(q));
+      const j = await r.json();
+      if (seq !== searchSeq) return;
+      const list = j.results || [];
+      $('results').innerHTML = list.length ? '' : $t`לא נמצאו תוצאות`;
+      list.forEach(c => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = [c.name, c.admin1, c.country].filter(Boolean).join(', ');
+        b.onclick = () => setLoc({ name: c.name, lat: c.latitude, lon: c.longitude });
+        $('results').appendChild(b);
+      });
+    } catch (e) { if (seq === searchSeq) $('results').textContent = $t`שגיאה בחיפוש: ` + e.message; }
+  }
+  $('search').addEventListener('click', search);
+  $('locEdit').addEventListener('click', () => { $('locCard').classList.add('editing'); $('q').focus(); });
+  $('q').addEventListener('keydown', e => { if (e.key === 'Enter') search(); });
+  let typingTimer;
+  $('q').addEventListener('input', () => {
+    clearTimeout(typingTimer);
+    if ($('q').value.trim().length >= 2) typingTimer = setTimeout(search, 450);
+  });
+
+  if (inFamily()) {
+    if (saved) load(); // family.js then applies the family's home, or asks for one
+  } else if (!saved) {
+    askLoc(); // first visit as a guest
+  } else if (saved.geo) {
+    useMyLocation(() => load()); // refresh "my location"; keep the last one if it's unavailable
+  } else {
+    load();
+  }
+})();
+</script>
+<script>
+  // Install as an app: Chrome/Android give a prompt; iPhone needs Share → Add to Home Screen
+  // Once installed, the button goes away in the browser too: the app marks itself when opened (shared storage
+  // on Android), Chrome reports it (getInstalledRelatedApps) and stops offering its prompt; on iPhone the app
+  // can't tell Safari, so the instructions have "already installed".
+  (() => {
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(() => {});
+    const btn = document.getElementById('install'), help = document.getElementById('installHelp');
+    const KEY = 'hwm.installed:' + location.pathname.replace(/[^/]*$/, ''); // per address: sites on one github.io share storage
+    const mark = () => { try { localStorage.setItem(KEY, '1'); } catch {} };
+    const hide = () => { btn.hidden = true; help.hidden = true; };
+    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) { mark(); return; } // this is the app
+    let deferred = null;
+    // Chrome offers to install only while the site isn't installed – so this also means it was removed
+    addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault(); deferred = e;
+      try { localStorage.removeItem(KEY); } catch {}
+      btn.hidden = false;
+    });
+    addEventListener('appinstalled', () => { mark(); hide(); });
+    let known = false;
+    try { known = localStorage.getItem(KEY) === '1'; } catch {}
+    if (known) return;
+    if (navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(a => { if (a.length) { mark(); hide(); } }).catch(() => {});
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    // iPhone never offers a prompt, and some Android browsers don't either: show instructions there
+    if (ios || (/android|mobile/i.test(navigator.userAgent) && !('onbeforeinstallprompt' in window))) btn.hidden = false;
+    btn.addEventListener('click', async () => {
+      if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; return; }
+      help.innerHTML = (ios
+        ? $t`<p><b>התקנה באייפון:</b> לוחצים על כפתור השיתוף <span dir="ltr">⬆️</span> בתחתית Safari ← "הוסף למסך הבית" ← "הוסף".</p>`
+        : $t`<p><b>התקנה:</b> בתפריט הדפדפן (⋮) בוחרים "התקנת אפליקציה" או "הוספה למסך הבית".</p>`)
+        + $t`<p class="note">האתר יופיע במסך הבית עם הלוגו, ויפתח כמו אפליקציה. <button type="button" class="linkish" id="installDone">כבר התקנתי – להסתיר</button></p>`;
+      help.hidden = !help.hidden;
+    });
+    help.addEventListener('click', (e) => { if (e.target.id === 'installDone') { mark(); hide(); } });
+  })();
+</script>
+<!-- ?v= changes with each release, so a phone never pairs a new page with an old cached script -->
+<script src="../config.js?v=20261130b"></script>
+<script src="../family.js?v=20261130b"></script>
+</body>
+</html>

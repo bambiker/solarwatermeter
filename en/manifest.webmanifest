@@ -1,0 +1,33 @@
+{
+  "name": "Solar Water Meter",
+  "short_name": "Solar Meter",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f3",
+  "theme_color": "#e08a00",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "description": "How many hot showers will your solar water heater have tonight? A free calculator based on the sun and clouds where you live: how many minutes to switch on the electric heater, the best time to shower – and it learns your tank and your family.",
+  "id": "./",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://bambiker.github.io/solarwatermeter/en/manifest.webmanifest"
+    }
+  ],
+  "scope": "./"
+}

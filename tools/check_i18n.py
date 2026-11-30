@@ -34,7 +34,7 @@ def check(lang):
             problems.append(('HTML tags differ', k, v))
         if HE.search(v):
             problems.append(('Hebrew left', k, v))
-        if k[:1].isspace() != v[:1].isspace() or k[-1:].isspace() != v[-1:].isspace():
+        if lang != 'zh' and (k[:1].isspace() != v[:1].isspace() or k[-1:].isspace() != v[-1:].isspace()):  # Chinese has no spaces between words
             problems.append(('leading/trailing space differs', k, v))
     extra = [k for k in tr if k not in set(src)]
     for kind, k, v in problems:

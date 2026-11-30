@@ -1,5 +1,9 @@
 [
  {
+  "key": "מישהו מהבית",
+  "ctx": "family.js: fam.members.forEach(m => { if (m.id.startsWith('gen')) m.name = $t`מישהו מהבית`; });"
+ },
+ {
   "key": "תשובה לא תקינה מהשרת (HTTP ",
   "ctx": "family.js: try { j = await r.json(); } catch { throw new Error($t`תשובה לא תקינה מהשרת (HTTP ` + r.status + ')'); }"
  },
@@ -124,16 +128,8 @@
   "ctx": "family.js: const say = (x) => x.total != null ? $t`${ltr(x.ok)} מתוך ${ltr(x.total)}` : $t`~${ltr(x.n)} מקלחות`;"
  },
  {
-  "key": " ו",
-  "ctx": "family.js: const who = Object.entries(byTime).map(([t, names]) => $t`${names.join($t` ו`)} עד ${ltr(hhmm(+t))}`).join($t`, ו`);"
- },
- {
   "key": "{0} עד {1}",
-  "ctx": "family.js: const who = Object.entries(byTime).map(([t, names]) => $t`${names.join($t` ו`)} עד ${ltr(hhmm(+t))}`).join($t`, ו`);"
- },
- {
-  "key": ", ו",
-  "ctx": "family.js: const who = Object.entries(byTime).map(([t, names]) => $t`${names.join($t` ו`)} עד ${ltr(hhmm(+t))}`).join($t`, ו`);"
+  "ctx": "family.js: const who = andJoin(Object.entries(byTime).map(([t, names]) => $t`${andJoin(names)} עד ${ltr(hhmm(+t))}`));"
  },
  {
   "key": "יתקלחו",
@@ -264,10 +260,6 @@
   "ctx": "family.js: welcome.done = $t`✅ בסדר – נרשום את כל המקלחות תחת \"מישהו מהבית\".`;"
  },
  {
-  "key": "מישהו מהבית",
-  "ctx": "family.js: if (!generic()) commit([{ op: 'member', m: { id: 'gen' + uid(), name: $t`מישהו מהבית`, liters: null, n: 0, skip: {} } }]);"
- },
- {
   "key": "עכשיו",
   "ctx": "family.js: const when = sh.isNow ? $t`עכשיו` : $t`הערב`;"
  },
@@ -369,35 +361,35 @@
  },
  {
   "key": "מתקלחים",
-  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${order.filter(isElastic).map(m => esc(m.name)).join($t` ו`)} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`"
+  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${andJoin(order.filter(isElastic).map(m => esc(m.name)))} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`} עד"
  },
  {
   "key": "מתקלח/ת",
-  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${order.filter(isElastic).map(m => esc(m.name)).join($t` ו`)} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`"
+  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${andJoin(order.filter(isElastic).map(m => esc(m.name)))} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`} עד"
  },
  {
   "key": "שלהם",
-  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${order.filter(isElastic).map(m => esc(m.name)).join($t` ו`)} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`"
+  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${andJoin(order.filter(isElastic).map(m => esc(m.name)))} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`} עד"
  },
  {
   "key": "כאן",
-  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${order.filter(isElastic).map(m => esc(m.name)).join($t` ו`)} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`"
+  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${andJoin(order.filter(isElastic).map(m => esc(m.name)))} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`} עד"
  },
  {
   "key": "יתקלחו אחרונים",
-  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${order.filter(isElastic).map(m => esc(m.name)).join($t` ו`)} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`"
+  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${andJoin(order.filter(isElastic).map(m => esc(m.name)))} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`} עד"
  },
  {
   "key": "יתקלח/תתקלח אחרון/ה",
-  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${order.filter(isElastic).map(m => esc(m.name)).join($t` ו`)} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`"
+  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${andJoin(order.filter(isElastic).map(m => esc(m.name)))} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`} עד"
  },
  {
   "key": " <b>כדאי ש{0} {1}</b>, כדי שיישארו מים חמים לאחרים.",
-  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${order.filter(isElastic).map(m => esc(m.name)).join($t` ו`)} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`"
+  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${andJoin(order.filter(isElastic).map(m => esc(m.name)))} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`} עד"
  },
  {
   "key": "<p class=\"note\">⏳ {0} בדרך כלל {1} עד שהמים החמים נגמרים, אז הדקות {2} מחושבות למקלחת רגילה – עוד דוד רק יאריך אותה.{3} <a class=\"why\" href=\"faq.html#uses-it-all\">למה?</a></p>",
-  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${order.filter(isElastic).map(m => esc(m.name)).join($t` ו`)} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`"
+  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${andJoin(order.filter(isElastic).map(m => esc(m.name)))} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`} עד"
  },
  {
   "key": "<li class=\"mv\"><span class=\"n\">{0}.</span> {1}\n        <button type=\"button\" data-move=\"{2}\" data-dir=\"-1\" aria-label=\"{3} – מוקדם יותר\" {4}>▲</button>\n        <button type=\"button\" data-move=\"{5}\" data-dir=\"1\" aria-label=\"{6} – מאוחר יותר\" {7}>▼</button></li>",

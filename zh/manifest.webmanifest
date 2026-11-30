@@ -1,0 +1,33 @@
+{
+  "name": "热水预报",
+  "short_name": "热水预报",
+  "lang": "zh-Hans",
+  "dir": "ltr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f3",
+  "theme_color": "#e08a00",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "description": "今晚太阳能热水器够洗几次热水澡？按你家那边的日照和云量免费计算：电加热要开几分钟、什么时候洗最划算——还会了解你家的热水器和家人。",
+  "id": "./",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://bambiker.github.io/solarwatermeter/zh/manifest.webmanifest"
+    }
+  ],
+  "scope": "./"
+}

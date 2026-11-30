@@ -1,0 +1,33 @@
+{
+  "name": "Medidor del Calentador Solar",
+  "short_name": "Calentador Solar",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f3",
+  "theme_color": "#e08a00",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "description": "¿Cuántas duchas calientes habrá esta noche con el calentador solar? Calculadora gratuita según el sol y las nubes de su zona: cuántos minutos encender la resistencia eléctrica, cuándo conviene ducharse – y aprende cómo son su calentador y su familia.",
+  "id": "./",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://bambiker.github.io/solarwatermeter/es/manifest.webmanifest"
+    }
+  ],
+  "scope": "./"
+}
