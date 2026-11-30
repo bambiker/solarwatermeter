@@ -30,12 +30,8 @@
  "<p class=\"advice warn\">🔥 להשאיר דלוק עוד כ-{0} דקות – ואז יספיק לכולם ברצף.{1}</p>": "<p class=\"advice warn\">🔥 Leave it on about {0} more minutes – then there’s enough for everyone back to back.{1}</p>",
  "{0} מתוך {1}": "{0} of {1}",
  "~{0} מקלחות": "~{0} showers",
- "{0} עד {1}": "{0} by {1}",
- "יתקלחו": "shower",
- "יתקלח/תתקלח": "showers",
  "יספיק לכולם": "there’s enough for everyone",
  "יספיק ל-{0} מתוך {1}": "there’s enough for {0} of {1}",
- "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> אם {0} {1} במהלך היום במקום בערב – {2} בלי להדליק דוד (במקום {3}). השמש תספיק לחמם את הדוד מחדש עד הערב.{4}</p></div>": "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>Tip:</b> if {0} {1} during the day instead of the evening, {2} without the heater (instead of {3}). The sun will have time to reheat the tank by evening.{4}</p></div>",
  "<section class=\"card know money\">\n      <div class=\"know-h\">💰 השמש חסכה לכם</div>\n      <div class=\"money-row\">\n        <div><b>{0}</b><span>מאז שהתחלתם להשתמש ({1})</span></div>\n      </div>\n      <p class=\"note\">לעומת דוד חשמלי בלבד: {2} המקלחות שנרשמו צריכות כ-{3} קוט״ש, ובפועל הדוד החשמלי עבד כ-{4} קוט״ש. לפי {5} {6} לקוט״ש. <a href=\"faq.html#savings\">איך מחשבים?</a></p>\n    </section>": "<section class=\"card know money\">\n      <div class=\"know-h\">💰 The sun saved you</div>\n      <div class=\"money-row\">\n        <div><b>{0}</b><span>since you started using it ({1})</span></div>\n      </div>\n      <p class=\"note\">Compared with electric heating only: the {2} logged showers need about {3} kWh, and the electric heater actually used about {4} kWh. At {5} {6} per kWh. <a href=\"faq.html#savings\">How is this calculated?</a></p>\n    </section>",
  "הוסיפו את בני הבית (בלשונית \"משפחה\"), וכל אחד יילמד בנפרד": "Add your household members (in the “Family” tab), and each one will be learned separately",
  "עוד {0} מקלחות של {1}, ונכיר גם אותן": "{0} more showers by {1}, and we’ll get to know them too",
@@ -71,9 +67,6 @@
  "עם הדוד שדלוק עכשיו": "with the heater that’s on now",
  "כולם כבר התקלחו": "Everyone has showered",
  "אף אחד לא מתקלח": "Nobody is showering",
- "מקלחת": "shower",
- "מקלחות": "showers",
- "בדוד נשאר מספיק לעוד ~{0} {1} בלי דוד": "The tank still has enough for ~{0} more {1} without the heater",
  "למקלחת נוספת צריך להדליק דוד כ-{0} דקות": "For another shower, switch on the heater about {0} minutes",
  "מספיק": "Yes",
  "לכולם": "for everyone",
@@ -446,5 +439,9 @@
  "חזרה לאתר עכשיו": "Back to the site now",
  "ההודעה נשלחת למפעיל האתר. אם צירפתם מייל – נענה אליו.": "The message goes to the site operator. If you included an email, we’ll reply to it.",
  "<a href=\"./\">→ חזרה למד דוד שמש</a> · <a href=\"faq.html\">שאלות ותשובות</a>": "<a href=\"./\">← Back to Solar Water Meter</a> · <a href=\"faq.html\">FAQ</a>",
- "דוד שמש": "Solar Meter"
+ "דוד שמש": "Solar Meter",
+ "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – {0}: {1} בלי להדליק דוד (במקום {2}). השמש תספיק לחמם את הדוד מחדש עד הערב.{3}</p></div>": "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>Tip:</b> Shower during the day instead of the evening – {0}: {1} without the heater (instead of {2}). The sun will have time to reheat the tank by evening.{3}</p></div>",
+ "{0} (עד {1})": "{0} (by {1})",
+ "בדוד נשאר מספיק לעוד מקלחת אחת בלי דוד": "There’s enough left in the tank for one more shower without the heater",
+ "בדוד נשאר מספיק לעוד ~{0} מקלחות בלי דוד": "There’s enough left in the tank for ~{0} more showers without the heater"
 }

@@ -38,3 +38,7 @@ plain everyday language, addressed to the family (informal "you" where the langu
    say "in Israel" where the Hebrew assumes it.
 9. Numbers, °C, liters, 24-hour times stay as they are. Western digits everywhere.
 10. Keep it about as short as the Hebrew – it is a phone screen.
+11. **Plurals**: where a word must agree with a number, write `{N|form1|form2|…}` – the word for the number in
+   `{N}`, its forms in the order of the language's plural categories (zero, one, two, few, many, other – only those the
+   language has). Russian: `{0} {0|душ|душа|душей|душа}` (one | few | many | other) → 1 душ, 3 душа, 5 душей, 0.5 душа.
+   The site picks the form with the browser's plural rules (`Intl.PluralRules`).

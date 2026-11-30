@@ -30,12 +30,8 @@
  "<p class=\"advice warn\">🔥 להשאיר דלוק עוד כ-{0} דקות – ואז יספיק לכולם ברצף.{1}</p>": "<p class=\"advice warn\">🔥 Laissez allumé encore environ {0} minutes – il y en aura alors pour tout le monde d'affilée.{1}</p>",
  "{0} מתוך {1}": "{0} sur {1}",
  "~{0} מקלחות": "~{0} douches",
- "{0} עד {1}": "{0} (avant {1})",
- "יתקלחו": "se douchent",
- "יתקלח/תתקלח": "se douche",
  "יספיק לכולם": "il y en aura pour tout le monde",
  "יספיק ל-{0} מתוך {1}": "il y en aura pour {0} sur {1}",
- "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> אם {0} {1} במהלך היום במקום בערב – {2} בלי להדליק דוד (במקום {3}). השמש תספיק לחמם את הדוד מחדש עד הערב.{4}</p></div>": "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>Astuce :</b> si {0} {1} en journée plutôt que le soir, {2} sans allumer la résistance (au lieu de {3}). Le soleil aura le temps de réchauffer le ballon d'ici le soir.{4}</p></div>",
  "<section class=\"card know money\">\n      <div class=\"know-h\">💰 השמש חסכה לכם</div>\n      <div class=\"money-row\">\n        <div><b>{0}</b><span>מאז שהתחלתם להשתמש ({1})</span></div>\n      </div>\n      <p class=\"note\">לעומת דוד חשמלי בלבד: {2} המקלחות שנרשמו צריכות כ-{3} קוט״ש, ובפועל הדוד החשמלי עבד כ-{4} קוט״ש. לפי {5} {6} לקוט״ש. <a href=\"faq.html#savings\">איך מחשבים?</a></p>\n    </section>": "<section class=\"card know money\">\n      <div class=\"know-h\">💰 Le soleil vous a fait économiser</div>\n      <div class=\"money-row\">\n        <div><b>{0}</b><span>depuis que vous utilisez le site ({1})</span></div>\n      </div>\n      <p class=\"note\">Par rapport à un chauffe-eau tout électrique : les {2} douches enregistrées demandent environ {3} kWh, et la résistance n'a réellement consommé qu'environ {4} kWh. Calcul à {5} {6} le kWh. <a href=\"faq.html#savings\">Comment c'est calculé ?</a></p>\n    </section>",
  "הוסיפו את בני הבית (בלשונית \"משפחה\"), וכל אחד יילמד בנפרד": "Ajoutez les membres de la famille (onglet « Famille »), et chacun sera appris séparément",
  "עוד {0} מקלחות של {1}, ונכיר גם אותן": "Encore {0} douches de {1}, et nous le connaîtrons aussi",
@@ -71,9 +67,6 @@
  "עם הדוד שדלוק עכשיו": "avec la résistance allumée maintenant",
  "כולם כבר התקלחו": "Tout le monde s'est déjà douché",
  "אף אחד לא מתקלח": "Personne ne se douche",
- "מקלחת": "douche",
- "מקלחות": "douches",
- "בדוד נשאר מספיק לעוד ~{0} {1} בלי דוד": "Il reste dans le ballon de quoi faire encore ~{0} {1} sans résistance",
  "למקלחת נוספת צריך להדליק דוד כ-{0} דקות": "Pour une douche de plus, allumez la résistance environ {0} minutes",
  "מספיק": "assez",
  "לכולם": "pour tout le monde",
@@ -446,5 +439,9 @@
  "חזרה לאתר עכשיו": "Retourner au site maintenant",
  "ההודעה נשלחת למפעיל האתר. אם צירפתם מייל – נענה אליו.": "Le message est envoyé à l'éditeur du site. Si vous avez indiqué un e-mail, nous y répondrons.",
  "<a href=\"./\">→ חזרה למד דוד שמש</a> · <a href=\"faq.html\">שאלות ותשובות</a>": "<a href=\"./\">← Retour au Compteur Chauffe-eau Solaire</a> · <a href=\"faq.html\">Questions fréquentes</a>",
- "דוד שמש": "Chauffe-eau solaire"
+ "דוד שמש": "Chauffe-eau solaire",
+ "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – {0}: {1} בלי להדליק דוד (במקום {2}). השמש תספיק לחמם את הדוד מחדש עד הערב.{3}</p></div>": "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>Astuce :</b> douche en journée plutôt que le soir – {0} : {1} sans allumer la résistance (au lieu de {2}). Le soleil aura le temps de réchauffer le ballon d’ici le soir.{3}</p></div>",
+ "{0} (עד {1})": "{0} (avant {1})",
+ "בדוד נשאר מספיק לעוד מקלחת אחת בלי דוד": "Il reste assez d’eau chaude pour encore une douche sans la résistance",
+ "בדוד נשאר מספיק לעוד ~{0} מקלחות בלי דוד": "Il reste assez d’eau chaude pour encore ~{0} douches sans la résistance"
 }

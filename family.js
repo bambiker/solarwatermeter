@@ -1064,9 +1064,9 @@
     if (!tip) return '';
     const byTime = {};
     tip.moves.forEach(mv => { (byTime[mv.t] ||= []).push(esc(mv.m.name)); });
-    const who = andJoin(Object.entries(byTime).map(([t, names]) => $t`${andJoin(names)} עד ${ltr(hhmm(+t))}`));
-    const plural = tip.moves.length > 1 ? $t`יתקלחו` : $t`יתקלח/תתקלח`;
-    return $t`<div class="tip-card"><span aria-hidden="true">💡</span><p><b>טיפ:</b> אם ${who} ${plural} במהלך היום במקום בערב – ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך ${ltr(tip.total)}`} בלי להדליק דוד (במקום ${ltr(tip.before)}). השמש תספיק לחמם את הדוד מחדש עד הערב.${why('best-time')}</p></div>`;
+    // names alone, each with its hour: no verb to agree with them, so it reads right in every language
+    const who = andJoin(Object.entries(byTime).map(([t, names]) => $t`${andJoin(names)} (עד ${ltr(hhmm(+t))})`));
+    return $t`<div class="tip-card"><span aria-hidden="true">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – ${who}: ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך ${ltr(tip.total)}`} בלי להדליק דוד (במקום ${ltr(tip.before)}). השמש תספיק לחמם את הדוד מחדש עד הערב.${why('best-time')}</p></div>`;
   }
 
   // ---------- How well we know this home (0–100%): grows with logged showers, and with each named person's ----------
@@ -1296,7 +1296,7 @@
         const n = anonShowers(he.p.S0), mins = minutesFor(he.p.S0, planNeed(null)).min;
         head = `<div class="k">${when} (${ltr(hhmm(sh.t))})</div>
           <div class="big">${sh.done.size ? $t`כולם כבר התקלחו` : $t`אף אחד לא מתקלח`}</div>
-          <p class="note">${n ? $t`בדוד נשאר מספיק לעוד ~${ltr(n)} ${n === 1 ? $t`מקלחת` : $t`מקלחות`} בלי דוד` : $t`למקלחת נוספת צריך להדליק דוד כ-${ltr(mins)} דקות`}</p>`;
+          <p class="note">${n === 1 ? $t`בדוד נשאר מספיק לעוד מקלחת אחת בלי דוד` : n ? $t`בדוד נשאר מספיק לעוד ~${ltr(n)} מקלחות בלי דוד` : $t`למקלחת נוספת צריך להדליק דוד כ-${ltr(mins)} דקות`}</p>`;
       } else head = $t`<div class="k">${when} (${ltr(hhmm(sh.t))}) ${cond} יספיק</div>
         <div class="big">${all ? (tn.total === 1 ? $t`מספיק` : $t`לכולם`) : tn.ok ? $t`ל־${ltr(tn.ok)} מתוך ${ltr(tn.total)}` : $t`לאף אחד`}</div>`;
       const row = new Map((kept || he.rows).map(r => [r.m.id, r]));
