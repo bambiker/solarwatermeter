@@ -1,0 +1,77 @@
+// The site's languages. Hebrew is the source: every Hebrew text in the code is marked $t`…`, and a page in
+// another language loads that language's dictionary first (i18n/<lang>.js sets HWM_I18N and HWM_LANG).
+// Keys are the Hebrew texts, with {0}, {1}… where the code fills in a value.
+(function () {
+  const LANGS = {
+    he: 'עברית', en: 'English', ar: 'العربية', ru: 'Русский', el: 'Ελληνικά', tr: 'Türkçe', de: 'Deutsch',
+    es: 'Español', pt: 'Português', fr: 'Français', it: 'Italiano', zh: '中文', hi: 'हिन्दी'
+  };
+  const RTL = { he: 1, ar: 1 };
+  const lang = window.HWM_LANG || 'he';
+  const D = window.HWM_I18N || {};
+  const cache = new WeakMap();
+  window.$t = (strings, ...vals) => {
+    let key = cache.get(strings);
+    if (key === undefined) { key = strings.map((s, i) => (i ? '{' + (i - 1) + '}' : '') + s).join(''); cache.set(strings, key); }
+    const tr = D[key];
+    if (tr == null) return strings.reduce((a, s, i) => a + (i ? String(vals[i - 1]) : '') + s, '');
+    return tr.replace(/\{(\d+)\}/g, (m, n) => (+n < vals.length ? String(vals[+n]) : m));
+  };
+
+  // Numbers and dates in the page's language (always with Western digits, like the rest of the site)
+  const LOCALE = { he: 'he-IL', en: 'en-GB', ar: 'ar', ru: 'ru-RU', el: 'el-GR', tr: 'tr-TR', de: 'de-DE', es: 'es-ES', pt: 'pt-BR', fr: 'fr-FR', it: 'it-IT', zh: 'zh-CN', hi: 'hi-IN' }[lang] || 'en-GB';
+  window.HWM_LOCALE = LOCALE + '-u-nu-latn';
+
+  // Electricity: a currency and a typical home price per kWh (incl. tax) – the browser's country first,
+  // else the page's language; the family can change both in the settings
+  const PRICE = { ILS: 0.64, EUR: 0.28, USD: 0.17, GBP: 0.25, TRY: 2.6, CNY: 0.55, INR: 7, BRL: 0.85, AUD: 0.33, ZAR: 3.2, MXN: 1.5, RUB: 6.5, CHF: 0.3, CAD: 0.18, AED: 0.38, SAR: 0.2, EGP: 2, MAD: 1.3, JOD: 0.12, CYP: 0.3 };
+  const BY_REGION = { IL: 'ILS', US: 'USD', GB: 'GBP', AU: 'AUD', ZA: 'ZAR', MX: 'MXN', BR: 'BRL', TR: 'TRY', CN: 'CNY', TW: 'TWD', IN: 'INR', RU: 'RUB', CH: 'CHF', CA: 'CAD', AE: 'AED', SA: 'SAR', EG: 'EGP', MA: 'MAD', JO: 'JOD',
+    DE: 'EUR', AT: 'EUR', GR: 'EUR', CY: 'EUR', ES: 'EUR', PT: 'EUR', FR: 'EUR', IT: 'EUR', NL: 'EUR', BE: 'EUR', IE: 'EUR', MT: 'EUR' };
+  const BY_LANG = { he: 'ILS', en: 'USD', ar: 'USD', ru: 'RUB', el: 'EUR', tr: 'TRY', de: 'EUR', es: 'EUR', pt: 'BRL', fr: 'EUR', it: 'EUR', zh: 'CNY', hi: 'INR' };
+  let cur = BY_LANG[lang];
+  if (lang !== 'he') {
+    for (const l of navigator.languages || [navigator.language || '']) {
+      const region = (l.split('-')[1] || '').toUpperCase();
+      if (BY_REGION[region] && PRICE[BY_REGION[region]]) { cur = BY_REGION[region]; break; }
+    }
+  }
+  window.HWM_CURRENCIES = Object.keys(PRICE).filter(c => c !== 'CYP');
+  window.HWM_CURRENCY = { code: cur, price: PRICE[cur] };
+  window.HWM_CURSYM = (code) => {
+    try { return new Intl.NumberFormat(LOCALE, { style: 'currency', currency: code, currencyDisplay: 'narrowSymbol' }).formatToParts(0).find(p => p.type === 'currency').value; }
+    catch { return code; }
+  };
+
+  // Moving between languages: the same page in the other language's folder (Hebrew at the root)
+  const page = () => location.pathname.split('/').pop() || '';
+  const urlFor = (l) => (lang === 'he' ? '' : '../') + (l === 'he' ? '' : l + '/') + page() + location.search + location.hash;
+  window.HWM_LANGS = LANGS;
+  window.HWM_LANG = lang;
+  window.HWM_RTL = !!RTL[lang];
+  function picker() {
+    document.querySelectorAll('select.lang-pick').forEach(sel => {
+      sel.innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}"${k === lang ? ' selected' : ''}>${v}</option>`).join('');
+      sel.addEventListener('change', () => {
+        try { localStorage.setItem('hwm.lang', JSON.stringify(sel.value)); } catch {}
+        location.href = urlFor(sel.value);
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', picker); else picker();
+
+  // First visit to the Hebrew pages from a browser in another language: go to that language's pages
+  // (once; a choice made in the picker is kept). Search engines stay where they are.
+  if (lang === 'he') {
+    try {
+      const chosen = JSON.parse(localStorage.getItem('hwm.lang') || 'null');
+      const known = localStorage.getItem('hwm.family') || localStorage.getItem('hwm.loc');
+      if (!chosen && !known && !/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)) {
+        const prefs = (navigator.languages || [navigator.language || '']).map(l => l.slice(0, 2).toLowerCase());
+        const want = prefs.find(l => LANGS[l]);
+        if (want && want !== 'he') { localStorage.setItem('hwm.lang', JSON.stringify(want)); location.replace(urlFor(want)); }
+      } else if (chosen && chosen !== 'he' && LANGS[chosen] && !location.search.includes('lang=he')) location.replace(urlFor(chosen));
+    } catch {}
+  } else {
+    try { if (!localStorage.getItem('hwm.lang')) localStorage.setItem('hwm.lang', JSON.stringify(lang)); } catch {}
+  }
+})();

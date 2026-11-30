@@ -1,0 +1,1794 @@
+[
+ {
+  "key": "מישהו מהבית",
+  "ctx": "family.js: fam.members.forEach(m => { if (m.id.startsWith('gen')) m.name = $t`מישהו מהבית`; });"
+ },
+ {
+  "key": "תשובה לא תקינה מהשרת (HTTP ",
+  "ctx": "family.js: try { j = await r.json(); } catch { throw new Error($t`תשובה לא תקינה מהשרת (HTTP ` + r.status + ')'); }"
+ },
+ {
+  "key": "מפתח שגוי",
+  "ctx": "family.js: if (j.error) throw new Error(j.error === 'bad key' ? $t`מפתח שגוי` : j.error === 'too many new families today' ? $t`נוצרו היום יותר מדי יומנים – נסו מחר` : j.error);"
+ },
+ {
+  "key": "נוצרו היום יותר מדי יומנים – נסו מחר",
+  "ctx": "family.js: if (j.error) throw new Error(j.error === 'bad key' ? $t`מפתח שגוי` : j.error === 'too many new families today' ? $t`נוצרו היום יותר מדי יומנים – נסו מחר` : j.error);"
+ },
+ {
+  "key": "אין חיבור לשרת – השינויים יישלחו כשיחזור",
+  "ctx": "family.js: sync.err = e instanceof TypeError ? $t`אין חיבור לשרת – השינויים יישלחו כשיחזור` : e.message;"
+ },
+ {
+  "key": "הבית",
+  "ctx": "family.js: const asHome = (l) => ({ name: l.geo ? $t`הבית` : l.name, lat: l.lat, lon: l.lon });"
+ },
+ {
+  "key": "📍 {0} · <button type=\"button\" id=\"editHome\" class=\"linkish\">שינוי מיקום הבית</button>",
+  "ctx": "family.js: if (!fp.hidden) fp.innerHTML = $t`📍 ${esc(HWM.loc.name)} · <button type=\"button\" id=\"editHome\" class=\"linkish\">שינוי מיקום הבית</button>`;"
+ },
+ {
+  "key": " · יש שינויים שממתינים לשליחה",
+  "ctx": "family.js: if (sync.err) return $t`⚠️ בעיה בסנכרון: ${esc(sync.err)}${sync.outbox.length ? $t` · יש שינויים שממתינים לשליחה` : ''}`;"
+ },
+ {
+  "key": "⚠️ בעיה בסנכרון: {0}{1}",
+  "ctx": "family.js: if (sync.err) return $t`⚠️ בעיה בסנכרון: ${esc(sync.err)}${sync.outbox.length ? $t` · יש שינויים שממתינים לשליחה` : ''}`;"
+ },
+ {
+  "key": "⏳ מסנכרן…",
+  "ctx": "family.js: if (sync.busy && !sync.last) return $t`⏳ מסנכרן…`;"
+ },
+ {
+  "key": " · עודכן ",
+  "ctx": "family.js: return $t`🔗 משותף עם המשפחה${sync.last ? $t` · עודכן ` + new Date(sync.last).toLocaleTimeString(window.HWM_LOCALE || 'he-IL', { hour: '2-digit', minute: '2-digit' }) : ''}${sync.outbox.length ? $t` ·"
+ },
+ {
+  "key": " · ממתין לשליחה",
+  "ctx": "family.js: return $t`🔗 משותף עם המשפחה${sync.last ? $t` · עודכן ` + new Date(sync.last).toLocaleTimeString(window.HWM_LOCALE || 'he-IL', { hour: '2-digit', minute: '2-digit' }) : ''}${sync.outbox.length ? $t` ·"
+ },
+ {
+  "key": "🔗 משותף עם המשפחה{0}{1}",
+  "ctx": "family.js: return $t`🔗 משותף עם המשפחה${sync.last ? $t` · עודכן ` + new Date(sync.last).toLocaleTimeString(window.HWM_LOCALE || 'he-IL', { hour: '2-digit', minute: '2-digit' }) : ''}${sync.outbox.length ? $t` ·"
+ },
+ {
+  "key": "{0} צורך/ת יותר ממה שחשבנו – עכשיו כ-{1}% מדוד חם למקלחת.",
+  "ctx": "family.js: if (r > 1.08) parts.push($t`${m.name} צורך/ת יותר ממה שחשבנו – עכשיו כ-${share(m)}% מדוד חם למקלחת.`);"
+ },
+ {
+  "key": "{0} צורך/ת פחות ממה שחשבנו – עכשיו כ-{1}% מדוד חם למקלחת.",
+  "ctx": "family.js: else if (r < 0.93) parts.push($t`${m.name} צורך/ת פחות ממה שחשבנו – עכשיו כ-${share(m)}% מדוד חם למקלחת.`);"
+ },
+ {
+  "key": "הדוד מתחמם מהשמש מהר יותר ממה שחשבנו.",
+  "ctx": "family.js: if (se > 1.08) parts.push($t`הדוד מתחמם מהשמש מהר יותר ממה שחשבנו.`);"
+ },
+ {
+  "key": "הדוד מתחמם מהשמש לאט יותר ממה שחשבנו.",
+  "ctx": "family.js: else if (se < 0.93) parts.push($t`הדוד מתחמם מהשמש לאט יותר ממה שחשבנו.`);"
+ },
+ {
+  "key": "הדוד שומר חום בלילה טוב יותר ממה שחשבנו.",
+  "ctx": "family.js: if (st > 1.1) parts.push($t`הדוד שומר חום בלילה טוב יותר ממה שחשבנו.`);"
+ },
+ {
+  "key": "הדוד מתקרר בלילה מהר יותר ממה שחשבנו.",
+  "ctx": "family.js: else if (st < 0.9) parts.push($t`הדוד מתקרר בלילה מהר יותר ממה שחשבנו.`);"
+ },
+ {
+  "key": "הדוד החשמלי מחמם מהר יותר ממה שחשבנו.",
+  "ctx": "family.js: if (sh > 1.08) parts.push($t`הדוד החשמלי מחמם מהר יותר ממה שחשבנו.`);"
+ },
+ {
+  "key": "הדוד החשמלי מחמם לאט יותר ממה שחשבנו.",
+  "ctx": "family.js: else if (sh < 0.93) parts.push($t`הדוד החשמלי מחמם לאט יותר ממה שחשבנו.`);"
+ },
+ {
+  "key": "כנראה הולכים יותר מים חמים מחוץ למקלחות (כלים, ידיים, אורחים) ממה שחשבנו.",
+  "ctx": "family.js: if (cfg.bg - (before.bg || 0) >= 8) parts.push($t`כנראה הולכים יותר מים חמים מחוץ למקלחות (כלים, ידיים, אורחים) ממה שחשבנו.`);"
+ },
+ {
+  "key": "הולכים פחות מים חמים מחוץ למקלחות ממה שחשבנו.",
+  "ctx": "family.js: else if ((before.bg || 0) - cfg.bg >= 8) parts.push($t`הולכים פחות מים חמים מחוץ למקלחות ממה שחשבנו.`);"
+ },
+ {
+  "key": "תואם את מה שכבר למדנו.",
+  "ctx": "family.js: const SAME = $t`תואם את מה שכבר למדנו.`;"
+ },
+ {
+  "key": "היום",
+  "ctx": "family.js: return d === 0 ? $t`היום` : d === 1 ? $t`מחר` : d === -1 ? $t`אתמול` : localStr(t).slice(5, 10);"
+ },
+ {
+  "key": "מחר",
+  "ctx": "family.js: return d === 0 ? $t`היום` : d === 1 ? $t`מחר` : d === -1 ? $t`אתמול` : localStr(t).slice(5, 10);"
+ },
+ {
+  "key": "אתמול",
+  "ctx": "family.js: return d === 0 ? $t`היום` : d === 1 ? $t`מחר` : d === -1 ? $t`אתמול` : localStr(t).slice(5, 10);"
+ },
+ {
+  "key": "<p class=\"advice ok\">✅ אפשר לכבות את הדוד – יספיק לכולם</p>",
+  "ctx": "family.js: if (!last.min) return $t`<p class=\"advice ok\">✅ אפשר לכבות את הדוד – יספיק לכולם</p>`;"
+ },
+ {
+  "key": "<p class=\"advice warn\">🔥 גם אם הדוד יישאר דלוק, ברצף יספיק רק ל-{0} מתוך {1} – הטרמוסטט עוצר אותו. לשאר כדאי להדליק שוב אחרי.{2}</p>",
+  "ctx": "family.js: if (last.capped) return $t`<p class=\"advice warn\">🔥 גם אם הדוד יישאר דלוק, ברצף יספיק רק ל-${ltr(hot)} מתוך ${ltr(rows.length)} – הטרמוסטט עוצר אותו. לשאר כדאי להדליק שוב אחרי.${why('heat-each-or-all"
+ },
+ {
+  "key": "<p class=\"advice warn\">🔥 להשאיר דלוק עוד כ-{0} דקות – ואז יספיק לכולם ברצף.{1}</p>",
+  "ctx": "family.js: return $t`<p class=\"advice warn\">🔥 להשאיר דלוק עוד כ-${ltr(last.min)} דקות – ואז יספיק לכולם ברצף.${why('how-long')}</p>`;"
+ },
+ {
+  "key": "{0} מתוך {1}",
+  "ctx": "family.js: const say = (x) => x.total != null ? $t`${ltr(x.ok)} מתוך ${ltr(x.total)}` : $t`~${ltr(x.n)} מקלחות`;"
+ },
+ {
+  "key": "~{0} מקלחות",
+  "ctx": "family.js: const say = (x) => x.total != null ? $t`${ltr(x.ok)} מתוך ${ltr(x.total)}` : $t`~${ltr(x.n)} מקלחות`;"
+ },
+ {
+  "key": "{0} עד {1}",
+  "ctx": "family.js: const who = andJoin(Object.entries(byTime).map(([t, names]) => $t`${andJoin(names)} עד ${ltr(hhmm(+t))}`));"
+ },
+ {
+  "key": "יתקלחו",
+  "ctx": "family.js: const plural = tip.moves.length > 1 ? $t`יתקלחו` : $t`יתקלח/תתקלח`;"
+ },
+ {
+  "key": "יתקלח/תתקלח",
+  "ctx": "family.js: const plural = tip.moves.length > 1 ? $t`יתקלחו` : $t`יתקלח/תתקלח`;"
+ },
+ {
+  "key": "יספיק לכולם",
+  "ctx": "family.js: return $t`<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> אם ${who} ${plural} במהלך היום במקום בערב – ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך"
+ },
+ {
+  "key": "יספיק ל-{0} מתוך {1}",
+  "ctx": "family.js: return $t`<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> אם ${who} ${plural} במהלך היום במקום בערב – ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך"
+ },
+ {
+  "key": "<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> אם {0} {1} במהלך היום במקום בערב – {2} בלי להדליק דוד (במקום {3}). השמש תספיק לחמם את הדוד מחדש עד הערב.{4}</p></div>",
+  "ctx": "family.js: return $t`<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> אם ${who} ${plural} במהלך היום במקום בערב – ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך"
+ },
+ {
+  "key": "<section class=\"card know money\">\n      <div class=\"know-h\">💰 השמש חסכה לכם</div>\n      <div class=\"money-row\">\n        <div><b>{0}</b><span>מאז שהתחלתם להשתמש ({1})</span></div>\n      </div>\n      <p class=\"note\">לעומת דוד חשמלי בלבד: {2} המקלחות שנרשמו צריכות כ-{3} קוט״ש, ובפועל הדוד החשמלי עבד כ-{4} קוט״ש. לפי {5} {6} לקוט״ש. <a href=\"faq.html#savings\">איך מחשבים?</a></p>\n    </section>",
+  "ctx": "family.js: return $t`<section class=\"card know money\">"
+ },
+ {
+  "key": "הוסיפו את בני הבית (בלשונית \"משפחה\"), וכל אחד יילמד בנפרד",
+  "ctx": "family.js: const hint = !named.length ? $t`הוסיפו את בני הבית (בלשונית \"משפחה\"), וכל אחד יילמד בנפרד`"
+ },
+ {
+  "key": "עוד {0} מקלחות של {1}, ונכיר גם אותן",
+  "ctx": "family.js: : least ? (least.n ? $t`עוד ${ltr(KNOW_PER_PERSON - least.n)} מקלחות של ${esc(least.m.name)}, ונכיר גם אותן` : $t`עוד לא נרשמה מקלחת של ${esc(least.m.name)}`)"
+ },
+ {
+  "key": "עוד לא נרשמה מקלחת של {0}",
+  "ctx": "family.js: : least ? (least.n ? $t`עוד ${ltr(KNOW_PER_PERSON - least.n)} מקלחות של ${esc(least.m.name)}, ונכיר גם אותן` : $t`עוד לא נרשמה מקלחת של ${esc(least.m.name)}`)"
+ },
+ {
+  "key": "כל מקלחת שנרשמת עוד מדייקת את התחזית",
+  "ctx": "family.js: : $t`כל מקלחת שנרשמת עוד מדייקת את התחזית`;"
+ },
+ {
+  "key": ", בחלק התחתון {0}",
+  "ctx": "family.js: return $t`<svg class=\"tank\" viewBox=\"0 0 64 112\" role=\"img\" aria-label=\"הדוד עכשיו בערך ${Math.round(T)} מעלות${S && af < 1 ? $t`, בחלק התחתון ${Math.round(S.b)}` : ''}\">"
+ },
+ {
+  "key": "<svg class=\"tank\" viewBox=\"0 0 64 112\" role=\"img\" aria-label=\"הדוד עכשיו בערך {0} מעלות{1}\">\n      <defs><clipPath id=\"tankClip\"><rect x=\"8\" y=\"4\" width=\"48\" height=\"104\" rx=\"24\"/></clipPath></defs>\n      <rect x=\"8\" y=\"4\" width=\"48\" height=\"104\" rx=\"24\" fill=\"var(--bg)\"/>\n      {2}\n      <rect x=\"8\" y=\"4\" width=\"48\" height=\"104\" rx=\"24\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"2\"/>\n      <text x=\"32\" y=\"38\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"3\" paint-order=\"stroke\">{3}°</text>\n    </svg>",
+  "ctx": "family.js: return $t`<svg class=\"tank\" viewBox=\"0 0 64 112\" role=\"img\" aria-label=\"הדוד עכשיו בערך ${Math.round(T)} מעלות${S && af < 1 ? $t`, בחלק התחתון ${Math.round(S.b)}` : ''}\">"
+ },
+ {
+  "key": "חם עד הסוף, ובסוף עוד הוספתי קר",
+  "ctx": "family.js: plenty: { b: $t`חם עד הסוף, ובסוף עוד הוספתי קר`, t: $t`חם, ועוד עם קר בסוף`, i: '✅', c: 'var(--good)' },"
+ },
+ {
+  "key": "חם, ועוד עם קר בסוף",
+  "ctx": "family.js: plenty: { b: $t`חם עד הסוף, ובסוף עוד הוספתי קר`, t: $t`חם, ועוד עם קר בסוף`, i: '✅', c: 'var(--good)' },"
+ },
+ {
+  "key": "חם עד הסוף, אבל בסוף כבר רק על חם",
+  "ctx": "family.js: edge: { b: $t`חם עד הסוף, אבל בסוף כבר רק על חם`, t: $t`הספיק בדיוק (בסוף רק חם)`, i: '🔥', c: 'var(--good)' },"
+ },
+ {
+  "key": "הספיק בדיוק (בסוף רק חם)",
+  "ctx": "family.js: edge: { b: $t`חם עד הסוף, אבל בסוף כבר רק על חם`, t: $t`הספיק בדיוק (בסוף רק חם)`, i: '🔥', c: 'var(--good)' },"
+ },
+ {
+  "key": "חם עד הסוף",
+  "ctx": "family.js: full: { t: $t`חם עד הסוף`, i: '✅', c: 'var(--good)' },"
+ },
+ {
+  "key": "נגמר באמצע",
+  "ctx": "family.js: partial: { b: $t`נגמר באמצע`, t: $t`נגמר באמצע`, i: '⚠️', c: 'var(--mid)' },"
+ },
+ {
+  "key": "לא היו מים חמים",
+  "ctx": "family.js: none: { b: $t`לא היו מים חמים`, t: $t`לא היו מים חמים`, i: '❌', c: 'var(--bad)' }"
+ },
+ {
+  "key": " <a class=\"why\" href=\"faq.html#{0}\">למה?</a>",
+  "ctx": "family.js: const why = (id) => $t` <a class=\"why\" href=\"faq.html#${id}\">למה?</a>`;"
+ },
+ {
+  "key": "<p class=\"note\">בערך {0} מקלחות חמות ברצף</p>",
+  "ctx": "family.js: return !p.rows.length ? $t`<p class=\"note\">בערך ${ltr(anonShowers(p.S0))} מקלחות חמות ברצף</p>`"
+ },
+ {
+  "key": "אפשר לכבות את הדוד",
+  "ctx": "family.js: : p.minutes === 0 ? `<p class=\"advice ok\">✅ ${running ? $t`אפשר לכבות את הדוד` : $t`אין צורך להדליק דוד`}</p>`"
+ },
+ {
+  "key": "אין צורך להדליק דוד",
+  "ctx": "family.js: : p.minutes === 0 ? `<p class=\"advice ok\">✅ ${running ? $t`אפשר לכבות את הדוד` : $t`אין צורך להדליק דוד`}</p>`"
+ },
+ {
+  "key": " (יספיק ל-{0} מתוך {1} ברצף){2}",
+  "ctx": "family.js: : running && p.minutes >= 3 ? $t`<p class=\"advice warn\">🔥 הדוד דלוק – צריך עוד כ-${ltr(p.minutes)} דקות${p.withHeater < p.total ? $t` (יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף)${why('he"
+ },
+ {
+  "key": "<p class=\"advice warn\">🔥 הדוד דלוק – צריך עוד כ-{0} דקות{1}</p>",
+  "ctx": "family.js: : running && p.minutes >= 3 ? $t`<p class=\"advice warn\">🔥 הדוד דלוק – צריך עוד כ-${ltr(p.minutes)} דקות${p.withHeater < p.total ? $t` (יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף)${why('he"
+ },
+ {
+  "key": "<p class=\"advice warn\">⚠️ הדוד כבר חם, אבל יספיק רק ל-{0} מתוך {1} ברצף – כדאי לפזר את המקלחות{2}</p>",
+  "ctx": "family.js: : p.minutes < 3 ? $t`<p class=\"advice warn\">⚠️ הדוד כבר חם, אבל יספיק רק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף – כדאי לפזר את המקלחות${why('heat-each-or-all')}</p>`"
+ },
+ {
+  "key": " – יספיק ל-{0} מתוך {1} ברצף{2}",
+  "ctx": "family.js: : $t`<p class=\"advice warn\">🔌 להדליק דוד כ-${ltr(p.minutes)} דקות לפני${p.withHeater < p.total ? $t` – יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף${why('heat-each-or-all')}` : why('how-lon"
+ },
+ {
+  "key": "<p class=\"advice warn\">🔌 להדליק דוד כ-{0} דקות לפני{1}</p>",
+  "ctx": "family.js: : $t`<p class=\"advice warn\">🔌 להדליק דוד כ-${ltr(p.minutes)} דקות לפני${p.withHeater < p.total ? $t` – יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף${why('heat-each-or-all')}` : why('how-lon"
+ },
+ {
+  "key": "<section class=\"card welcome\"><p>{0}</p>\n        <p class=\"note\">אחרי כל מקלחת לוחצים על \"התקלחתי\" בתחתית המסך, ומסמנים איך היו המים. <button type=\"button\" class=\"linkish\" id=\"wGo\">לנסות עכשיו</button></p></section>",
+  "ctx": "family.js: box.innerHTML = $t`<section class=\"card welcome\"><p>${welcome.done}</p>"
+ },
+ {
+  "key": "<section class=\"card welcome\">\n      <h2>רוצים תחזית שמדויקת לכם?</h2>\n      <p>ספרו מי מתקלח בבית, ואחרי כל מקלחת סמנו איך היו המים. כל אחד מתקלח אחרת – ארוך או קצר, חם או פושר – והאתר ילמד כל אחד בנפרד.</p>\n      {0}\n      <div class=\"add-row\"><input id=\"wName\" placeholder=\"שם (למשל: נועה)\" aria-label=\"שם\"><button type=\"button\" id=\"wAdd\">➕ הוספה</button></div>\n      <div class=\"add-row\">\n        <button type=\"button\" id=\"wDone\" class=\"primary\" {1}>סיימתי</button>\n        <button type=\"button\" id=\"wSkip\">אני לבד / בלי שמות</button>\n      </div>\n      <p class=\"note\">בלי שמות נניח שכל המקלחות הן של אדם אחד, ולא נלמד מי אוהב מקלחת ארוכה או חמה במיוחד. אפשר להוסיף שמות גם אחר כך, בלשונית \"משפחה\".</p>\n    </section>",
+  "ctx": "family.js: box.innerHTML = $t`<section class=\"card welcome\">"
+ },
+ {
+  "key": "✅ מעולה, נוספו {0}.",
+  "ctx": "family.js: welcome.done = $t`✅ מעולה, נוספו ${welcome.added.map(esc).join(', ')}.`;"
+ },
+ {
+  "key": "✅ בסדר – נרשום את כל המקלחות תחת \"מישהו מהבית\".",
+  "ctx": "family.js: welcome.done = $t`✅ בסדר – נרשום את כל המקלחות תחת \"מישהו מהבית\".`;"
+ },
+ {
+  "key": "עכשיו",
+  "ctx": "family.js: const when = sh.isNow ? $t`עכשיו` : $t`הערב`;"
+ },
+ {
+  "key": "הערב",
+  "ctx": "family.js: const when = sh.isNow ? $t`עכשיו` : $t`הערב`;"
+ },
+ {
+  "key": "בלי להדליק דוד",
+  "ctx": "family.js: const cond = !on ? $t`בלי להדליק דוד` : sh.isNow ? $t`עם מה שהדוד כבר חימם` : $t`עם הדוד שדלוק עכשיו`;"
+ },
+ {
+  "key": "עם מה שהדוד כבר חימם",
+  "ctx": "family.js: const cond = !on ? $t`בלי להדליק דוד` : sh.isNow ? $t`עם מה שהדוד כבר חימם` : $t`עם הדוד שדלוק עכשיו`;"
+ },
+ {
+  "key": "עם הדוד שדלוק עכשיו",
+  "ctx": "family.js: const cond = !on ? $t`בלי להדליק דוד` : sh.isNow ? $t`עם מה שהדוד כבר חימם` : $t`עם הדוד שדלוק עכשיו`;"
+ },
+ {
+  "key": "כולם כבר התקלחו",
+  "ctx": "family.js: <div class=\"big\">${sh.done.size ? $t`כולם כבר התקלחו` : $t`אף אחד לא מתקלח`}</div>"
+ },
+ {
+  "key": "אף אחד לא מתקלח",
+  "ctx": "family.js: <div class=\"big\">${sh.done.size ? $t`כולם כבר התקלחו` : $t`אף אחד לא מתקלח`}</div>"
+ },
+ {
+  "key": "מקלחת",
+  "ctx": "family.js: <p class=\"note\">${n ? $t`בדוד נשאר מספיק לעוד ~${ltr(n)} ${n === 1 ? $t`מקלחת` : $t`מקלחות`} בלי דוד` : $t`למקלחת נוספת צריך להדליק דוד כ-${ltr(mins)} דקות`}</p>`;"
+ },
+ {
+  "key": "מקלחות",
+  "ctx": "family.js: <p class=\"note\">${n ? $t`בדוד נשאר מספיק לעוד ~${ltr(n)} ${n === 1 ? $t`מקלחת` : $t`מקלחות`} בלי דוד` : $t`למקלחת נוספת צריך להדליק דוד כ-${ltr(mins)} דקות`}</p>`;"
+ },
+ {
+  "key": "בדוד נשאר מספיק לעוד ~{0} {1} בלי דוד",
+  "ctx": "family.js: <p class=\"note\">${n ? $t`בדוד נשאר מספיק לעוד ~${ltr(n)} ${n === 1 ? $t`מקלחת` : $t`מקלחות`} בלי דוד` : $t`למקלחת נוספת צריך להדליק דוד כ-${ltr(mins)} דקות`}</p>`;"
+ },
+ {
+  "key": "למקלחת נוספת צריך להדליק דוד כ-{0} דקות",
+  "ctx": "family.js: <p class=\"note\">${n ? $t`בדוד נשאר מספיק לעוד ~${ltr(n)} ${n === 1 ? $t`מקלחת` : $t`מקלחות`} בלי דוד` : $t`למקלחת נוספת צריך להדליק דוד כ-${ltr(mins)} דקות`}</p>`;"
+ },
+ {
+  "key": "מספיק",
+  "ctx": "family.js: <div class=\"big\">${all ? (tn.total === 1 ? $t`מספיק` : $t`לכולם`) : tn.ok ? $t`ל־${ltr(tn.ok)} מתוך ${ltr(tn.total)}` : $t`לאף אחד`}</div>`;"
+ },
+ {
+  "key": "לכולם",
+  "ctx": "family.js: <div class=\"big\">${all ? (tn.total === 1 ? $t`מספיק` : $t`לכולם`) : tn.ok ? $t`ל־${ltr(tn.ok)} מתוך ${ltr(tn.total)}` : $t`לאף אחד`}</div>`;"
+ },
+ {
+  "key": "ל־{0} מתוך {1}",
+  "ctx": "family.js: <div class=\"big\">${all ? (tn.total === 1 ? $t`מספיק` : $t`לכולם`) : tn.ok ? $t`ל־${ltr(tn.ok)} מתוך ${ltr(tn.total)}` : $t`לאף אחד`}</div>`;"
+ },
+ {
+  "key": "לאף אחד",
+  "ctx": "family.js: <div class=\"big\">${all ? (tn.total === 1 ? $t`מספיק` : $t`לכולם`) : tn.ok ? $t`ל־${ltr(tn.ok)} מתוך ${ltr(tn.total)}` : $t`לאף אחד`}</div>`;"
+ },
+ {
+  "key": "<div class=\"k\">{0} ({1}) {2} יספיק</div>\n        <div class=\"big\">{3}</div>",
+  "ctx": "family.js: } else head = $t`<div class=\"k\">${when} (${ltr(hhmm(sh.t))}) ${cond} יספיק</div>"
+ },
+ {
+  "key": "<li class=\"ok\"><button type=\"button\" data-away=\"{0}\" aria-pressed=\"false\" disabled><span class=\"dot\">{1}</span>{2}<span class=\"st\">כבר התקלח/ה</span></button></li>",
+  "ctx": "family.js: if (done.has(m.id)) return $t`<li class=\"ok\"><button type=\"button\" data-away=\"${m.id}\" aria-pressed=\"false\" disabled><span class=\"dot\">${CHECK}</span>${esc(m.name)}<span class=\"st\">כבר התקלח/ה</span><"
+ },
+ {
+  "key": "לא עכשיו",
+  "ctx": "family.js: if (!r) return `<li class=\"away\"><button type=\"button\" data-away=\"${m.id}\" aria-pressed=\"true\"><span class=\"dot\"></span>${esc(m.name)}<span class=\"st\">${sh.isNow ? $t`לא עכשיו` : $t`לא הערב`}</span></"
+ },
+ {
+  "key": "לא הערב",
+  "ctx": "family.js: if (!r) return `<li class=\"away\"><button type=\"button\" data-away=\"${m.id}\" aria-pressed=\"true\"><span class=\"dot\"></span>${esc(m.name)}<span class=\"st\">${sh.isNow ? $t`לא עכשיו` : $t`לא הערב`}</span></"
+ },
+ {
+  "key": "מספיק כבר",
+  "ctx": "family.js: const st = !r.min ? (on ? $t`מספיק כבר` : $t`בלי דוד`) : $t`${on ? $t`עוד` : '🔌'} ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;"
+ },
+ {
+  "key": "בלי דוד",
+  "ctx": "family.js: const st = !r.min ? (on ? $t`מספיק כבר` : $t`בלי דוד`) : $t`${on ? $t`עוד` : '🔌'} ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;"
+ },
+ {
+  "key": "עוד",
+  "ctx": "family.js: const st = !r.min ? (on ? $t`מספיק כבר` : $t`בלי דוד`) : $t`${on ? $t`עוד` : '🔌'} ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;"
+ },
+ {
+  "key": " (גם אז לא עד הסוף)",
+  "ctx": "family.js: const st = !r.min ? (on ? $t`מספיק כבר` : $t`בלי דוד`) : $t`${on ? $t`עוד` : '🔌'} ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;"
+ },
+ {
+  "key": "{0} {1} דק׳{2}",
+  "ctx": "family.js: const st = !r.min ? (on ? $t`מספיק כבר` : $t`בלי דוד`) : $t`${on ? $t`עוד` : '🔌'} ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;"
+ },
+ {
+  "key": " <span aria-label=\"מתקלח/ת עד שהמים החמים נגמרים\">⏳</span>",
+  "ctx": "family.js: return `<li class=\"${r.min ? 'heat' : 'ok'}\"><button type=\"button\" data-away=\"${m.id}\" aria-pressed=\"false\"><span class=\"dot\">${r.min ? '' : CHECK}</span>${esc(m.name)}${isElastic(m) ? $t` <span aria-"
+ },
+ {
+  "key": "מתקלחים",
+  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${andJoin(order.filter(isElastic).map(m => esc(m.name)))} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`} עד"
+ },
+ {
+  "key": "מתקלח/ת",
+  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${andJoin(order.filter(isElastic).map(m => esc(m.name)))} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`} עד"
+ },
+ {
+  "key": "שלהם",
+  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${andJoin(order.filter(isElastic).map(m => esc(m.name)))} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`} עד"
+ },
+ {
+  "key": "כאן",
+  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${andJoin(order.filter(isElastic).map(m => esc(m.name)))} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`} עד"
+ },
+ {
+  "key": "יתקלחו אחרונים",
+  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${andJoin(order.filter(isElastic).map(m => esc(m.name)))} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`} עד"
+ },
+ {
+  "key": "יתקלח/תתקלח אחרון/ה",
+  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${andJoin(order.filter(isElastic).map(m => esc(m.name)))} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`} עד"
+ },
+ {
+  "key": " <b>כדאי ש{0} {1}</b>, כדי שיישארו מים חמים לאחרים.",
+  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${andJoin(order.filter(isElastic).map(m => esc(m.name)))} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`} עד"
+ },
+ {
+  "key": "<p class=\"note\">⏳ {0} בדרך כלל {1} עד שהמים החמים נגמרים, אז הדקות {2} מחושבות למקלחת רגילה – עוד דוד רק יאריך אותה.{3} <a class=\"why\" href=\"faq.html#uses-it-all\">למה?</a></p>",
+  "ctx": "family.js: const elasticNote = order.some(isElastic) ? $t`<p class=\"note\">⏳ ${andJoin(order.filter(isElastic).map(m => esc(m.name)))} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`} עד"
+ },
+ {
+  "key": "<li class=\"mv\"><span class=\"n\">{0}.</span> {1}\n        <button type=\"button\" data-move=\"{2}\" data-dir=\"-1\" aria-label=\"{3} – מוקדם יותר\" {4}>▲</button>\n        <button type=\"button\" data-move=\"{5}\" data-dir=\"1\" aria-label=\"{6} – מאוחר יותר\" {7}>▼</button></li>",
+  "ctx": "family.js: const moveRow = (m, i) => $t`<li class=\"mv\"><span class=\"n\">${ltr(i + 1)}.</span> ${esc(m.name)}"
+ },
+ {
+  "key": " · <button type=\"button\" class=\"linkish\" data-reorder=\"reset\">לסדר הרגיל</button>",
+  "ctx": "family.js: ? $t`<p class=\"order-ctl\"><button type=\"button\" class=\"linkish\" data-reorder=\"done\">✓ סיום</button>${todayOrder() ? $t` · <button type=\"button\" class=\"linkish\" data-reorder=\"reset\">לסדר הרגיל</button>"
+ },
+ {
+  "key": "<p class=\"order-ctl\"><button type=\"button\" class=\"linkish\" data-reorder=\"done\">✓ סיום</button>{0}</p>",
+  "ctx": "family.js: ? $t`<p class=\"order-ctl\"><button type=\"button\" class=\"linkish\" data-reorder=\"done\">✓ סיום</button>${todayOrder() ? $t` · <button type=\"button\" class=\"linkish\" data-reorder=\"reset\">לסדר הרגיל</button>"
+ },
+ {
+  "key": " (היום בסדר אחר)",
+  "ctx": "family.js: : $t`<p class=\"order-ctl\"><button type=\"button\" class=\"linkish\" data-reorder=\"on\">↕ שינוי סדר המקלחות${todayOrder() ? $t` (היום בסדר אחר)` : $t` להיום`}</button></p>`) : '';"
+ },
+ {
+  "key": " להיום",
+  "ctx": "family.js: : $t`<p class=\"order-ctl\"><button type=\"button\" class=\"linkish\" data-reorder=\"on\">↕ שינוי סדר המקלחות${todayOrder() ? $t` (היום בסדר אחר)` : $t` להיום`}</button></p>`) : '';"
+ },
+ {
+  "key": "<p class=\"order-ctl\"><button type=\"button\" class=\"linkish\" data-reorder=\"on\">↕ שינוי סדר המקלחות{0}</button></p>",
+  "ctx": "family.js: : $t`<p class=\"order-ctl\"><button type=\"button\" class=\"linkish\" data-reorder=\"on\">↕ שינוי סדר המקלחות${todayOrder() ? $t` (היום בסדר אחר)` : $t` להיום`}</button></p>`) : '';"
+ },
+ {
+  "key": "<p class=\"advice warn\">🔌 כל אחד מדליק את הדוד לפני המקלחת שלו, לפי הדקות שליד השם – סה״כ כ-{0} דקות.{1}</p>",
+  "ctx": "family.js: : he.total ? $t`<p class=\"advice warn\">🔌 כל אחד מדליק את הדוד לפני המקלחת שלו, לפי הדקות שליד השם – סה״כ כ-${ltr(he.total)} דקות.${why('heat-each-or-all')}</p>` : ''}"
+ },
+ {
+  "key": "<p class=\"note\">אפשר גם להדליק כ-{0} דקות לפני המקלחת הראשונה ולהשאיר דלוק עד שכולם מתקלחים ברצף: הדוד ממשיך לחמם בזמן המקלחות, אז כולם מסיימים כ-{1} דקות מוקדם יותר. החשמל כמעט זהה (כ-{2} דקות דוד) – אבל מים חמים \"שלא נגמרים\" נוטים להאריך מקלחות.</p>",
+  "ctx": "family.js: ${on ? '' : (() => { const th = heatThrough(he); return th && he.total - th.lead >= 5 ? $t`<p class=\"note\">אפשר גם להדליק כ-${ltr(th.lead)} דקות לפני המקלחת הראשונה ולהשאיר דלוק עד שכולם מתקלחים ברצף:"
+ },
+ {
+  "key": "{0}\n        {1}\n        {2}\n        {3}\n        {4}\n        <p class=\"note\">לחיצה על שם: לא מתקלח/ת {5} (לא בבית, התקלח/ה בבריכה…) – והחישוב מתעדכן.</p>",
+  "ctx": "family.js: body = $t`${reorder ? `<ul class=\"people order\">${list.map(moveRow).join('')}</ul>` : `<ul class=\"people\">${list.map(item).join('')}</ul>`}"
+ },
+ {
+  "key": "יספיק בערך ל־",
+  "ctx": "family.js: head = `<div class=\"k\">${when} (${ltr(hhmm(sh.t))}) ${cond} ${n ? $t`יספיק בערך ל־` : ''}</div>"
+ },
+ {
+  "key": "אין מים חמים",
+  "ctx": "family.js: <div class=\"big\">${n === 0 ? $t`אין מים חמים` : n === 1 ? $t`מקלחת אחת` : $t`${ltr(n)} מקלחות`}</div>"
+ },
+ {
+  "key": "מקלחת אחת",
+  "ctx": "family.js: <div class=\"big\">${n === 0 ? $t`אין מים חמים` : n === 1 ? $t`מקלחת אחת` : $t`${ltr(n)} מקלחות`}</div>"
+ },
+ {
+  "key": "{0} מקלחות",
+  "ctx": "family.js: <div class=\"big\">${n === 0 ? $t`אין מים חמים` : n === 1 ? $t`מקלחת אחת` : $t`${ltr(n)} מקלחות`}</div>"
+ },
+ {
+  "key": " באותה שעה",
+  "ctx": "family.js: const strip = [sh.yday && $t`אתמול${sh.isNow ? $t` באותה שעה` : ''}: ${sh.say(sh.yday)}`, sh.tmrw && $t`מחר${sh.isNow ? $t` באותה שעה` : ''}: ${sh.say(sh.tmrw)}`].filter(Boolean).join(' · ');"
+ },
+ {
+  "key": "אתמול{0}: {1}",
+  "ctx": "family.js: const strip = [sh.yday && $t`אתמול${sh.isNow ? $t` באותה שעה` : ''}: ${sh.say(sh.yday)}`, sh.tmrw && $t`מחר${sh.isNow ? $t` באותה שעה` : ''}: ${sh.say(sh.tmrw)}`].filter(Boolean).join(' · ');"
+ },
+ {
+  "key": "מחר{0}: {1}",
+  "ctx": "family.js: const strip = [sh.yday && $t`אתמול${sh.isNow ? $t` באותה שעה` : ''}: ${sh.say(sh.yday)}`, sh.tmrw && $t`מחר${sh.isNow ? $t` באותה שעה` : ''}: ${sh.say(sh.tmrw)}`].filter(Boolean).join(' · ');"
+ },
+ {
+  "key": "<div class=\"seg\" role=\"group\" aria-label=\"מתי\">\n        <button type=\"button\" data-hero-view=\"now\" aria-pressed=\"{0}\">עכשיו</button>\n        <button type=\"button\" data-hero-view=\"evening\" aria-pressed=\"{1}\">הערב ({2})</button></div>",
+  "ctx": "family.js: const seg = eve ? $t`<div class=\"seg\" role=\"group\" aria-label=\"מתי\">"
+ },
+ {
+  "key": "<p class=\"note\">☀️ הדוד עוד יתחמם מהשמש בכ-{0} עד הערב</p>",
+  "ctx": "family.js: ${sunLeft >= 1 ? $t`<p class=\"note\">☀️ הדוד עוד יתחמם מהשמש בכ-${ltr('+' + Math.round(sunLeft) + '°')} עד הערב</p>` : ''}"
+ },
+ {
+  "key": " (עד {0})",
+  "ctx": "family.js: return $t`<p class=\"advice warn\">🔥 הדוד דלוק מאז ${ltr(hhmm(on.t))}${on.min != null ? $t` (עד ${ltr(hhmm(on.t + on.min * 60000))})` : ''} – מחמם ${accF() < 1 ? $t`את החלק העליון ` : ''}בכ-${ltr(fmt(p"
+ },
+ {
+  "key": "את החלק העליון ",
+  "ctx": "family.js: return $t`<p class=\"advice warn\">🔥 הדוד דלוק מאז ${ltr(hhmm(on.t))}${on.min != null ? $t` (עד ${ltr(hhmm(on.t + on.min * 60000))})` : ''} – מחמם ${accF() < 1 ? $t`את החלק העליון ` : ''}בכ-${ltr(fmt(p"
+ },
+ {
+  "key": ", והגיע לטרמוסטט ({0})",
+  "ctx": "family.js: return $t`<p class=\"advice warn\">🔥 הדוד דלוק מאז ${ltr(hhmm(on.t))}${on.min != null ? $t` (עד ${ltr(hhmm(on.t + on.min * 60000))})` : ''} – מחמם ${accF() < 1 ? $t`את החלק העליון ` : ''}בכ-${ltr(fmt(p"
+ },
+ {
+  "key": "<p class=\"advice warn\">🔥 הדוד דלוק מאז {0}{1} – מחמם {2}בכ-{3} לשעה{4}.</p>",
+  "ctx": "family.js: return $t`<p class=\"advice warn\">🔥 הדוד דלוק מאז ${ltr(hhmm(on.t))}${on.min != null ? $t` (עד ${ltr(hhmm(on.t + on.min * 60000))})` : ''} – מחמם ${accF() < 1 ? $t`את החלק העליון ` : ''}בכ-${ltr(fmt(p"
+ },
+ {
+  "key": "<p class=\"note\">זו הערכה כללית וזהירה לדוד ממוצע – עוד לא מכירים את הבית שלכם, אז מניחים מקלחות קצת ארוכות.</p>",
+  "ctx": "family.js: ${learnableLogs().length < 3 ? $t`<p class=\"note\">זו הערכה כללית וזהירה לדוד ממוצע – עוד לא מכירים את הבית שלכם, אז מניחים מקלחות קצת ארוכות.</p>` : ''}"
+ },
+ {
+  "key": "<section class=\"card hero\">\n      {0}\n      <div class=\"hero-top\">\n        {1}\n        <div>{2}</div>\n      </div>\n      {3}\n      {4}\n      {5}\n      {6}\n      <div class=\"hero-strip\"><span>{7}</span><a href=\"#moreBox\" data-more>פרטים וגרפים ‹</a></div>\n    </section>",
+  "ctx": "family.js: box.innerHTML = $t`<section class=\"card hero\">"
+ },
+ {
+  "key": "⚠️ <b>הדוד מתחמם מהשמש בכ-{0} פחות מבחודשים הקודמים.</b> כדאי לבדוק: אבק או לכלוך על הקולטים, הצללה חדשה (עץ, בניין, דוד של שכן), אוויר או דליפה בצנרת, ובבניין – את המשאבה והבקר.",
+  "ctx": "family.js: ? $t`⚠️ <b>הדוד מתחמם מהשמש בכ-${ltr(f.drop + '%')} פחות מבחודשים הקודמים.</b> כדאי לבדוק: אבק או לכלוך על הקולטים, הצללה חדשה (עץ, בניין, דוד של שכן), אוויר או דליפה בצנרת, ובבניין – את המשאבה והבקר."
+ },
+ {
+  "key": "⚠️ <b>הדוד החשמלי מחמם בכ-{0} לאט יותר מבחודשים הקודמים.</b> ייתכן שהצטברה אבנית על גוף החימום, שגוף החימום או הטרמוסטט התקלקלו בחלקם, או שמישהו שינה את הכיוון של הטרמוסטט – כדאי לבדוק עם טכנאי.",
+  "ctx": "family.js: : $t`⚠️ <b>הדוד החשמלי מחמם בכ-${ltr(f.drop + '%')} לאט יותר מבחודשים הקודמים.</b> ייתכן שהצטברה אבנית על גוף החימום, שגוף החימום או הטרמוסטט התקלקלו בחלקם, או שמישהו שינה את הכיוון של הטרמוסטט – כדאי"
+ },
+ {
+  "key": "<section class=\"card fault\"><p>{0}\n      <a class=\"why\" href=\"faq.html#faults\">עוד על זה</a></p>\n      <p class=\"note\">לפני שמזמינים טכנאי: ודאו שכל ההדלקות נרשמו (ושנלחץ \"כיביתי\"), ושלא השתנה משהו בבית – יותר אנשים, מקלחות ארוכות יותר.\n      <button type=\"button\" class=\"linkish\" data-fault-ok=\"{1}\">הבנתי – להסתיר לשבועיים</button></p></section>",
+  "ctx": "family.js: return faults(now).map(f => $t`<section class=\"card fault\"><p>${f.kind === 'sun'"
+ },
+ {
+  "key": "<div class=\"tip-card\"><span aria-hidden=\"true\">🔍</span><p><b>זיהינו שכנראה יש בדוד שלכם מאיץ חימום</b> – הדוד החשמלי מחמם רק את החלק העליון, ואחרי שהוא חם עוד דקות כבר לא מוסיפות מקלחות. מעכשיו ההמלצות מתחשבות בזה. <a class=\"why\" href=\"faq.html#accelerator\">מה זה?</a> <button type=\"button\" class=\"linkish\" data-accel-ok>הבנתי</button></p></div>",
+  "ctx": "family.js: ? $t`<div class=\"tip-card\"><span aria-hidden=\"true\">🔍</span><p><b>זיהינו שכנראה יש בדוד שלכם מאיץ חימום</b> – הדוד החשמלי מחמם רק את החלק העליון, ואחרי שהוא חם עוד דקות כבר לא מוסיפות מקלחות. מעכשיו "
+ },
+ {
+  "key": "<section class=\"card know\">\n      <div class=\"know-h\">האתר מכיר אתכם<span>{0}</span></div>\n      <div class=\"bar\" role=\"img\" aria-label=\"{1}%\"><i style=\"width:{2}%\"></i></div>\n      <p class=\"note\">{3}</p>\n    </section>",
+  "ctx": "family.js: $('tips').innerHTML = accelTip + faultsHtml(now) + timingTipHtml(now) + savingsHtml(now) + (showKnow ? $t`<section class=\"card know\">"
+ },
+ {
+  "key": "🔥 הדוד דלוק",
+  "ctx": "family.js: <button type=\"button\" class=\"act-boil${on ? ' on' : ''}\" data-sheet=\"boil\">${on ? $t`🔥 הדוד דלוק` : $t`🔌 הדלקתי דוד`}</button>`;"
+ },
+ {
+  "key": "🔌 הדלקתי דוד",
+  "ctx": "family.js: <button type=\"button\" class=\"act-boil${on ? ' on' : ''}\" data-sheet=\"boil\">${on ? $t`🔥 הדוד דלוק` : $t`🔌 הדלקתי דוד`}</button>`;"
+ },
+ {
+  "key": "<button type=\"button\" class=\"act-shower\" data-sheet=\"log\">{0} התקלחתי</button>\n      <button type=\"button\" class=\"act-boil{1}\" data-sheet=\"boil\">{2}</button>",
+  "ctx": "family.js: a.innerHTML = $t`<button type=\"button\" class=\"act-shower\" data-sheet=\"log\">${SHOWER} התקלחתי</button>"
+ },
+ {
+  "key": "<button type=\"button\" class=\"linkish\" data-edit-time>עכשיו, {0} · שינוי</button>",
+  "ctx": "family.js: ${sheet.editTime ? '' : $t`<button type=\"button\" class=\"linkish\" data-edit-time>עכשיו, ${ltr(hhmm(now))} · שינוי</button>`}</div>"
+ },
+ {
+  "key": "<label class=\"note\">מתי התקלחת? <input id=\"sheetTime\" type=\"datetime-local\" value=\"{0}\"></label>",
+  "ctx": "family.js: ${sheet.editTime ? $t`<label class=\"note\">מתי התקלחת? <input id=\"sheetTime\" type=\"datetime-local\" value=\"${sheet.timeVal || localStr(now).slice(0, 16)}\"></label>` : ''}"
+ },
+ {
+  "key": "<button type=\"button\" class=\"add\" data-add-who>+ להוסיף שם</button>",
+  "ctx": "family.js: ${sheet.adding ? '' : $t`<button type=\"button\" class=\"add\" data-add-who>+ להוסיף שם</button>`}"
+ },
+ {
+  "key": "<div class=\"add-row\"><input id=\"sheetName\" placeholder=\"שם (למשל: נועה)\" aria-label=\"שם\"><button type=\"button\" data-add-save>הוספה</button></div>",
+  "ctx": "family.js: ${sheet.adding ? $t`<div class=\"add-row\"><input id=\"sheetName\" placeholder=\"שם (למשל: נועה)\" aria-label=\"שם\"><button type=\"button\" data-add-save>הוספה</button></div>` : ''}"
+ },
+ {
+  "key": "<p class=\"note\">בדרך כלל {0} מתקלח/ת בשעה הזו, אז כבר סימנו</p>",
+  "ctx": "family.js: ${u ? $t`<p class=\"note\">בדרך כלל ${esc(u.name)} מתקלח/ת בשעה הזו, אז כבר סימנו</p>` : ''}"
+ },
+ {
+  "key": "<p class=\"note\">זה הכול. מהרישום הזה האתר מתחיל ללמוד כמה מים חמים יש אצלכם באמת.</p>",
+  "ctx": "family.js: ${learnableLogs().length ? '' : $t`<p class=\"note\">זה הכול. מהרישום הזה האתר מתחיל ללמוד כמה מים חמים יש אצלכם באמת.</p>`}`;"
+ },
+ {
+  "key": "<div class=\"sheet-row\"><span class=\"k\" id=\"whoLbl\">מי התקלח?</span>\n          {0}</div>\n        {1}\n        <div class=\"who-chips\" role=\"group\" aria-labelledby=\"whoLbl\">\n          {2}\n          {3}\n        </div>\n        {4}\n        {5}\n        <h2>איך היו המים בסוף המקלחת?</h2>\n        <div class=\"outs\">{6}</div>\n        {7}",
+  "ctx": "family.js: html = $t`<div class=\"sheet-row\"><span class=\"k\" id=\"whoLbl\">מי התקלח?</span>"
+ },
+ {
+  "key": "ייכבה בערך ב-{0}",
+  "ctx": "family.js: <p class=\"note\">${on.min != null ? $t`ייכבה בערך ב-${ltr(hhmm(on.t + on.min * 60000))}` : $t`${ltr(mins)} דק׳ עד עכשיו`}</p>"
+ },
+ {
+  "key": "{0} דק׳ עד עכשיו",
+  "ctx": "family.js: <p class=\"note\">${on.min != null ? $t`ייכבה בערך ב-${ltr(hhmm(on.t + on.min * 60000))}` : $t`${ltr(mins)} דק׳ עד עכשיו`}</p>"
+ },
+ {
+  "key": "⏳ {0} – עוד {1} דק׳{2}",
+  "ctx": "family.js: ${kept.some(r => r.min) ? `<ul class=\"who\">${kept.map(r => `<li>${r.min ? $t`⏳ ${esc(r.m.name)} – עוד ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}` : $t`✅ ${esc(r.m.name)} – מספיק כבר`}"
+ },
+ {
+  "key": "✅ {0} – מספיק כבר",
+  "ctx": "family.js: ${kept.some(r => r.min) ? `<ul class=\"who\">${kept.map(r => `<li>${r.min ? $t`⏳ ${esc(r.m.name)} – עוד ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}` : $t`✅ ${esc(r.m.name)} – מספיק כבר`}"
+ },
+ {
+  "key": "<h2>🔥 הדוד דלוק מאז {0}</h2>\n          <p class=\"note\">{1}</p>\n          {2}\n          {3}\n          <button type=\"button\" class=\"big-btn primary\" data-sheet-boil-off>כיביתי את הדוד</button>",
+  "ctx": "family.js: html = on ? $t`<h2>🔥 הדוד דלוק מאז ${ltr(hhmm(on.t))}</h2>"
+ },
+ {
+  "key": "<button type=\"button\" data-sheet-boil=\"{0}\" data-who2=\"{1}\"><span>🔌 {2} – {3} דק׳{4}</span></button>",
+  "ctx": "family.js: ${each.length ? $t`<p class=\"k\">להדליק לפני המקלחת של:</p><div class=\"outs\">${each.map(r => $t`<button type=\"button\" data-sheet-boil=\"${r.min}\" data-who2=\"${esc(r.m.name)}\"><span>🔌 ${esc(r.m.name)} –"
+ },
+ {
+  "key": " (יספיק ל-{0} מתוך {1})",
+  "ctx": "family.js: eve.rows.length > 1 && eve.minutes > 0 ? $t`<button type=\"button\" data-sheet-boil=\"${eve.minutes}\" data-who2=\"כולם\"><span>🔌 לכולם ברצף – ${ltr(eve.minutes)} דק׳${eve.withHeater < eve.total ? $t` (יספ"
+ },
+ {
+  "key": "<button type=\"button\" data-sheet-boil=\"{0}\" data-who2=\"כולם\"><span>🔌 לכולם ברצף – {1} דק׳{2}</span></button>",
+  "ctx": "family.js: eve.rows.length > 1 && eve.minutes > 0 ? $t`<button type=\"button\" data-sheet-boil=\"${eve.minutes}\" data-who2=\"כולם\"><span>🔌 לכולם ברצף – ${ltr(eve.minutes)} דק׳${eve.withHeater < eve.total ? $t` (יספ"
+ },
+ {
+  "key": "<p class=\"k\">להדליק לפני המקלחת של:</p><div class=\"outs\">{0}{1}</div>\n            <p class=\"k\">או לבחור זמן:</p>",
+  "ctx": "family.js: ${each.length ? $t`<p class=\"k\">להדליק לפני המקלחת של:</p><div class=\"outs\">${each.map(r => $t`<button type=\"button\" data-sheet-boil=\"${r.min}\" data-who2=\"${esc(r.m.name)}\"><span>🔌 ${esc(r.m.name)} –"
+ },
+ {
+  "key": "<p class=\"advice ok\">✅ הערב יספיק לכולם בלי דוד</p>",
+  "ctx": "family.js: : eve.rows.length ? $t`<p class=\"advice ok\">✅ הערב יספיק לכולם בלי דוד</p>` : ''}"
+ },
+ {
+  "key": "<button type=\"button\" data-sheet-boil=\"{0}\">{1} דק׳</button>",
+  "ctx": "family.js: <div class=\"boil-grid\">${[10, 20, 30, 45, 60, 90].map(m => $t`<button type=\"button\" data-sheet-boil=\"${m}\">${ltr(m)} דק׳</button>`).join('')}"
+ },
+ {
+  "key": "<h2>הדלקתם את הדוד? לכמה זמן?</h2>\n          {0}\n          <div class=\"boil-grid\">{1}\n            <button type=\"button\" class=\"wide\" data-sheet-boil=\"open\">עד שאכבה</button></div>\n          <p class=\"note\">⏰ בזמן שהדוד דולק תופיע ספירה לאחור, והאתר ישאיר את המסך דלוק – ובסוף יצפצף (כל עוד האתר פתוח; במצב שקט – בלי צליל). הדלקה מלפני כמה שעות? אפשר לרשום אותה בדיעבד בלשונית \"יומן\".</p>",
+  "ctx": "family.js: : $t`<h2>הדלקתם את הדוד? לכמה זמן?</h2>"
+ },
+ {
+  "key": "רישום מקלחת",
+  "ctx": "family.js: w.innerHTML = $t`<div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"${sheet.kind === 'log' ? $t`רישום מקלחת` : $t`הדוד החשמלי`}\" tabindex=\"-1\">"
+ },
+ {
+  "key": "הדוד החשמלי",
+  "ctx": "family.js: w.innerHTML = $t`<div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"${sheet.kind === 'log' ? $t`רישום מקלחת` : $t`הדוד החשמלי`}\" tabindex=\"-1\">"
+ },
+ {
+  "key": "<div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"{0}\" tabindex=\"-1\">\n      <div class=\"grab\"></div><button type=\"button\" class=\"sheet-close\" data-sheet-close aria-label=\"סגירה\">✕</button>{1}</div>",
+  "ctx": "family.js: w.innerHTML = $t`<div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"${sheet.kind === 'log' ? $t`רישום מקלחת` : $t`הדוד החשמלי`}\" tabindex=\"-1\">"
+ },
+ {
+  "key": "יספיק ל-<b>{0} מתוך {1}</b> שעוד לא התקלחו",
+  "ctx": "family.js: left = $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד "
+ },
+ {
+  "key": "יספיק לעוד <b>~{0} מקלחות</b>",
+  "ctx": "family.js: left = $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד "
+ },
+ {
+  "key": "<b>אין עוד מים חמים</b> בלי להדליק דוד",
+  "ctx": "family.js: left = $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד "
+ },
+ {
+  "key": "<p>מה נשאר עכשיו: {0}.</p>",
+  "ctx": "family.js: left = $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד "
+ },
+ {
+  "key": "זה תואם את מה שכבר למדנו",
+  "ctx": "family.js: <b>💡 ${same ? $t`זה תואם את מה שכבר למדנו` : $t`למדתי משהו חדש`}</b>"
+ },
+ {
+  "key": "למדתי משהו חדש",
+  "ctx": "family.js: <b>💡 ${same ? $t`זה תואם את מה שכבר למדנו` : $t`למדתי משהו חדש`}</b>"
+ },
+ {
+  "key": "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>נרשם, תודה!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>💡 {4}</b>\n        {5}\n        <p class=\"note\">לפי המודל היו בדוד כ-{6} לפני המקלחת.</p>\n        <div class=\"know-h\">האתר מכיר אתכם<span>{7}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{8}%\"><i style=\"width:{9}%\"></i></div>\n      </div>\n      {10}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>סגירה</button>",
+  "ctx": "family.js: return $t`<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><p"
+ },
+ {
+  "key": " שומר ולומד…",
+  "ctx": "family.js: b.lastChild.textContent = $t` שומר ולומד…`;"
+ },
+ {
+  "key": "<p class=\"card fam err\">שגיאה בהצגת מצב הדוד: {0}</p>",
+  "ctx": "family.js: $('family').innerHTML = $t`<p class=\"card fam err\">שגיאה בהצגת מצב הדוד: ${esc(err.message)}</p>`;"
+ },
+ {
+  "key": "בוקר",
+  "ctx": "family.js: const slots = [[$t`עכשיו`, now, 'now'], [$t`בוקר`, morning, 'morning'], [$t`ערב`, evening, 'evening']]"
+ },
+ {
+  "key": "ערב",
+  "ctx": "family.js: const slots = [[$t`עכשיו`, now, 'now'], [$t`בוקר`, morning, 'morning'], [$t`ערב`, evening, 'evening']]"
+ },
+ {
+  "key": "<p class=\"note\">☀️ השמש מוסיפה לדוד היום כ-{0}</p>",
+  "ctx": "family.js: ${sunToday && sunToday.total >= 0.5 ? $t`<p class=\"note\">☀️ השמש מוסיפה לדוד היום כ-${ltr('+' + Math.round(sunToday.total) + '°')}</p>` : ''}"
+ },
+ {
+  "key": "<p class=\"note\">הוסיפו בני משפחה (בלשונית \"משפחה\") כדי לראות מי יכול להתקלח בכל זמן.</p>",
+  "ctx": "family.js: ${fam.members.some(m => !isGeneric(m)) ? '' : $t`<p class=\"note\">הוסיפו בני משפחה (בלשונית \"משפחה\") כדי לראות מי יכול להתקלח בכל זמן.</p>`}"
+ },
+ {
+  "key": "<section class=\"card fam\" id=\"tankCard\">\n      <h2>🚿 הדוד לאורך היום</h2>\n      <div class=\"tank-now\">\n        <div><div class=\"k\">טמפ׳ משוערת עכשיו</div><div class=\"big\">{0}</div></div>\n        <div class=\"note drop\">כל מקלחת של {1} ליטר מכניסה לדוד מים קרים ומורידה אותו בכ-{2} · מקלחת ב-{3}, מים מהברז {4}</div>\n      </div>\n      {5}\n      <div class=\"chart\" id=\"tankChart\"></div>\n      <div class=\"legend\">\n        <span><i style=\"background:var(--hot)\"></i>טמפ׳ הדוד (תחזית בקו מקווקו)</span>\n        <span><i style=\"background:none;border-top:2px dashed var(--clear);border-radius:0;height:0\"></i>{6}°C – מקלחת נעימה</span>\n        <span>● מקלחת שנרשמה</span>\n        <span><i style=\"background:var(--mid);opacity:.25\"></i>דוד חשמלי דלוק</span>\n      </div>\n      {7}\n      <div class=\"slots\">{8}</div>\n      <p class=\"note\">הסדר ברשימה הוא סדר המקלחות. ההערכה כוללת רק הדלקות דוד שנרשמו.</p>\n    </section>",
+  "ctx": "family.js: $('tankSlot').innerHTML = $t`<section class=\"card fam\" id=\"tankCard\">"
+ },
+ {
+  "key": "<button type=\"button\" id=\"openShare\" class=\"linkish\">🔗 לשתף את היומן עם כל המשפחה</button>",
+  "ctx": "family.js: ${sync.conf ? `<div class=\"note sync-status\">${syncStatusText()}</div>` : $t`<button type=\"button\" id=\"openShare\" class=\"linkish\">🔗 לשתף את היומן עם כל המשפחה</button>`}"
+ },
+ {
+  "key": "\n          <td>{0}{1}</td>\n          <td style=\"color:{2}\">{3} {4}</td>\n          <td><button type=\"button\" class=\"x\" data-del-log=\"{5}\" aria-label=\"מחיקה\">✕</button></td>",
+  "ctx": "family.js: ${journal.map(({ t, l, b }) => `<tr class=\"${b ? 'boil-row' : ''}\"><td>${dayWord(t, now)} ${ltr(hhmm(t))}</td>${l ? $t`"
+ },
+ {
+  "key": " (דלוק)",
+  "ctx": "family.js: <td>${ltr(mins(b))} דק׳${b.min == null ? (b === active ? $t` (דלוק)` : $t` (לא נרשם כיבוי)`) : b === active ? $t` (דלוק)` : ''}</td>"
+ },
+ {
+  "key": " (לא נרשם כיבוי)",
+  "ctx": "family.js: <td>${ltr(mins(b))} דק׳${b.min == null ? (b === active ? $t` (דלוק)` : $t` (לא נרשם כיבוי)`) : b === active ? $t` (דלוק)` : ''}</td>"
+ },
+ {
+  "key": "\n          <td>🔌 דוד חשמלי</td>\n          <td>{0} דק׳{1}</td>\n          <td><button type=\"button\" class=\"x\" data-del-boil=\"{2}\" aria-label=\"מחיקה\">✕</button></td>",
+  "ctx": "family.js: <td><button type=\"button\" class=\"x\" data-del-log=\"${l.id}\" aria-label=\"מחיקה\">✕</button></td>` : $t`"
+ },
+ {
+  "key": "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>",
+  "ctx": "family.js: ${journal.length ? $t`<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>"
+ },
+ {
+  "key": "<p class=\"note\">עוד לא נרשמו מקלחות. אחרי מקלחת לוחצים על \"התקלחתי\" בתחתית המסך.</p>",
+  "ctx": "family.js: </tbody></table></div>` : $t`<p class=\"note\">עוד לא נרשמו מקלחות. אחרי מקלחת לוחצים על \"התקלחתי\" בתחתית המסך.</p>`}"
+ },
+ {
+  "key": "\n        <p class=\"boiler-on\">🔥 הדוד דלוק מאז {0} ·\n          {1}</p>\n        <button type=\"button\" id=\"boilerOff\" class=\"primary\">כיביתי את הדוד</button>",
+  "ctx": "family.js: ${active ? $t`"
+ },
+ {
+  "key": "<button type=\"button\" data-boil=\"{0}\">{1} דק׳</button>",
+  "ctx": "family.js: ${[10, 20, 30, 45, 60, 90].map(m => $t`<button type=\"button\" data-boil=\"${m}\">${ltr(m)} דק׳</button>`).join('')}"
+ },
+ {
+  "key": "\n        <div class=\"note\">הדלקתם את הדוד עכשיו? לכמה זמן:</div>\n        <div class=\"out-btns\">\n          {0}\n          <button type=\"button\" data-boil=\"open\">עד שאכבה</button>\n        </div>",
+  "ctx": "family.js: <button type=\"button\" id=\"boilerOff\" class=\"primary\">כיביתי את הדוד</button>` : $t`"
+ },
+ {
+  "key": "<p class=\"acc\">🎯 המודל צודק ב-{0} מ-{1} המקלחות של החודש האחרון</p>",
+  "ctx": "family.js: ${(() => { const acc = accuracy(); return acc ? $t`<p class=\"acc\">🎯 המודל צודק ב-${ltr(acc.pct + '%')} מ-${ltr(acc.n)} המקלחות של החודש האחרון</p>` : ''; })()}"
+ },
+ {
+  "key": "נלמד מ-{0}",
+  "ctx": "family.js: <td>${ltr('~' + share(m) + '%')}<div class=\"note\">${m.n ? $t`נלמד מ-${ltr(m.n)}` : $t`עדיין הערכה`}${isElastic(m) ? $t`<br>⏳ מתקלח/ת עד שהמים החמים נגמרים – ההמלצות לפי מקלחת רגילה` : ''}</div></td>"
+ },
+ {
+  "key": "עדיין הערכה",
+  "ctx": "family.js: <td>${ltr('~' + share(m) + '%')}<div class=\"note\">${m.n ? $t`נלמד מ-${ltr(m.n)}` : $t`עדיין הערכה`}${isElastic(m) ? $t`<br>⏳ מתקלח/ת עד שהמים החמים נגמרים – ההמלצות לפי מקלחת רגילה` : ''}</div></td>"
+ },
+ {
+  "key": "<br>⏳ מתקלח/ת עד שהמים החמים נגמרים – ההמלצות לפי מקלחת רגילה",
+  "ctx": "family.js: <td>${ltr('~' + share(m) + '%')}<div class=\"note\">${m.n ? $t`נלמד מ-${ltr(m.n)}` : $t`עדיין הערכה`}${isElastic(m) ? $t`<br>⏳ מתקלח/ת עד שהמים החמים נגמרים – ההמלצות לפי מקלחת רגילה` : ''}</div></td>"
+ },
+ {
+  "key": "<tr data-id=\"{0}\">\n          <td><input class=\"m-name\" value=\"{1}\" aria-label=\"שם\"></td>\n          <td>{2}<div class=\"note\">{3}{4}</div></td>\n          <td><input class=\"m-slot\" data-slot=\"morning\" type=\"checkbox\" {5} aria-label=\"מתקלח בבוקר\"></td>\n          <td><input class=\"m-slot\" data-slot=\"evening\" type=\"checkbox\" {6} aria-label=\"מתקלח בערב\"></td>\n          <td><button type=\"button\" class=\"x\" data-up=\"{7}\" {8} aria-label=\"הזזה למעלה\">▲</button></td>\n          <td><button type=\"button\" class=\"x\" data-del-m=\"{9}\" aria-label=\"מחיקה\">✕</button></td>\n        </tr>",
+  "ctx": "family.js: ${fam.members.map((m, i) => $t`<tr data-id=\"${m.id}\">"
+ },
+ {
+  "key": "<table class=\"members\"><thead><tr><th>שם</th><th>מדוד חם למקלחת</th><th>בוקר</th><th>ערב</th><th></th><th></th></tr></thead><tbody>\n        {0}</tbody></table>",
+  "ctx": "family.js: ${fam.members.length ? $t`<table class=\"members\"><thead><tr><th>שם</th><th>מדוד חם למקלחת</th><th>בוקר</th><th>ערב</th><th></th><th></th></tr></thead><tbody>"
+ },
+ {
+  "key": "\n        <p class=\"sync-status\">{0}</p>\n        <p class=\"note\">כל מי שפותח את קישור ההצטרפות בטלפון שלו רואה ורושם לאותו יומן משותף.</p>\n        <div class=\"add-row\">\n          <button type=\"button\" id=\"shareLink\">📤 שליחת קישור הצטרפות</button>\n          <button type=\"button\" id=\"syncBtn\">🔄 סנכרון עכשיו</button>\n          <button type=\"button\" id=\"disconnect\">ניתוק המכשיר הזה</button>\n        </div>\n        <div id=\"shareMsg\" class=\"note\"></div>",
+  "ctx": "family.js: ${sync.conf ? $t`"
+ },
+ {
+  "key": "\n        <p>אחד מבני המשפחה יוצר יומן, ושולח לשאר את קישור ההצטרפות:</p>\n        <div class=\"add-row\">\n          <input id=\"famName\" placeholder=\"שם המשפחה (לא חובה)\">\n          <button type=\"button\" id=\"createFam\" class=\"primary\">✨ יצירת יומן משפחתי</button>\n        </div>\n        <p class=\"note\">היומן נשמר בשרת של מפעיל האתר, וגישה אליו רק עם קישור ההצטרפות.</p>",
+  "ctx": "family.js: ${HOSTED_URL ? $t`"
+ },
+ {
+  "key": "מתקדם: ",
+  "ctx": "family.js: <summary>${HOSTED_URL ? $t`מתקדם: ` : ''}שרת משלכם (גיליון Google בבעלותכם)</summary>"
+ },
+ {
+  "key": "\n        <p class=\"note\">כדי שכל בני המשפחה ירשמו לאותו יומן מהטלפונים שלהם.\n          <b>קיבלתם קישור הצטרפות?</b> פשוט פתחו אותו – זה הכל.</p>\n        {0}\n        {1}\n        <details class=\"adv\" {2}>\n          <summary>{3}שרת משלכם (גיליון Google בבעלותכם)</summary>\n          <p class=\"note\">הקמה חד-פעמית של כ-5 דקות:\n            <a href=\"https://github.com/bambiker/solarwatermeter/blob/main/apps-script/README.md\" target=\"_blank\" rel=\"noopener\">הוראות הקמה</a>.</p>\n          <div class=\"grid-inputs\">\n            <label>כתובת ה-Web App<input id=\"syncUrl\" type=\"url\" dir=\"ltr\" placeholder=\"https://script.google.com/macros/s/…/exec\"></label>\n            <label>מפתח<input id=\"syncKey\" dir=\"ltr\" autocomplete=\"off\"></label>\n          </div>\n          <button type=\"button\" id=\"connectBtn\">התחברות</button>\n        </details>",
+  "ctx": "family.js: <div id=\"shareMsg\" class=\"note\"></div>` : $t`"
+ },
+ {
+  "key": "⚙️ הגדרות המשפחה והדוד",
+  "ctx": "family.js: <summary>${sync.conf ? $t`⚙️ הגדרות המשפחה והדוד` : $t`⚙️ הגדרות הדוד`}</summary>"
+ },
+ {
+  "key": "⚙️ הגדרות הדוד",
+  "ctx": "family.js: <summary>${sync.conf ? $t`⚙️ הגדרות המשפחה והדוד` : $t`⚙️ הגדרות הדוד`}</summary>"
+ },
+ {
+  "key": "<div class=\"home-loc\"><div class=\"k\">📍 מיקום הבית – משותף לכל המשפחה</div><div id=\"locSlot\"></div></div>",
+  "ctx": "family.js: ${sync.conf ? $t`<div class=\"home-loc\"><div class=\"k\">📍 מיקום הבית – משותף לכל המשפחה</div><div id=\"locSlot\"></div></div>` : ''}"
+ },
+ {
+  "key": "נלמד מהמקלחות שנרשמו",
+  "ctx": "family.js: <span class=\"note\">${got ? $t`נלמד מהמקלחות שנרשמו` : auto ? $t`עוד אין מספיק מקלחות ללמוד – בינתיים לפי השעה כאן` : ''}</span></label>`;"
+ },
+ {
+  "key": "עוד אין מספיק מקלחות ללמוד – בינתיים לפי השעה כאן",
+  "ctx": "family.js: <span class=\"note\">${got ? $t`נלמד מהמקלחות שנרשמו` : auto ? $t`עוד אין מספיק מקלחות ללמוד – בינתיים לפי השעה כאן` : ''}</span></label>`;"
+ },
+ {
+  "key": "<label>שעת מקלחות {0}<input data-cfg=\"{1}\" type=\"time\" value=\"{2}\" {3}>\n            <span class=\"note\">{4}</span></label>",
+  "ctx": "family.js: return $t`<label>שעת מקלחות ${slot === 'morning' ? $t`בוקר` : $t`ערב`}<input data-cfg=\"${slot}\" type=\"time\" value=\"${got || cfg[slot]}\" ${got ? 'disabled' : ''}>"
+ },
+ {
+  "key": "לא יודע – האתר יזהה לבד",
+  "ctx": "family.js: <label>מאיץ חימום (הדוד החשמלי מחמם רק את החלק העליון)<select data-cfg=\"accel\">${[['auto', $t`לא יודע – האתר יזהה לבד`], ['yes', $t`יש`], ['no', $t`אין`]]"
+ },
+ {
+  "key": "יש",
+  "ctx": "family.js: <label>מאיץ חימום (הדוד החשמלי מחמם רק את החלק העליון)<select data-cfg=\"accel\">${[['auto', $t`לא יודע – האתר יזהה לבד`], ['yes', $t`יש`], ['no', $t`אין`]]"
+ },
+ {
+  "key": "אין",
+  "ctx": "family.js: <label>מאיץ חימום (הדוד החשמלי מחמם רק את החלק העליון)<select data-cfg=\"accel\">${[['auto', $t`לא יודע – האתר יזהה לבד`], ['yes', $t`יש`], ['no', $t`אין`]]"
+ },
+ {
+  "key": "דרום",
+  "ctx": "family.js: <label>כיוון הקולטים<select data-cfg=\"azimuth\">${[[0, $t`דרום`], [-45, $t`דרום-מזרח`], [45, $t`דרום-מערב`], [-90, $t`מזרח`], [90, $t`מערב`]]"
+ },
+ {
+  "key": "דרום-מזרח",
+  "ctx": "family.js: <label>כיוון הקולטים<select data-cfg=\"azimuth\">${[[0, $t`דרום`], [-45, $t`דרום-מזרח`], [45, $t`דרום-מערב`], [-90, $t`מזרח`], [90, $t`מערב`]]"
+ },
+ {
+  "key": "דרום-מערב",
+  "ctx": "family.js: <label>כיוון הקולטים<select data-cfg=\"azimuth\">${[[0, $t`דרום`], [-45, $t`דרום-מזרח`], [45, $t`דרום-מערב`], [-90, $t`מזרח`], [90, $t`מערב`]]"
+ },
+ {
+  "key": "מזרח",
+  "ctx": "family.js: <label>כיוון הקולטים<select data-cfg=\"azimuth\">${[[0, $t`דרום`], [-45, $t`דרום-מזרח`], [45, $t`דרום-מערב`], [-90, $t`מזרח`], [90, $t`מערב`]]"
+ },
+ {
+  "key": "מערב",
+  "ctx": "family.js: <label>כיוון הקולטים<select data-cfg=\"azimuth\">${[[0, $t`דרום`], [-45, $t`דרום-מזרח`], [45, $t`דרום-מערב`], [-90, $t`מזרח`], [90, $t`מערב`]]"
+ },
+ {
+  "key": "ההגדרות ומיקום הבית משותפים לכל המשפחה.",
+  "ctx": "family.js: <p class=\"note\">${sync.conf ? $t`ההגדרות ומיקום הבית משותפים לכל המשפחה.` : $t`בלי שיתוף, הנתונים נשמרים רק בדפדפן הזה.`}</p>"
+ },
+ {
+  "key": "בלי שיתוף, הנתונים נשמרים רק בדפדפן הזה.",
+  "ctx": "family.js: <p class=\"note\">${sync.conf ? $t`ההגדרות ומיקום הבית משותפים לכל המשפחה.` : $t`בלי שיתוף, הנתונים נשמרים רק בדפדפן הזה.`}</p>"
+ },
+ {
+  "key": "\n    <section class=\"card fam\" id=\"logCard\" data-pane=\"log\">\n      <h2>📒 היומן – מקלחות והדלקות דוד{0}</h2>\n      {1}\n      {2}\n    </section>\n\n    <section class=\"card fam\" id=\"boilerCard\" data-pane=\"log\">\n      <h2>🔌 הדוד החשמלי</h2>\n      {3}\n      <details class=\"adv\">\n        <summary>רישום הדלקה בדיעבד</summary>\n        <div class=\"log-form\">\n          <label>מתי הודלק<input id=\"boilStart\" type=\"datetime-local\" value=\"{4}\"></label>\n          <label>כמה דקות<input id=\"boilMin\" type=\"number\" min=\"1\" max=\"600\" step=\"1\" value=\"30\"></label>\n          <button type=\"button\" id=\"boilAdd\">רישום</button>\n        </div>\n      </details>\n      <p class=\"note\">מהמקלחות שאחרי הדלקה המודל לומד כמה מהר הדוד שלכם מחמם, וככה ההמלצה \"כמה דקות להדליק\" משתפרת.</p>\n    </section>\n\n    <details class=\"card fam\" id=\"famBox\" data-pane=\"family\" {5}>\n      <summary>👨‍👩‍👧 בני המשפחה</summary>\n      <p class=\"note\">לא צריך לדעת כלום על הדוד. אחרי כל מקלחת רושמים אם היו מים חמים עד הסוף, והאתר לומד כמה כל אחד צורך ביחס לדוד שלכם – לפי מי התקלח לפניו ולפי השמש באותו יום. עד שיש מספיק מקלחות משתמשים בהערכה זהירה של {6} ליטר.</p>\n      {7}\n      {8}\n      <div class=\"add-row\"><input id=\"newName\" placeholder=\"שם (למשל: נועה)\"><button type=\"button\" id=\"addMember\">➕ הוספה</button></div>\n    </details>\n\n    <details class=\"card fam\" id=\"shareBox\" data-pane=\"family\">\n      <summary>🔗 שיתוף עם המשפחה</summary>\n      {9}\n    </details>\n\n    <details class=\"card fam\" id=\"cfgBox\" data-pane=\"settings\">\n      <summary>{10}</summary>\n      {11}\n      <div class=\"grid-inputs\">\n        <label class=\"chk\"><input data-cfg=\"autoTimes\" type=\"checkbox\" {12}> ללמוד לבד מתי מתקלחים (לפי המקלחות שנרשמו)</label>\n        {13}\n        <label>מטבע<select data-cfg=\"currency\">{14}</select></label>\n        <label>מחיר חשמל ({15} לקוט״ש, כולל מע״מ)<input data-cfg=\"kwhPrice\" type=\"number\" min=\"0.01\" max=\"50\" step=\"0.01\" value=\"{16}\"></label>\n        <label>מאיץ חימום (הדוד החשמלי מחמם רק את החלק העליון)<select data-cfg=\"accel\">{17}</select></label>\n      </div>\n      <details class=\"adv\">\n        <summary>איך בודקים אם יש בדוד מאיץ חימום?</summary>\n        <ul class=\"note\">\n          <li><b>בניסוי פשוט:</b> כשהמים בדוד פושרים (למשל בבוקר לפני השמש, או בערב אחרי שכולם התקלחו), מדליקים את הדוד החשמלי ל-{18} דקות ופותחים את הברז החם. אם המים כבר חמים – כנראה יש מאיץ: הוא מחמם רק את החלק העליון, ולכן מהר. בלי מאיץ, {19} דקות מחממות את כל הדוד רק בכמה מעלות, וכמעט לא מרגישים הבדל.</li>\n          <li><b>במקלחות:</b> גם אחרי הדלקה של שעה, המים מספיקים רק לשניים-שלושה – ומתקררים פתאום, לא בהדרגה.</li>\n          <li><b>במתג:</b> מתג נפרד לדוד, או מתג עם שני מצבים – \"מאיץ\", \"טורבו\" או \"חימום מהיר\".</li>\n          <li><b>בדוד עצמו:</b> במדבקה או בהוראות כתוב \"מאיץ חימום\", או שיש לדוד שני גופי חימום או שני חיבורי חשמל. אפשר גם לשאול את המתקין.</li>\n        </ul>\n        <p class=\"note\">לא בטוחים? השאירו \"לא יודע\" – האתר יבדוק לבד לפי המקלחות שאחרי הדלקות ארוכות. <a href=\"faq.html#accelerator\">עוד על מאיץ חימום</a></p>\n      </details>\n      {20}\n      <details class=\"adv\">\n        <summary>מתקדם – לא חובה, האתר לומד את הדוד לבד</summary>\n        <p class=\"note\">אם אתם יודעים פרטים על הדוד – אפשר להזין, וזה יעזור ללמידה להתחיל קרוב יותר. ערכים שמסומנים \"נלמד\" מתעדכנים מהמקלחות שנרשמות.</p>\n      <div class=\"grid-inputs\">\n        <label>נפח הדוד (ליטר)<input data-cfg=\"liters\" type=\"number\" min=\"30\" step=\"10\" value=\"{21}\"></label>\n        <label>שטח קולטים (מ״ר)<input data-cfg=\"area\" type=\"number\" min=\"0.5\" step=\"0.1\" value=\"{22}\"></label>\n        <label>זווית הקולטים (מעלות מהאופק)<input data-cfg=\"tilt\" type=\"number\" min=\"0\" max=\"90\" step=\"5\" value=\"{23}\"></label>\n        <label>כיוון הקולטים<select data-cfg=\"azimuth\">{24}</select></label>\n        <label>קצב חימום מהשמש (נלמד)<input data-cfg=\"eff\" type=\"number\" min=\"0.2\" max=\"1\" step=\"0.01\" value=\"{25}\"></label>\n        <label>הפסדי חום של הקולט (W/m²·°C)<input data-cfg=\"ul\" type=\"number\" min=\"0\" max=\"20\" step=\"0.5\" value=\"{26}\"></label>\n        <label>טמפ׳ מים קרים (°C)<input data-cfg=\"tin\" type=\"number\" step=\"1\" value=\"{27}\" placeholder=\"אוטומטי לפי העונה (~{28}°)\"></label>\n        <label>טמפ׳ מקלחת (°C)<input data-cfg=\"tshower\" type=\"number\" step=\"1\" value=\"{29}\" placeholder=\"אוטומטי לפי העונה (~{30}°)\"></label>\n        <label>שמירת חום בלילה – קבוע זמן בשעות (נלמד)<input data-cfg=\"tau\" type=\"number\" min=\"5\" step=\"1\" value=\"{31}\"></label>\n        <label>הספק גוף חימום (kW)<input data-cfg=\"heaterKw\" type=\"number\" min=\"0.5\" step=\"0.5\" value=\"{32}\"></label>\n        <label>קצב חימום של הדוד החשמלי (נלמד)<input data-cfg=\"heaterEff\" type=\"number\" min=\"0.3\" max=\"2\" step=\"0.05\" value=\"{33}\"></label>\n        <label>טרמוסטט הדוד החשמלי (°C)<input data-cfg=\"heaterMax\" type=\"number\" step=\"1\" value=\"{34}\"></label>\n        <label>טמפ׳ מקסימלית של הדוד – ווסת (°C)<input data-cfg=\"tankMax\" type=\"number\" min=\"40\" max=\"95\" step=\"1\" value=\"{35}\"></label>\n        <label>הערכה התחלתית לאדם (ליטר מים במקלחת)<input data-cfg=\"perPerson\" type=\"number\" min=\"5\" step=\"5\" value=\"{36}\"></label>\n      </div>\n      </details>\n      <div class=\"add-row\">\n        <button type=\"button\" id=\"exportBtn\">⬇️ ייצוא נתונים</button>\n        <label class=\"file-btn\">⬆️ ייבוא נתונים<input id=\"importFile\" type=\"file\" accept=\"application/json\" hidden></label>\n        <button type=\"button\" id=\"resetLearn\">↺ איפוס הלמידה</button>\n      </div>\n      <p class=\"note\">{37}</p>\n    </details>\n    <div class=\"card contact-card\" data-pane=\"settings\">\n      <b>✉️ צרו קשר</b>\n      <p class=\"note\">שאלה, רעיון לשיפור, או משהו שלא עובד? נשמח לשמוע.</p>\n      <a class=\"btn\" href=\"contact.html\">לשליחת הודעה</a> <a href=\"faq.html\">או לשאלות ותשובות</a>\n    </div>",
+  "ctx": "family.js: root.innerHTML = $t`"
+ },
+ {
+  "key": "מחמם בערך את ה-{0} העליונים של הדוד",
+  "ctx": "family.js: const share = $t`מחמם בערך את ה-${ltr(Math.round(accF() * 100) + '%')} העליונים של הדוד`;"
+ },
+ {
+  "key": "🔥 מאיץ חימום: סימנתם שיש – {0} (נלמד מהמקלחות שאחרי הדלקות ארוכות).",
+  "ctx": "family.js: if (cfg.accel === true) return $t`🔥 מאיץ חימום: סימנתם שיש – ${share} (נלמד מהמקלחות שאחרי הדלקות ארוכות).`;"
+ },
+ {
+  "key": "🔥 מאיץ חימום: סימנתם שאין.",
+  "ctx": "family.js: if (cfg.accel === false) return $t`🔥 מאיץ חימום: סימנתם שאין.`;"
+ },
+ {
+  "key": "🔍 האתר זיהה שכנראה יש בדוד <b>מאיץ חימום</b> – {0}. <a href=\"faq.html#accelerator\">מה זה?</a>",
+  "ctx": "family.js: if (cfg.accelFound === true) return $t`🔍 האתר זיהה שכנראה יש בדוד <b>מאיץ חימום</b> – ${share}. <a href=\"faq.html#accelerator\">מה זה?</a>`;"
+ },
+ {
+  "key": "🔍 אין סימנים למאיץ חימום בדוד (נבדק לפי {0} ערבים עם הדלקה ארוכה). <a href=\"faq.html#accelerator\">מה זה?</a>",
+  "ctx": "family.js: if (cfg.accelFound === false) return $t`🔍 אין סימנים למאיץ חימום בדוד (נבדק לפי ${ltr(cfg.accelEvidence)} ערבים עם הדלקה ארוכה). <a href=\"faq.html#accelerator\">מה זה?</a>`;"
+ },
+ {
+  "key": "🔍 האתר יבדוק לבד אם יש בדוד מאיץ חימום. לשם כך הוא צריך {0} ערבים שבהם הדוד הודלק לפחות חצי שעה ואחר כך התקלחו שניים או יותר (עד עכשיו: {1}). <a href=\"faq.html#accelerator\">מה זה?</a>",
+  "ctx": "family.js: return $t`🔍 האתר יבדוק לבד אם יש בדוד מאיץ חימום. לשם כך הוא צריך ${ltr(ACCEL_RUNS)} ערבים שבהם הדוד הודלק לפחות חצי שעה ואחר כך התקלחו שניים או יותר (עד עכשיו: ${ltr(Math.min(ACCEL_RUNS, accelEviden"
+ },
+ {
+  "key": "🚰 מים חמים מחוץ למקלחות (כלים, ידיים, אורחים): האתר ילמד כמה הולך כך אחרי {0} מקלחות רשומות.",
+  "ctx": "family.js: if (learnableLogs().length < BG_MIN_LOGS) return $t`🚰 מים חמים מחוץ למקלחות (כלים, ידיים, אורחים): האתר ילמד כמה הולך כך אחרי ${ltr(BG_MIN_LOGS)} מקלחות רשומות.`;"
+ },
+ {
+  "key": "🚰 מים חמים מחוץ למקלחות (כלים, ידיים, אורחים): כמעט אין. מקלחת שלא נרשמה לא מקלקלת – התחזית ממילא מניחה שכל בני הבית מתקלחים.",
+  "ctx": "family.js: if (cfg.bg < 5) return $t`🚰 מים חמים מחוץ למקלחות (כלים, ידיים, אורחים): כמעט אין. מקלחת שלא נרשמה לא מקלקלת – התחזית ממילא מניחה שכל בני הבית מתקלחים.`;"
+ },
+ {
+  "key": " ליטר",
+  "ctx": "family.js: return $t`🚰 מים חמים מחוץ למקלחות שנרשמו (כלים, ידיים, אורחים): כ-${ltr(cfg.bg + $t` ליטר`)} ביום, בערך ${ltr(Math.round(cfg.bg / Math.max(1, cfg.perPerson) * 10) / 10)} מקלחות. האתר מוריד אותם מהדוד"
+ },
+ {
+  "key": "🚰 מים חמים מחוץ למקלחות שנרשמו (כלים, ידיים, אורחים): כ-{0} ביום, בערך {1} מקלחות. האתר מוריד אותם מהדוד בין <span dir=\"ltr\">17:00</span> ל-<span dir=\"ltr\">24:00</span>. ",
+  "ctx": "family.js: return $t`🚰 מים חמים מחוץ למקלחות שנרשמו (כלים, ידיים, אורחים): כ-${ltr(cfg.bg + $t` ליטר`)} ביום, בערך ${ltr(Math.round(cfg.bg / Math.max(1, cfg.perPerson) * 10) / 10)} מקלחות. האתר מוריד אותם מהדוד"
+ },
+ {
+  "key": " ש׳",
+  "ctx": "family.js: const hours = (tau) => ltr(Math.round(tau * Math.LN2) + $t` ש׳`);"
+ },
+ {
+  "key": "30 הימים האחרונים",
+  "ctx": "family.js: const rows = eff.map((e, b) => `<tr><td>${b ? `${ltr(day(at - (b + 1) * BLOCK))}–${ltr(day(at - b * BLOCK))}` : $t`30 הימים האחרונים`}</td>"
+ },
+ {
+  "key": "<th>מהדוד החשמלי</th>",
+  "ctx": "family.js: <table class=\"months\"><thead><tr><th>תקופה</th><th>מהשמש</th>${elec ? $t`<th>מהדוד החשמלי</th>` : ''}<th>שומר חום</th></tr></thead><tbody>${rows}</tbody></table>"
+ },
+ {
+  "key": " (הפירוט לפי חודשים יופיע אחרי הלמידה הבאה.)",
+  "ctx": "family.js: <p class=\"note\">\"שומר חום\": אחרי כמה שעות נשאר בדוד חצי מהחום שמעל טמפ׳ האוויר – בחורף, על גג קר ובמקום עם רוח, זה פחות. כמה כל אחד צורך – בלשונית \"משפחה\".${cfg.effMonths ? '' : $t` (הפירוט לפי חודשים"
+ },
+ {
+  "key": "<div class=\"learned-box\">\n      <h3>🧠 מה האתר למד על הדוד</h3>\n      <p class=\"note\">כמה מהר הדוד שלכם מתחמם בכל חודש, ביחס לדוד ממוצע (<span dir=\"ltr\">100%</span>). ירידה יכולה לרמז על קולטים מאובקים או אבנית בגוף החימום; עלייה – למשל אחרי גשם שניקה את הקולטים. כשבחודש האחרון החימום יורד בחמישית (20%) או יותר לעומת החודשים הקודמים, מופיעה התראה בלשונית \"היום\". <a href=\"faq.html#faults\">איך זה עובד?</a></p>\n      <table class=\"months\"><thead><tr><th>תקופה</th><th>מהשמש</th>{0}<th>שומר חום</th></tr></thead><tbody>{1}</tbody></table>\n      <p class=\"note\">{2}</p>\n      <p class=\"note\">{3}</p>\n      <p class=\"note\">\"שומר חום\": אחרי כמה שעות נשאר בדוד חצי מהחום שמעל טמפ׳ האוויר – בחורף, על גג קר ובמקום עם רוח, זה פחות. כמה כל אחד צורך – בלשונית \"משפחה\".{4}</p>\n    </div>",
+  "ctx": "family.js: return $t`<div class=\"learned-box\">"
+ },
+ {
+  "key": "<svg viewBox=\"0 0 {0} {1}\" direction=\"ltr\" role=\"img\" aria-label=\"טמפרטורת הדוד המשוערת\">",
+  "ctx": "family.js: let s = $t`<svg viewBox=\"0 0 ${W} ${H}\" direction=\"ltr\" role=\"img\" aria-label=\"טמפרטורת הדוד המשוערת\">`;"
+ },
+ {
+  "key": "<text x=\"{0}\" y=\"{1}\" font-size=\"10\" text-anchor=\"middle\" fill=\"var(--ink-2)\">עכשיו</text>",
+  "ctx": "family.js: s += $t`<text x=\"${x(now)}\" y=\"${padT + 8}\" font-size=\"10\" text-anchor=\"middle\" fill=\"var(--ink-2)\">עכשיו</text>`;"
+ },
+ {
+  "key": "<br>🔌 דוד חשמלי דלוק",
+  "ctx": "family.js: (overlap(spans, best.t, best.t + 1) ? $t`<br>🔌 דוד חשמלי דלוק` : '');"
+ },
+ {
+  "key": " (תחזית)",
+  "ctx": "family.js: tip.innerHTML = `<b>${dayWord(best.t, now)} ${ltr(hhmm(best.t))}</b>${best.t > now ? $t` (תחזית)` : ''}<br>${ltr('~' + fmt(best.T) + '°C')}${lg}`;"
+ },
+ {
+  "key": "מחיקה?",
+  "ctx": "family.js: b.textContent = $t`מחיקה?`;"
+ },
+ {
+  "key": "לחיצה נוספת תמחק",
+  "ctx": "family.js: b.setAttribute('aria-label', $t`לחיצה נוספת תמחק`);"
+ },
+ {
+  "key": "מחיקה",
+  "ctx": "family.js: b.classList.remove('arm'); b.textContent = '✕'; b.setAttribute('aria-label', $t`מחיקה`);"
+ },
+ {
+  "key": " (ל{0})",
+  "ctx": "family.js: if (IOS) showToast($t`🔌 נרשם: הדוד דלוק ל-${min} דק׳${forName ? $t` (ל${forName})` : ''}`, () => calendarReminder(b, forName), 20000, $t`⏰ תזכורת ביומן`);"
+ },
+ {
+  "key": "🔌 נרשם: הדוד דלוק ל-{0} דק׳{1}",
+  "ctx": "family.js: if (IOS) showToast($t`🔌 נרשם: הדוד דלוק ל-${min} דק׳${forName ? $t` (ל${forName})` : ''}`, () => calendarReminder(b, forName), 20000, $t`⏰ תזכורת ביומן`);"
+ },
+ {
+  "key": "⏰ תזכורת ביומן",
+  "ctx": "family.js: if (IOS) showToast($t`🔌 נרשם: הדוד דלוק ל-${min} דק׳${forName ? $t` (ל${forName})` : ''}`, () => calendarReminder(b, forName), 20000, $t`⏰ תזכורת ביומן`);"
+ },
+ {
+  "key": "🔌 לכבות את הדוד",
+  "ctx": "family.js: 'SUMMARY:' + text($t`🔌 לכבות את הדוד`),"
+ },
+ {
+  "key": " – {0} יכול/ה להתקלח",
+  "ctx": "family.js: 'DESCRIPTION:' + text($t`עברו ${b.min} הדקות${forName ? $t` – ${forName} יכול/ה להתקלח` : ''}. אם לדוד יש שעון שמכבה אותו לבד, אפשר להתעלם. (מד דוד שמש)`),"
+ },
+ {
+  "key": "עברו {0} הדקות{1}. אם לדוד יש שעון שמכבה אותו לבד, אפשר להתעלם. (מד דוד שמש)",
+  "ctx": "family.js: 'DESCRIPTION:' + text($t`עברו ${b.min} הדקות${forName ? $t` – ${forName} יכול/ה להתקלח` : ''}. אם לדוד יש שעון שמכבה אותו לבד, אפשר להתעלם. (מד דוד שמש)`),"
+ },
+ {
+  "key": "⏰ <b dir=\"ltr\">{0}:{1}</b> עד סוף הדוד{2}",
+  "ctx": "family.js: el.firstChild.innerHTML = $t`⏰ <b dir=\"ltr\">${mm}:${String(ss).padStart(2, '0')}</b> עד סוף הדוד${a.name ? $t` (ל${esc(a.name)})` : ''}`;"
+ },
+ {
+  "key": "📱 המסך יישאר דלוק עד הצפצוף · לא צריך",
+  "ctx": "family.js: if (btn) btn.textContent = keepAwake() ? $t`📱 המסך יישאר דלוק עד הצפצוף · לא צריך` : $t`📱 להשאיר את המסך דלוק`;"
+ },
+ {
+  "key": "📱 להשאיר את המסך דלוק",
+  "ctx": "family.js: if (btn) btn.textContent = keepAwake() ? $t`📱 המסך יישאר דלוק עד הצפצוף · לא צריך` : $t`📱 להשאיר את המסך דלוק`;"
+ },
+ {
+  "key": "{0} הדקות של הדוד{1}",
+  "ctx": "family.js: const what = $t`${a.min} הדקות של הדוד${a.name ? $t` (ל${a.name})` : ''}`;"
+ },
+ {
+  "key": "{0} נגמרו ב-{1}",
+  "ctx": "family.js: showToast($t`⏰ ${late ? $t`${what} נגמרו ב-${wx ? hhmm(a.end) : ''}` : $t`עברו ${what}`} – זה הזמן לכבות אותו, אם הוא לא כבה לבד.`, null, 60000);"
+ },
+ {
+  "key": "עברו {0}",
+  "ctx": "family.js: showToast($t`⏰ ${late ? $t`${what} נגמרו ב-${wx ? hhmm(a.end) : ''}` : $t`עברו ${what}`} – זה הזמן לכבות אותו, אם הוא לא כבה לבד.`, null, 60000);"
+ },
+ {
+  "key": "⏰ {0} – זה הזמן לכבות אותו, אם הוא לא כבה לבד.",
+  "ctx": "family.js: showToast($t`⏰ ${late ? $t`${what} נגמרו ב-${wx ? hhmm(a.end) : ''}` : $t`עברו ${what}`} – זה הזמן לכבות אותו, אם הוא לא כבה לבד.`, null, 60000);"
+ },
+ {
+  "key": "ביטול",
+  "ctx": "family.js: function showToast(text, action, ms, label = $t`ביטול`) {"
+ },
+ {
+  "key": "מוחקים רק רישום שגוי. אם המקלחת באמת הייתה – מחיקה שלה תפגע בלמידה של הדוד והמשפחה. כדי למחוק, לוחצים שוב על \"מחיקה?\".",
+  "ctx": "family.js: if (!armed(b, $t`מוחקים רק רישום שגוי. אם המקלחת באמת הייתה – מחיקה שלה תפגע בלמידה של הדוד והמשפחה. כדי למחוק, לוחצים שוב על \"מחיקה?\".`)) return;"
+ },
+ {
+  "key": "המקלחת של {0} נמחקה מהיומן",
+  "ctx": "family.js: undoable($t`המקלחת של ${member(l.member)?.name ?? '?'} נמחקה מהיומן`, () => { fam.logs.push(l); commit([{ op: 'log', l }, ...fit()]); });"
+ },
+ {
+  "key": "למחוק את {0}?",
+  "ctx": "family.js: if (!confirm($t`למחוק את ${m.name}?`)) return;"
+ },
+ {
+  "key": "לאפס את מה שנלמד (ליטרים לכל אחד וכיול הדוד)? יומן המקלחות יישמר.",
+  "ctx": "family.js: if (!confirm($t`לאפס את מה שנלמד (ליטרים לכל אחד וכיול הדוד)? יומן המקלחות יישמר.`)) return;"
+ },
+ {
+  "key": "מתחבר…",
+  "ctx": "family.js: b.disabled = true; b.textContent = $t`מתחבר…`;"
+ },
+ {
+  "key": "מוחקים רק רישום שגוי. אם הדוד באמת הודלק – מחיקה תפגע בלמידה של קצב החימום, וההמלצות כמה דקות להדליק ייפגעו. כדי למחוק, לוחצים שוב על \"מחיקה?\".",
+  "ctx": "family.js: if (!armed(b, $t`מוחקים רק רישום שגוי. אם הדוד באמת הודלק – מחיקה תפגע בלמידה של קצב החימום, וההמלצות כמה דקות להדליק ייפגעו. כדי למחוק, לוחצים שוב על \"מחיקה?\".`)) return;"
+ },
+ {
+  "key": "הדלקת הדוד נמחקה מהיומן",
+  "ctx": "family.js: undoable($t`הדלקת הדוד נמחקה מהיומן`, () => commit([{ op: 'boiler', b: r }]));"
+ },
+ {
+  "key": "יוצר יומן…",
+  "ctx": "family.js: b.disabled = true; b.textContent = $t`יוצר יומן…`;"
+ },
+ {
+  "key": "היומן נוצר ✓ עכשיו שלחו את קישור ההצטרפות לבני המשפחה 👇",
+  "ctx": "family.js: if (ok) { $('shareBox').open = true; $('shareMsg').textContent = $t`היומן נוצר ✓ עכשיו שלחו את קישור ההצטרפות לבני המשפחה 👇`; }"
+ },
+ {
+  "key": "אין חיבור לשרת",
+  "ctx": "family.js: }).catch(err => { sync.err = err instanceof TypeError ? $t`אין חיבור לשרת` : err.message; render(); });"
+ },
+ {
+  "key": "לנתק את המכשיר הזה מהיומן המשותף? הנתונים יישארו בגיליון ובשאר הטלפונים.",
+  "ctx": "family.js: if (!confirm($t`לנתק את המכשיר הזה מהיומן המשותף? הנתונים יישארו בגיליון ובשאר הטלפונים.`)) return;"
+ },
+ {
+  "key": "מד דוד שמש",
+  "ctx": "family.js: if (navigator.share) navigator.share({ title: $t`מד דוד שמש`, text: $t`הצטרפות ליומן המקלחות של המשפחה`, url }).catch(() => {});"
+ },
+ {
+  "key": "הצטרפות ליומן המקלחות של המשפחה",
+  "ctx": "family.js: if (navigator.share) navigator.share({ title: $t`מד דוד שמש`, text: $t`הצטרפות ליומן המקלחות של המשפחה`, url }).catch(() => {});"
+ },
+ {
+  "key": "הקישור הועתק ✓ – שלחו אותו לבני המשפחה",
+  "ctx": "family.js: else navigator.clipboard.writeText(url).then(() => done($t`הקישור הועתק ✓ – שלחו אותו לבני המשפחה`), () => done(url));"
+ },
+ {
+  "key": "קובץ לא תקין",
+  "ctx": "family.js: if (!j.fam || !Array.isArray(j.fam.members)) throw new Error($t`קובץ לא תקין`);"
+ },
+ {
+  "key": "ייבוא נכשל: ",
+  "ctx": "family.js: }).catch(err => alert($t`ייבוא נכשל: ` + err.message));"
+ },
+ {
+  "key": "מחמם מצוין",
+  "ctx": "index.html: if (score >= 55) return { t: $t`מחמם מצוין`, c: 'good' };"
+ },
+ {
+  "key": "מחמם טוב",
+  "ctx": "index.html: if (score >= 40) return { t: $t`מחמם טוב`, c: 'good' };"
+ },
+ {
+  "key": "מחמם חלקית",
+  "ctx": "index.html: if (score >= 20) return { t: $t`מחמם חלקית`, c: 'mid' };"
+ },
+ {
+  "key": "מחמם מעט",
+  "ctx": "index.html: if (score >= 5) return { t: $t`מחמם מעט`, c: 'bad' };"
+ },
+ {
+  "key": "כמעט לא מחמם",
+  "ctx": "index.html: return { t: $t`כמעט לא מחמם`, c: 'bad' };"
+ },
+ {
+  "key": "📍 משתמש במיקום שלך",
+  "ctx": "index.html: const placeLabel = (l) => (l.geo ? $t`📍 משתמש במיקום שלך` : $t`📍 משתמש במיקום: ` + l.name);"
+ },
+ {
+  "key": "📍 משתמש במיקום: ",
+  "ctx": "index.html: const placeLabel = (l) => (l.geo ? $t`📍 משתמש במיקום שלך` : $t`📍 משתמש במיקום: ` + l.name);"
+ },
+ {
+  "key": "טוען נתונים…",
+  "ctx": "index.html: $('status').textContent = $t`טוען נתונים…`;"
+ },
+ {
+  "key": "שגיאה בטעינת הנתונים: ",
+  "ctx": "index.html: $('status').textContent = $t`שגיאה בטעינת הנתונים: ` + e.message;"
+ },
+ {
+  "key": " · אתמול {0}",
+  "ctx": "index.html: <p class=\"note\">${r.t}${y ? $t` · אתמול ${y.score}` : ''} · ביום בהיר כאן ${t.clearScore}${sunAhead(t) ? $t` · כולל תחזית לשעות שנותרו` : ''}</p>"
+ },
+ {
+  "key": " · כולל תחזית לשעות שנותרו",
+  "ctx": "index.html: <p class=\"note\">${r.t}${y ? $t` · אתמול ${y.score}` : ''} · ביום בהיר כאן ${t.clearScore}${sunAhead(t) ? $t` · כולל תחזית לשעות שנותרו` : ''}</p>"
+ },
+ {
+  "key": "<section class=\"card idx\">\n      <div class=\"idx-num\"><b>{0}</b><span>מתוך 100</span></div>\n      <div class=\"idx-main\">\n        <div class=\"idx-h\"><b>מדד חימום סולארי היום</b><a href=\"faq.html#index\">מה זה?</a></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{1} מתוך 100; ביום בהיר כאן {2}\"><i style=\"width:{3}%\"></i><b style=\"inset-inline-start:{4}%\"></b></div>\n        <p class=\"note\">{5}{6} · ביום בהיר כאן {7}{8}</p>\n      </div>\n    </section>",
+  "ctx": "index.html: $('indexCard').innerHTML = $t`<section class=\"card idx\">"
+ },
+ {
+  "key": " – עד עכשיו {0}",
+  "ctx": "index.html: ${sunAhead(d) ? $t`<p class=\"note\">כולל תחזית לשעות השמש שנותרו${d.scoreSoFar ? $t` – עד עכשיו ${d.scoreSoFar}` : ''}</p>` : ''}"
+ },
+ {
+  "key": "<p class=\"note\">כולל תחזית לשעות השמש שנותרו{0}</p>",
+  "ctx": "index.html: ${sunAhead(d) ? $t`<p class=\"note\">כולל תחזית לשעות השמש שנותרו${d.scoreSoFar ? $t` – עד עכשיו ${d.scoreSoFar}` : ''}</p>` : ''}"
+ },
+ {
+  "key": "\n      <h2>{0}</h2>\n      <div class=\"date\">{1}</div>\n      <div class=\"score\"><span class=\"num\">{2}</span><span class=\"of\">/ 100</span>\n        <span class=\"badge {3}\">{4}</span></div>\n      <p class=\"note\">מדד חימום סולארי עולמי · 100 = היום הכי טוב בעולם</p>\n      {5}\n      <div class=\"stats\">\n        <div class=\"stat\"><div class=\"k\">חום שימושי לקולט</div><div class=\"v\">{6}</div></div>\n        <div class=\"stat\"><div class=\"k\">ביום בהיר כאן</div><div class=\"v\">{7}</div></div>\n        <div class=\"stat\"><div class=\"k\">עננות ממוצעת</div><div class=\"v\">{8}</div></div>\n      </div>\n      <div class=\"chart\"></div>\n      <div class=\"legend\">\n        <span><i style=\"background:var(--sun)\"></i>קרינה שמחממת (W/m²)</span>\n        <span><i style=\"background:var(--clear);opacity:.45\"></i>חלשה מדי לחימום</span>\n        <span><i style=\"background:var(--sun-soft)\"></i>תחזית</span>\n        <span><i style=\"background:none;border-top:2px dashed var(--clear);border-radius:0;height:0\"></i>יום בהיר</span>\n      </div>",
+  "ctx": "index.html: el.innerHTML = $t`"
+ },
+ {
+  "key": "<svg viewBox=\"0 0 {0} {1}\" direction=\"ltr\" role=\"img\" aria-label=\"קרינה שעתית {2}\">",
+  "ctx": "index.html: let s = $t`<svg viewBox=\"0 0 ${W} ${H}\" direction=\"ltr\" role=\"img\" aria-label=\"קרינה שעתית ${d.label}\">`;"
+ },
+ {
+  "key": "<b>{0}</b>{1}<br>על הקולט: {2}<br>חום שימושי: {3} (אוויר {4})<br>יום בהיר: {5}<br>עננות: {6}%",
+  "ctx": "index.html: tip.innerHTML = $t`<b>${ltr(startH + ':00–' + endH + ':00')}</b>${x.future ? $t` (תחזית)` : ''}<br>על הקולט: ${ltr(Math.round(x.gti) + ' W/m²')}<br>חום שימושי: ${ltr(Math.round(useful(x.gti, x.ta)) + "
+ },
+ {
+  "key": "מחמם יותר",
+  "ctx": "index.html: const word = diff >= 3 ? $t`מחמם יותר` : diff <= -3 ? $t`מחמם פחות` : $t`דומה`;"
+ },
+ {
+  "key": "מחמם פחות",
+  "ctx": "index.html: const word = diff >= 3 ? $t`מחמם יותר` : diff <= -3 ? $t`מחמם פחות` : $t`דומה`;"
+ },
+ {
+  "key": "דומה",
+  "ctx": "index.html: const word = diff >= 3 ? $t`מחמם יותר` : diff <= -3 ? $t`מחמם פחות` : $t`דומה`;"
+ },
+ {
+  "key": " <span class=\"note\">(היום כולל תחזית לשעות השמש שנותרו)</span>",
+  "ctx": "index.html: (${ltr((diff >= 0 ? '+' : '') + diff)} נק׳)${sunAhead(t) ? $t` <span class=\"note\">(היום כולל תחזית לשעות השמש שנותרו)</span>` : ''}`;"
+ },
+ {
+  "key": "<b>היום לעומת אתמול:</b> {0} – <strong>{1}</strong> מול <strong>{2}</strong>\n      ({3} נק׳){4}",
+  "ctx": "index.html: $('compare').innerHTML = $t`<b>היום לעומת אתמול:</b> ${word} – <strong>${t.score}</strong> מול <strong>${y.score}</strong>"
+ },
+ {
+  "key": "הדפדפן לא תומך במיקום",
+  "ctx": "index.html: if (!navigator.geolocation) { onFail($t`הדפדפן לא תומך במיקום`); return; }"
+ },
+ {
+  "key": "📍 מאתר מיקום…",
+  "ctx": "index.html: $('place').textContent = $t`📍 מאתר מיקום…`;"
+ },
+ {
+  "key": "המיקום שלי",
+  "ctx": "index.html: p => setLoc({ name: inFamily() ? $t`הבית` : $t`המיקום שלי`, lat: +p.coords.latitude.toFixed(4), lon: +p.coords.longitude.toFixed(4), geo: true }),"
+ },
+ {
+  "key": "לא ניתן לקבל מיקום: ",
+  "ctx": "index.html: e => onFail($t`לא ניתן לקבל מיקום: ` + e.message),"
+ },
+ {
+  "key": " – אפשר לחפש עיר.",
+  "ctx": "index.html: $('status').textContent = msg + (loc ? '' : $t` – אפשר לחפש עיר.`);"
+ },
+ {
+  "key": "מחפש…",
+  "ctx": "index.html: $('results').textContent = $t`מחפש…`;"
+ },
+ {
+  "key": "לא נמצאו תוצאות",
+  "ctx": "index.html: $('results').innerHTML = list.length ? '' : $t`לא נמצאו תוצאות`;"
+ },
+ {
+  "key": "שגיאה בחיפוש: ",
+  "ctx": "index.html: } catch (e) { if (seq === searchSeq) $('results').textContent = $t`שגיאה בחיפוש: ` + e.message; }"
+ },
+ {
+  "key": "<p><b>התקנה באייפון:</b> לוחצים על כפתור השיתוף <span dir=\"ltr\">⬆️</span> בתחתית Safari ← \"הוסף למסך הבית\" ← \"הוסף\".</p>",
+  "ctx": "index.html: ? $t`<p><b>התקנה באייפון:</b> לוחצים על כפתור השיתוף <span dir=\"ltr\">⬆️</span> בתחתית Safari ← \"הוסף למסך הבית\" ← \"הוסף\".</p>`"
+ },
+ {
+  "key": "<p><b>התקנה:</b> בתפריט הדפדפן (⋮) בוחרים \"התקנת אפליקציה\" או \"הוספה למסך הבית\".</p>",
+  "ctx": "index.html: : $t`<p><b>התקנה:</b> בתפריט הדפדפן (⋮) בוחרים \"התקנת אפליקציה\" או \"הוספה למסך הבית\".</p>`)"
+ },
+ {
+  "key": "<p class=\"note\">האתר יופיע במסך הבית עם הלוגו, ויפתח כמו אפליקציה. <button type=\"button\" class=\"linkish\" id=\"installDone\">כבר התקנתי – להסתיר</button></p>",
+  "ctx": "index.html: + $t`<p class=\"note\">האתר יופיע במסך הבית עם הלוגו, ויפתח כמו אפליקציה. <button type=\"button\" class=\"linkish\" id=\"installDone\">כבר התקנתי – להסתיר</button></p>`;"
+ },
+ {
+  "key": "שליחת הודעות לא זמינה כרגע.",
+  "ctx": "contact.html: if (!url) { $('send').disabled = true; show($t`שליחת הודעות לא זמינה כרגע.`, 'err'); return; }"
+ },
+ {
+  "key": "כתבו הודעה קודם.",
+  "ctx": "contact.html: if (message.length < 2) { show($t`כתבו הודעה קודם.`, 'err'); $('message').focus(); return; }"
+ },
+ {
+  "key": "כתובת המייל לא נראית תקינה.",
+  "ctx": "contact.html: if (email && !/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)) { show($t`כתובת המייל לא נראית תקינה.`, 'err'); $('email').focus(); return; }"
+ },
+ {
+  "key": "שולח…",
+  "ctx": "contact.html: $('send').disabled = true; show($t`שולח…`);"
+ },
+ {
+  "key": "נשלחו היום יותר מדי הודעות – נסו מחר.",
+  "ctx": "contact.html: if (j.error) throw new Error(j.error === 'too many messages today' ? $t`נשלחו היום יותר מדי הודעות – נסו מחר.`"
+ },
+ {
+  "key": "השרת עוד לא עודכן לגרסה שתומכת בטופס (צריך לפרסם גרסה חדשה של הסקריפט).",
+  "ctx": "contact.html: : j.error === 'bad key' ? $t`השרת עוד לא עודכן לגרסה שתומכת בטופס (צריך לפרסם גרסה חדשה של הסקריפט).` : j.error);"
+ },
+ {
+  "key": "ההודעה לא נשלחה: ",
+  "ctx": "contact.html: show($t`ההודעה לא נשלחה: ` + (err instanceof TypeError ? $t`אין חיבור לשרת` : err.message), 'err');"
+ },
+ {
+  "key": "מתי להדליק את הדוד? מחשבון דוד שמש לפי מזג האוויר | מד דוד שמש",
+  "ctx": "index.html: <title>"
+ },
+ {
+  "key": "כמה מקלחות חמות יהיו הערב בדוד השמש? מחשבון חינמי לפי השמש והעננים אצלכם: כמה דקות להדליק את הדוד החשמלי, מתי הכי כדאי להתקלח – ולומד את הדוד והמשפחה שלכם.",
+  "ctx": "index.html: <meta content>"
+ },
+ {
+  "key": "שפה · Language",
+  "ctx": "index.html: <select aria-label>"
+ },
+ {
+  "key": "📲 התקנה",
+  "ctx": "index.html: <button>"
+ },
+ {
+  "key": "האתר בודק כמה שמש הייתה היום, ומכך מסיק לכמה אנשים יספיק דוד השמש.<br/>ככל שתשתמשו באתר יותר, הוא יכיר אתכם יותר וידייק את התחזית שלו.<br/><a href=\"faq.html\">שאלות ותשובות ❓</a> · <a href=\"contact.html\">צרו קשר ✉️</a>",
+  "ctx": "index.html: <p>"
+ },
+ {
+  "key": "יהיו מים חמים הערב?",
+  "ctx": "index.html: <h2>"
+ },
+ {
+  "key": "האתר בודק כמה שמש יש היום אצלכם, ואומר לכמה מקלחות חמות יספיק דוד השמש – ומתי כדאי להדליק דוד.",
+  "ctx": "index.html: <p>"
+ },
+ {
+  "key": "בוחרים יישוב",
+  "ctx": "index.html: <li>"
+ },
+ {
+  "key": "רואים לכמה מקלחות יספיק הערב",
+  "ctx": "index.html: <li>"
+ },
+ {
+  "key": "אחרי מקלחת מסמנים איך היו המים – והתחזית מתדייקת",
+  "ctx": "index.html: <li>"
+ },
+ {
+  "key": "באיזה יישוב הבית?",
+  "ctx": "index.html: <label>"
+ },
+ {
+  "key": "שינוי מיקום",
+  "ctx": "index.html: <button>"
+ },
+ {
+  "key": "חיפוש יישוב",
+  "ctx": "index.html: <input aria-label>"
+ },
+ {
+  "key": "למשל: באר שבע",
+  "ctx": "index.html: <input placeholder>"
+ },
+ {
+  "key": "חיפוש",
+  "ctx": "index.html: <button>"
+ },
+ {
+  "key": "או",
+  "ctx": "index.html: <p>"
+ },
+ {
+  "key": "📍 לפי המיקום של הטלפון",
+  "ctx": "index.html: <button>"
+ },
+ {
+  "key": "הטלפון ישאל אם לאשר. המיקום נשמר רק אצלכם במכשיר ומשמש רק לתחזית השמש. בלי הרשמה ובלי פרטים אישיים.",
+  "ctx": "index.html: <p>"
+ },
+ {
+  "key": "האתר צריך JavaScript כדי לחשב את מצב הדוד לפי מזג האוויר.",
+  "ctx": "index.html: <p>"
+ },
+ {
+  "key": "📊 פרטים וגרפים – השמש והדוד לאורך היום",
+  "ctx": "index.html: <summary>"
+ },
+ {
+  "key": "מחשבון דוד שמש: כמה מים חמים יהיו הערב?",
+  "ctx": "index.html: <h2>"
+ },
+ {
+  "key": "מד דוד שמש בודק את תחזית השמש והעננים במקום שלכם (נתוני <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>), ומעריך כמה הדוד מתחמם היום ולכמה מקלחות חמות הוא יספיק הערב – בלי להדליק את הדוד החשמלי.",
+  "ctx": "index.html: <p>"
+ },
+ {
+  "key": "<b>מתי להדליק את הדוד וכמה זמן</b> – אם הערב לא יספיק לכולם, האתר אומר כמה דקות להדליק לפני המקלחות.",
+  "ctx": "index.html: <li>"
+ },
+ {
+  "key": "<b>מתי הכי כדאי להתקלח</b> – כשעוד יש שמש, מקלחת במהלך היום משאירה זמן לשמש לחמם את הדוד מחדש עד הערב.",
+  "ctx": "index.html: <li>"
+ },
+ {
+  "key": "<b>לומד את הדוד והמשפחה שלכם</b> – לא צריך לדעת את גודל הדוד או הקולטים: אחרי כל מקלחת רושמים אם היו מים חמים עד הסוף, והאתר מדייק.",
+  "ctx": "index.html: <li>"
+ },
+ {
+  "key": "<b>יומן משותף למשפחה</b> – כל בני הבית רושמים מהטלפון שלהם, בחינם.",
+  "ctx": "index.html: <li>"
+ },
+ {
+  "key": "שאלות נפוצות: <a href=\"faq.html#how-long\">כמה זמן להדליק את הדוד?</a> · <a href=\"faq.html#heat-each-or-all\">להדליק לפני כל אחד או לכולם ביחד?</a> · <a href=\"faq.html#best-time\">באיזו שעה הכי כדאי להתקלח?</a> · <a href=\"faq.html\">עוד שאלות על דוד שמש</a>",
+  "ctx": "index.html: <p>"
+ },
+ {
+  "key": "<a href=\"faq.html\">❓ שאלות ותשובות על דוד שמש</a> · <a href=\"contact.html\">✉️ צרו קשר</a> ·\n    נתונים: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a> – קרינה על קולט מוטה, עננות וטמפ׳ אוויר.\n    המדד מחושב לקולט סטנדרטי (45° לדרום, מים ל-50°), ה\"יום הבהיר\" לפי מודל Haurwitz. שעות שעוד לא עברו הן תחזית.\n    טמפ׳ הדוד היא סימולציה שלומדת מהמקלחות שנרשמות.",
+  "ctx": "index.html: <footer>"
+ },
+ {
+  "key": "ניווט ראשי",
+  "ctx": "index.html: <nav aria-label>"
+ },
+ {
+  "key": "יומן",
+  "ctx": "index.html: <button>"
+ },
+ {
+  "key": "משפחה",
+  "ctx": "index.html: <button>"
+ },
+ {
+  "key": "הגדרות",
+  "ctx": "index.html: <button>"
+ },
+ {
+  "key": "שאלות ותשובות על דוד שמש: כמה זמן להדליק דוד ומתי להתקלח | מד דוד שמש",
+  "ctx": "faq.html: <title>"
+ },
+ {
+  "key": "כמה זמן להדליק את הדוד, כמה זה עולה, להדליק לפני כל אחד או לכולם, באיזו שעה הכי כדאי להתקלח, לכמה אנשים מספיק דוד של 150 ליטר, ולמה בחורף הדוד מתחמם פחות.",
+  "ctx": "faq.html: <meta content>"
+ },
+ {
+  "key": "<img alt=\"\" class=\"logo\" src=\"logo.png\"/>שאלות ותשובות",
+  "ctx": "faq.html: <h1>"
+ },
+ {
+  "key": "על דוד שמש, דוד חשמלי ומקלחות. המספרים הם לדוד ממוצע של <span dir=\"ltr\">150</span> ליטר עם גוף חימום של <span dir=\"ltr\">2.5 kW</span> – בדוד שלכם הם יהיו שונים, ובאתר הם מחושבים ונלמדים לפי הדוד שלכם.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "→ חזרה למד דוד שמש",
+  "ctx": "faq.html: <a>"
+ },
+ {
+  "key": "⚡ הדוד החשמלי",
+  "ctx": "faq.html: <h2>"
+ },
+ {
+  "key": "עדיף להדליק את הדוד לפני כל אחד מבני המשפחה, או פעם אחת לכולם?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "<b>בחשמל – כמעט אין הבדל.</b> כל מקלחת \"לוקחת\" מהדוד אותה כמות חום, ואת החום הזה צריך להחזיר בכל מקרה. מקלחת של <span dir=\"ltr\">40</span> ליטר בחורף מורידה דוד של <span dir=\"ltr\">150</span> ליטר בכ-<span dir=\"ltr\">7.5°</span>, ולהחזיר אותם עולה כ-<span dir=\"ltr\">1.3</span> קוט״ש – בערך <span dir=\"ltr\">30</span> דקות של דוד. ההבדל היחיד הוא ההתקררות בזמן ההמתנה: דוד חם מאבד חום מהר יותר, כך שכל שעה שבה הדוד עומד חם ומחכה עולה בערך מעלה וקצת.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "<b>בזמן – כולם ביחד נוח יותר, אבל יש תקרה.</b> הטרמוסטט עוצר את הדוד ב-<span dir=\"ltr\">60°–65°</span>. בחורף, כדי שארבעה אנשים יתקלחו ברצף צריך דוד של כ-<span dir=\"ltr\">71°</span> – יותר ממה שהטרמוסטט מרשה. לכן בחורף משפחה של ארבעה בדרך כלל לא תספיק להתקלח כולה מהדלקה אחת, גם אם תדליק לשעתיים.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "חורף",
+  "ctx": "faq.html: <th>"
+ },
+ {
+  "key": "קיץ",
+  "ctx": "faq.html: <th>"
+ },
+ {
+  "key": "מקלחת אחת מורידה את הדוד ב-",
+  "ctx": "faq.html: <td>"
+ },
+ {
+  "key": "דקות דוד להחזיר מקלחת אחת",
+  "ctx": "faq.html: <td>"
+ },
+ {
+  "key": "טמפ׳ דוד שצריך ל-4 מקלחות ברצף",
+  "ctx": "faq.html: <td>"
+ },
+ {
+  "key": "<b>ואם משאירים את הדוד דלוק בזמן המקלחות?</b> הדוד ממשיך לחמם תוך כדי, אז כל המקלחות נגמרות מוקדם יותר (בערך באורך המקלחות עצמן) – זה חוסך <b>זמן</b>, לא חשמל (סך הדקות כמעט זהה). החיסרון: כשהמים החמים \"לא נגמרים\", קל להאריך את המקלחת – ואז דווקא מבזבזים יותר מים וחשמל. כשכל אחד מדליק לעצמו בדיוק לכמה שהוא צריך, יש גם גבול טבעי לאורך המקלחת.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "💡 <b>מה הכי חסכוני:</b> להדליק כמה שיותר קרוב למקלחת, בדיוק לכמה שצריך, ולהתקלח ברצף מיד אחרי. בחורף, אם צריך יותר ממה שהטרמוסטט מאפשר – לחלק לשני סבבים (למשל שניים, ואז להדליק שוב לחצי שעה). באתר, בכרטיס הראשי ובכרטיסים \"עכשיו / ערב / בוקר\" (תחת \"פרטים וגרפים\"), מופיע כמה דקות להדליק ולכמה אנשים זה יספיק.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "כמה זמן צריך להדליק את הדוד?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "בדוד של <span dir=\"ltr\">150</span> ליטר עם גוף חימום של <span dir=\"ltr\">2.5 kW</span>, כל מעלה לוקחת כ-<span dir=\"ltr\">4</span> דקות. בחורף זה בערך חצי שעה לכל מקלחת, ובקיץ כרבע שעה – אם השמש לא עשתה את העבודה קודם.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "להדליק \"סתם\" לשעה שלמה בדרך כלל מבזבז: אם הדוד כבר הגיע לטרמוסטט הוא נכבה לבד, אבל אם השמש עוד הייתה מחממת אחר כך – שילמתם על חום שהיה מגיע בחינם. באתר רואים מראש כמה דקות צריך, ואחרי כמה הדלקות שנרשמות האתר לומד כמה מהר הדוד שלכם באמת מחמם.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "כמה עולה להדליק את הדוד?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "גוף חימום של <span dir=\"ltr\">2.5 kW</span> צורך <span dir=\"ltr\">2.5</span> קוט״ש בשעה. בתעריף ביתי של בערך <span dir=\"ltr\">60</span> אגורות לקוט״ש זה כשקל וחצי לשעה, או כ-<span dir=\"ltr\">80</span> אגורות למקלחת בחורף. הדלקה יומית של שעה בחורף מצטברת לכ-<span dir=\"ltr\">45</span> ש״ח בחודש.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "התעריף משתנה – כדאי לבדוק את המחיר העדכני בחשבון החשמל. גוף חימום של <span dir=\"ltr\">3–4 kW</span> מחמם מהר יותר, אבל צורך יותר לשעה – בסוף המחיר לאותה כמות מים חמים כמעט זהה.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "לאיזו טמפרטורה לכוון את הטרמוסטט?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "בישראל מקובל <span dir=\"ltr\">60°–65°</span>. ברירת המחדל במפעל היא לפעמים <span dir=\"ltr\">70°</span>, וטכנאים ממליצים להוריד ל-<span dir=\"ltr\">65°</span> – פחות זמן עבודה לגוף החימום ופחות אבנית. לא כדאי לרדת מתחת ל-<span dir=\"ltr\">60°</span> לאורך זמן, כדי למנוע התרבות של חיידקים (לגיונלה) בדוד.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "הטרמוסטט שולט רק בחשמל. השמש יכולה לחמם את הדוד מעליו – בקיץ, כשלא משתמשים במים, הדוד יכול להגיע ל-<span dir=\"ltr\">70°–80°</span>.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "☀️ השמש והשעה",
+  "ctx": "faq.html: <h2>"
+ },
+ {
+  "key": "מה זה \"מדד חימום סולארי\"?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "מספר מ-<span dir=\"ltr\">0</span> עד <span dir=\"ltr\">100</span> שאומר כמה השמש של היום מחממת מים – <b>זהה לכל מי שגר באותו מקום</b>, בלי קשר לדוד שלו. ככה אפשר להשוות בין ימים, עונות ומקומות.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "המדד מחושב לקולט סטנדרטי (נטוי <span dir=\"ltr\">45°</span> לדרום, שמחמם מים ל-<span dir=\"ltr\">50°</span>), ולא סופר סתם קרינה אלא <b>חום שימושי</b>: הקרינה על הקולט פחות מה שהקולט מאבד לאוויר. לכן בוקר קר או שמש חלשה יכולים לתת אפס גם כשיש קצת שמש. <span dir=\"ltr\">100</span> הוא היום הכי טוב בעולם (מדבר גבוה ויבש), ובישראל יום בהיר מגיע לכ-<span dir=\"ltr\">45</span> בחורף ועד כ-<span dir=\"ltr\">68</span> באביב ובסתיו.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "הקו הקטן על הפס מסמן כמה היה יוצא <b>ביום בהיר כאן</b>, באותה עונה – ככה רואים כמה העננים \"לקחו\" היום. כמה מקלחות זה ייתן אצלכם תלוי כבר בדוד ובמשפחה, ואת זה האתר מחשב ולומד בנפרד.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "באיזו שעה הכי כדאי להתקלח, כדי שהדוד יספיק להתחמם שוב מהשמש?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "<b>במהלך היום, כשעוד נשארו כמה שעות שמש.</b> מקלחת מכניסה לדוד מים קרים. אם זה קורה בבוקר או בצהריים, השמש מחממת אותם מחדש עד הערב – ודוד שהתקרר אפילו קולט את חום השמש טוב יותר, כי הקולט מאבד פחות חום לאוויר. מקלחת בערב, אחרי השקיעה, לוקחת חום שלא יחזור עד מחר.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "דוגמה מהאתר, ביום חורף בהיר: אותה מקלחת של <span dir=\"ltr\">80</span> ליטר הורידה את הדוד של הערב ב-<span dir=\"ltr\">10°</span> כשהייתה ב-<span dir=\"ltr\">12:00</span>, וב-<span dir=\"ltr\">15°</span> כשהייתה ב-<span dir=\"ltr\">19:00</span>.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "<b>בקיץ</b> – כמעט כל שעה עד <span dir=\"ltr\">15:00–16:00</span> טובה; ממילא יש עודף.",
+  "ctx": "faq.html: <li>"
+ },
+ {
+  "key": "<b>בחורף</b> – השמש חלשה ושוקעת מוקדם (סביב <span dir=\"ltr\">16:45</span>), אז כדאי להקדים: עד <span dir=\"ltr\">12:00–13:00</span>. מקלחת של בוקר היא כמעט \"בחינם\" לערב.",
+  "ctx": "faq.html: <li>"
+ },
+ {
+  "key": "<b>ביום מעונן</b> – אין הרבה הבדל; השמש ממילא לא תחמם הרבה.",
+  "ctx": "faq.html: <li>"
+ },
+ {
+  "key": "💡 כשהערב לא מספיק לכולם ועוד יש שמש, האתר מציע מי כדאי שיתקלח במהלך היום ועד איזו שעה – לפי הדוד והמשפחה שלכם.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "למה המים קרים בבוקר, גם אחרי יום שמשי?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "שתי סיבות: המקלחות של הערב הכניסו לדוד מים קרים, ובלילה הדוד מתקרר – דוד מבודד היטב מאבד בערך <span dir=\"ltr\">7°–11°</span> בלילה (יותר בחורף). דוד שהיה ב-<span dir=\"ltr\">50°</span> אחרי מקלחות הערב יכול להגיע לבוקר בפחות מ-<span dir=\"ltr\">40°</span>.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "אם המים בבוקר קרים מהצפוי לאורך זמן – אולי הבידוד של הדוד או של הצנרת שעל הגג נפגע. האתר לומד מהמקלחות של הבוקר כמה מהר הדוד שלכם מתקרר.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "למה בחורף הדוד מתחמם פחות, גם כשיש שמש?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "קולט מוטה לדרום מקבל ביום בהיר בחורף כמעט אותה קרינה כמו בקיץ (השמש הנמוכה פוגעת בו ישר). אבל:",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "כשקר בחוץ, הקולט מאבד יותר חום לאוויר לפני שהוא מגיע למים;",
+  "ctx": "faq.html: <li>"
+ },
+ {
+  "key": "היום קצר יותר;",
+  "ctx": "faq.html: <li>"
+ },
+ {
+  "key": "המים מהברז קרים יותר (כ-<span dir=\"ltr\">13°</span> במקום <span dir=\"ltr\">26°</span>), ומתקלחים חם יותר – אז כל מקלחת \"לוקחת\" יותר מהדוד;",
+  "ctx": "faq.html: <li>"
+ },
+ {
+  "key": "יש יותר ימים מעוננים.",
+  "ctx": "faq.html: <li>"
+ },
+ {
+  "key": "לכן גם יום בהיר בחורף מקבל באתר מדד נמוך יותר מיום בהיר באביב.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "יום מעונן מחמם בכלל?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "מעט. גם כשמעונן מגיעה קרינה מפוזרת, אבל לרוב היא חלשה מכדי לחמם מים ל-<span dir=\"ltr\">40°–50°</span> – במיוחד כשקר בחוץ. בגרף באתר, שעות שבהן הקרינה חלשה מדי לחימום מסומנות באפור.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "🚿 כמה מים חמים יש",
+  "ctx": "faq.html: <h2>"
+ },
+ {
+  "key": "לכמה אנשים מספיק דוד של 150 או 200 ליטר?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "כלל אצבע מקובל הוא כ-<span dir=\"ltr\">50</span> ליטר דוד לאדם – <span dir=\"ltr\">150</span> ליטר לשלושה, <span dir=\"ltr\">200</span> לארבעה. בפועל זה תלוי מאוד בעונה, בשמש ובאנשים: בקיץ בהיר דוד של <span dir=\"ltr\">150</span> ליטר יכול להספיק לחמש מקלחות, וביום חורף מעונן אפילו לא לאחת.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "בדיוק בשביל זה האתר לומד: לא צריך לדעת את גודל הדוד – מספיק לרשום אחרי כל מקלחת אם היו מים חמים עד הסוף.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "כמה חוסכת מקלחת קצרה יותר?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "ראש מקלחת רגיל מוציא בערך <span dir=\"ltr\">8–10</span> ליטר בדקה. חמש דקות פחות חוסכות <span dir=\"ltr\">40–50</span> ליטר – בערך מקלחת שלמה של מישהו אחר. ראש מקלחת חסכוני (<span dir=\"ltr\">6–7</span> ליטר בדקה) עושה את אותו הדבר בלי לקצר.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "גם מים חמים למטבח, לכלים או לכביסה יוצאים מאותו דוד – שטיפת כלים במים חמים לפני המקלחות של הערב \"גונבת\" מהן.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "בקיץ המים רותחים – מה עושים?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "זה תקין שהדוד עצמו חם מאוד בקיץ. מה שמגן מכוויות הוא <b>מערבל תרמוסטטי</b> ביציאה מהדוד, שמוציא לברזים מים של עד כ-<span dir=\"ltr\">50°</span>. הוא חובה בבתים חדשים. אם מהברז יוצאים מים רותחים – כנראה שהמערבל חסר או תקול, וכדאי לקרוא לטכנאי.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "מה אם מישהו מתקלח עד שהמים החמים נגמרים?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "יש מי שפשוט מתקלח כל עוד יש מים חמים. אצלו התשובה היא כמעט תמיד \"נגמר באמצע\" – כמה מים שלא יהיו. אם האתר היה לוקח את זה כפשוטו, הוא היה מסיק שהוא צריך כמויות עצומות וממליץ להדליק לו את הדוד לזמן ארוך – אבל עוד דוד רק היה מאריך לו את המקלחת.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "<b>האתר מזהה את זה לבד:</b> אצל אדם כזה המים \"נגמרים\" גם בימים שבהם היה בדוד פי שניים ממה שמקלחת רגילה צריכה. אז ליד השם מופיע ⏳, והדקות שלו מחושבות <b>למקלחת רגילה</b>. לשאר המשפחה האתר עדיין מניח שהוא משתמש בכל המים החמים שיש – כי זה מה שקורה – ולכן ממליץ שיתקלח <b>אחרון</b>, כדי שיישארו מים לאחרים.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "מה אם לא כל המקלחות נרשמות?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "זה בסדר. התחזית ממילא מניחה שכל בני הבית מתקלחים, כך שמקלחת שלא נרשמה בסבב הרגיל לא מקלקלת אותה. היא רק מלמדת פחות.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "מה שכן משנה זה מים חמים שהולכים <b>מחוץ למקלחות</b>: כלים, ידיים, אורחים. האתר לומד גם את זה לבד, מהמקלחות שנרשמו: אם הדוד שוב ושוב קר יותר ממה שהמקלחות מסבירות, הוא מסיק כמה ליטרים כאלה הולכים ביום, ומוריד אותם מהדוד בין <span dir=\"ltr\">17:00</span> ל-<span dir=\"ltr\">24:00</span>. מה שנלמד מופיע בהגדרות, ב\"מה האתר למד על הדוד\".",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "כדאי לרשום גם מקלחות שבהן היו מים חמים עד הסוף – לא רק את אלה שבהן נגמרו. בלעדיהן האתר רואה רק את הערבים הרעים.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "🔧 תחזוקה",
+  "ctx": "faq.html: <h2>"
+ },
+ {
+  "key": "איך שומרים שהדוד ימשיך לחמם טוב?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "<b>לנקות את הזכוכית של הקולטים</b> – אבק ולכלוך מורידים את החימום; ניקוי עם מים פעם-פעמיים בשנה.",
+  "ctx": "faq.html: <li>"
+ },
+ {
+  "key": "<b>אבנית</b> – מצטברת בדוד ועל גוף החימום, ומאטה את החימום החשמלי (ואת הטרמוסטט). טכנאי יכול לנקות כל כמה שנים, בעיקר באזורים עם מים קשים.",
+  "ctx": "faq.html: <li>"
+ },
+ {
+  "key": "<b>בידוד הצנרת על הגג</b> – צינורות חשופים מאבדים הרבה חום, במיוחד בחורף.",
+  "ctx": "faq.html: <li>"
+ },
+ {
+  "key": "<b>אנודה (מגנזיום)</b> – מגינה על הדוד מקורוזיה; טכנאי בודק ומחליף לפי הצורך.",
+  "ctx": "faq.html: <li>"
+ },
+ {
+  "key": "<b>הצללה</b> – עץ שגדל או בניין חדש שמצל על הקולטים בחורף יכולים להוריד הרבה מהחימום.",
+  "ctx": "faq.html: <li>"
+ },
+ {
+  "key": "אם האתר מתחיל לראות שהדוד מתחמם מהשמש לאט יותר ממה שלמד בעבר – זה יכול להיות סימן לאחד מאלה.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "📱 על האתר",
+  "ctx": "faq.html: <h2>"
+ },
+ {
+  "key": "למה שואלים אם בסוף המקלחת הייתם \"רק על חם\"?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "אם בסוף המקלחת כבר לא הוספתם מים קרים, הדוד סיים את המקלחת בדיוק בטמפרטורה נעימה – זה כמעט מדידה של הדוד. התשובה הזו מלמדת את האתר הכי הרבה על הדוד ועל מי שהתקלח.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "כמה מדויק האתר?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "בהתחלה האתר מניח דוד ממוצע, אז ההערכה כללית. אחרי כל מקלחת שנרשמת הוא בודק מחדש את כל המקלחות של השנה האחרונה (עם השמש ומזג האוויר של כל יום) ומתאים את עצמו לדוד ולמשפחה שלכם. מקלחות אחרונות שוקלות יותר, וכמה מהר הדוד מתחמם מהשמש ומהחשמל – וכמה מהר הוא מתקרר – נלמד לכל חודש בנפרד, כי זה משתנה: קולטים מתלכלכים ומתנקים בגשם, ובחורף, על גג קר ועם רוח, הדוד מתקרר מהר יותר. ב\"בני המשפחה\" מופיע כמה פעמים המודל צדק לגבי המקלחות של החודש האחרון. ככל שרושמים יותר – ובסדר משתנה של מי מתקלח ראשון – הוא מדייק יותר.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "<b>ההמלצות קצת זהירות בכוונה:</b> מקלחת נחשבת \"חמה\" רק אם היו נשארים בדוד עוד כשתי דקות של מים חמים בסופה – כך שמקלחת קצת ארוכה או חמה מהרגיל עדיין לא נגמרת באמצע. ועד שהאתר מכיר מישהו, הוא מניח שהוא מתקלח קצת יותר מהממוצע, כדי שהערכה ראשונה תגיד מעט מדי מקלחות ולא יותר מדי. הלמידה עצמה לא משתנה – היא לומדת מהתשובות כמו שהן.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "מה זה מאיץ חימום, ואיך יודעים אם יש לי?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "<b>מאיץ חימום</b> הוא סידור שבו הדוד החשמלי מחמם רק את החלק העליון של הדוד. המים החמים מגיעים מהר, אבל אחרי שהחלק העליון הגיע לטרמוסטט, עוד דקות של דוד כבר לא מוסיפות מקלחות. וכיוון שהמים בדוד מסודרים בשכבות (החמים למעלה), במקלחת המים נשארים חמים עד שהשכבה החמה נגמרת – ואז מתקררים די בבת אחת.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "<b>לא צריך לדעת – האתר בודק לבד.</b> הסימן המובהק: אחרי הדלקה ארוכה, השני או השלישי בתור עדיין נשארים בלי מים חמים. אחרי כמה ערבים שבהם הדוד הודלק לפחות חצי שעה ואחר כך התקלחו שניים או יותר, האתר משווה בין שני הסברים לתשובות שלכם – דוד רגיל, ודוד עם מאיץ – ובוחר במאיץ רק אם הוא מסביר אותן טוב יותר באופן ברור. מה שנמצא מופיע בהגדרות, ואם זוהה מאיץ – גם הודעה בלשונית \"היום\". לא צריך לדעת גם את הגודל של הדוד או של המאיץ: האתר לומד כמה מהדוד המאיץ מחמם.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "<b>סימנים שאפשר לבדוק בעצמכם:</b> מים חמים כבר אחרי רבע שעה של דוד, אבל גם הדלקה של שעה לא מספיקה ליותר משניים-שלושה; מתג נפרד או מתג עם שני מצבים (\"מאיץ\", \"טורבו\", \"חימום מהיר\"); או שהמתקין סיפר. אם אתם יודעים – אפשר לבחור בהגדרות \"יש\" או \"אין\", ואז האתר לא בודק.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "בבדיקה עם דוד מדומה של <span dir=\"ltr\">200</span> ליטר ומאיץ שמחמם כשליש ממנו: כשהאתר לא מתחשב במאיץ, הוא הבטיח שהדלקה ארוכה תספיק ל-<span dir=\"ltr\">30</span> מקלחות חמות ובפועל היו <span dir=\"ltr\">22</span>; כשהוא מתחשב – הבטיח <span dir=\"ltr\">23</span> והיו <span dir=\"ltr\">21</span>, ועם פחות דקות של דוד.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "💡 עם מאיץ, הדלקה לפני כל מקלחת בנפרד (כמו שהאתר ממליץ ליד כל שם) מתאימה במיוחד: המאיץ מחמם מהר בדיוק את הכמות שהמקלחת הבאה צריכה. ומקלחת שהתקררה פתאום – מסמנים \"נגמר באמצע\".",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "האתר יכול לגלות תקלה בדוד?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "<b>כן – הוא יכול לזהות שהדוד מתחמם לאט יותר מבעבר.</b> האתר לומד בנפרד, לכל חודש, כמה מהר הדוד מתחמם <b>מהשמש</b> וכמה מהר הוא מתחמם <b>מהדוד החשמלי</b> (בהגדרות ← \"מה האתר למד על הדוד\"). מזג האוויר כבר נלקח בחשבון, כך שחודש מעונן או קר לא נראה כמו תקלה.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "<b>החימום מהשמש ירד</b> – חשש לבעיה בקולטים או במעגל: אבק ולכלוך על הזכוכית (בישראל, בעיקר אחרי קיץ בלי גשם), הצללה חדשה (עץ שגדל, בניין, דוד של שכן), אוויר או דליפה בצנרת, קולט סדוק. בבניין עם קולטים משותפים – גם משאבה או בקר שלא עובדים כמו שצריך.",
+  "ctx": "faq.html: <li>"
+ },
+ {
+  "key": "<b>החימום מהחשמל ירד</b> – חשש לבעיה בחימום החשמלי: אבנית שהצטברה סביב גוף החימום (בעיקר באזורים עם מים קשים), גוף חימום שנשרף בחלקו, טרמוסטט תקול – או פשוט שמישהו שינה את הכיוון שלו.",
+  "ctx": "faq.html: <li>"
+ },
+ {
+  "key": "כשבחודש האחרון אחד מהם יורד בחמישית (20%) או יותר לעומת החודשים הקודמים, מופיעה התראה בלשונית \"היום\", עם מה כדאי לבדוק. כדי שההשוואה תהיה הוגנת, ההתראה מופיעה רק כשיש מספיק רישומים גם בחודש האחרון וגם בחודשים שלפניו.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "💡 <b>לפני שמזמינים טכנאי:</b> ודאו שכל הדלקות הדוד נרשמו (ושנלחץ \"כיביתי\" – הדלקה שלא נסגרה נספרת כארוכה, ונראה כאילו הדוד חלש), ושלא השתנה משהו בבית – אורח, יותר מקלחות או מקלחות ארוכות יותר. בחורף, הצללה מבניין סמוך כשהשמש נמוכה יכולה להיראות כמו ירידה בקולטים. האתר מצביע על חשד, הוא לא מחליף בדיקה של טכנאי.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "האתר מתאים גם לבניין עם קולטים משותפים על הגג?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "<b>כן – כשלכל דירה יש דוד משלה</b>, שמשאבה מחממת דרכו מים מהקולטים המשותפים (מחליף חום בדוד). האתר לא צריך לדעת כמה קולטים יש ואיך החום מגיע: הוא לומד \"כמה מהר הדוד <i>שלכם</i> מתחמם מהשמש\" מהמקלחות שנרשמות, וזה כבר כולל את החלק של הדירה בקולטים, את המשאבה ומחליף החום, ואת הפסדי החום בצנרת הארוכה מהגג (בקומות נמוכות הם גדולים יותר). הדוד החשמלי, הטרמוסטט והלמידה לפי חודשים עובדים בדיוק כמו בבית פרטי.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "<b>מה פחות מדויק:</b> השכנים משפיעים – כשהדודים שלהם קרים הם \"מושכים\" יותר חום מהקולטים המשותפים, ולדוד שלכם מגיע פחות. האתר לא יודע מה קרה אצלם, אז יהיו יותר ימים שבהם התחזית מפספסת, והדיוק עלול להיות מעט נמוך יותר מבבית פרטי.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "💡 <b>כדי לדייק מהר יותר:</b> במערכות כאלה הדוד לרוב לא מגיע מהשמש ל-<span dir=\"ltr\">80°</span>. אם אתם יודעים כמה הוא מגיע ביום שמשי – רשמו בהגדרות ← \"מתקדם\" ← \"טמפ׳ מקסימלית של הדוד\" (למשל <span dir=\"ltr\">60°</span>). אם הקולטים על הגג לא פונים דרומה – עדכנו גם את הכיוון והזווית. אחרי שבוע-שבועיים של רישום, ב\"משפחה\" יופיע כמה המודל צודק – זה יראה כמה הוא מתאים לבניין שלכם.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "<b>מה לא מתאים:</b> מערכת עם מיכל מים חמים מרכזי לכל הבניין, שממנו המים מגיעים ישר לדירות בלי דוד דירתי – שם אין \"דוד שלכם\" שאפשר לעקוב אחריו.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "האתר מחליף מתג דוד חכם (כמו Switcher)?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "<b>לא – הם משלימים זה את זה.</b> מתג דוד חכם (כמו Switcher) הוא \"הידיים\": מדליק ומכבה מהטלפון, טיימר, לוח זמנים, כיבוי אוטומטי ומדידת חשמל. אבל הוא לא יודע כמה חמים המים מהשמש, מה תחזית השמש להיום, וכמה אנשים יתקלחו – ולכן לא יכול להגיד אם בכלל צריך להדליק ולכמה זמן.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "האתר הוא \"המוח\": מחשב את זה מהשמש, מהעננים ומהמשפחה שלכם, ולומד עם הזמן – אבל לא מדליק כלום בעצמו.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "💡 <b>איך משתמשים בשניהם:</b> במקום לוח זמנים קבוע (\"כל ערב חצי שעה\"), שמחמם גם כשהשמש כבר חיממה, מכוונים במתג טיימר לפי הדקות שהאתר ממליץ. ואחרי שמדליקים – רושמים באתר \"הדלקתי דוד\", כדי שהתחזית תכלול את החום והאתר ימשיך ללמוד כמה מהר הדוד שלכם מחמם. (חיבור ישיר בין האתר למתג עוד אין.)",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "איך האתר מחשב כמה כסף השמש חסכה?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "כל מקלחת שנרשמת צריכה כמות ידועה של חום: כמה מים חמים האדם הזה צורך (נלמד מהרישומים), כפול כמה צריך לחמם אותם – ממים מהברז לטמפ׳ המקלחת, לפי העונה. מקלחת של <span dir=\"ltr\">40</span> ליטר בחורף צריכה כ-<span dir=\"ltr\">0.9</span> קוט״ש, ובקיץ פחות.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "עם דוד חשמלי בלבד, את כל החום הזה היה מחמם החשמל. בפועל הדוד החשמלי עבד רק בהדלקות שנרשמו (דקות × הספק גוף החימום). <b>ההפרש, כפול מחיר החשמל, הוא מה שהשמש חסכה</b> – מאז שהתחלתם להשתמש באתר.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "<b>הסכום רק עולה:</b> החיסכון נספר יום-יום, ויום שעבר נשמר כמו שהוא – גם אם אחר כך האתר לומד שמישהו צורך פחות מים, החיסכון שכבר נצבר לא קטן. יום שבו הדלקתם יותר ממה שהמקלחות צריכות נספר כאפס, לא כמינוס (החום נשאר בדוד למחר). ובמהלך היום החשמל נספר רק עד המקלחת האחרונה שנרשמה, כך שהדלקה לפני מקלחות שעוד לא היו לא מורידה את הסכום.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "החישוב שמרני: מקלחת שנגמרו בה המים החמים נספרת כחצי, מקלחת בלי מים חמים לא נספרת, מקלחות שלא נרשמו לא נספרות, וגם לא החום שדוד חשמלי היה מאבד בהמתנה. לכן החיסכון האמיתי כנראה גבוה יותר. מחיר החשמל (ברירת מחדל: התעריף הביתי, <span dir=\"ltr\">63.52</span> אגורות לקוט״ש כולל מע״מ) אפשר לשנות בהגדרות.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "<a href=\"./\">→ חזרה למד דוד שמש</a> · לא מצאתם תשובה? <a href=\"contact.html\">✉️ צרו קשר</a>",
+  "ctx": "faq.html: <footer>"
+ },
+ {
+  "key": "צרו קשר | מד דוד שמש",
+  "ctx": "contact.html: <title>"
+ },
+ {
+  "key": "שאלה, הצעה לשיפור או תקלה במחשבון דוד השמש",
+  "ctx": "contact.html: <meta content>"
+ },
+ {
+  "key": "<img alt=\"\" class=\"logo\" src=\"logo.png\"/>צרו קשר",
+  "ctx": "contact.html: <h1>"
+ },
+ {
+  "key": "שאלה, הצעה לשיפור, משהו שלא עובד או לא ברור? נשמח לשמוע. אפשר גם לבדוק קודם ב<a href=\"faq.html\">שאלות ותשובות</a>.",
+  "ctx": "contact.html: <p>"
+ },
+ {
+  "key": "שם (לא חובה)",
+  "ctx": "contact.html: <label>"
+ },
+ {
+  "key": "מייל לחזרה (לא חובה – בלעדיו לא נוכל לענות)",
+  "ctx": "contact.html: <label>"
+ },
+ {
+  "key": "ההודעה",
+  "ctx": "contact.html: <label>"
+ },
+ {
+  "key": "אתר",
+  "ctx": "contact.html: <label>"
+ },
+ {
+  "key": "שליחה",
+  "ctx": "contact.html: <button>"
+ },
+ {
+  "key": "✅ ההודעה נשלחה, תודה!",
+  "ctx": "contact.html: <p>"
+ },
+ {
+  "key": "חוזרים לאתר בעוד <b id=\"count\">4</b> שניות…",
+  "ctx": "contact.html: <p>"
+ },
+ {
+  "key": "חזרה לאתר עכשיו",
+  "ctx": "contact.html: <a>"
+ },
+ {
+  "key": "ההודעה נשלחת למפעיל האתר. אם צירפתם מייל – נענה אליו.",
+  "ctx": "contact.html: <p>"
+ },
+ {
+  "key": "<a href=\"./\">→ חזרה למד דוד שמש</a> · <a href=\"faq.html\">שאלות ותשובות</a>",
+  "ctx": "contact.html: <footer>"
+ },
+ {
+  "key": "דוד שמש",
+  "ctx": "app manifest short_name"
+ }
+]

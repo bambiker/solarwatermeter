@@ -1,0 +1,33 @@
+{
+  "name": "Medidor do Aquecedor Solar",
+  "short_name": "Aquecedor Solar",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f3",
+  "theme_color": "#e08a00",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "description": "Quantos banhos quentes o aquecedor solar vai dar hoje à noite? Calculadora grátis pelo sol e pelas nuvens da sua cidade: quantos minutos ligar a resistência elétrica, qual a melhor hora para tomar banho – e aprende o seu boiler e a sua família.",
+  "id": "./",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://bambiker.github.io/solarwatermeter/pt/manifest.webmanifest"
+    }
+  ],
+  "scope": "./"
+}

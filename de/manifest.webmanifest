@@ -1,0 +1,33 @@
+{
+  "name": "Solar-Warmwasser-Rechner",
+  "short_name": "Solar-Rechner",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f3",
+  "theme_color": "#e08a00",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "description": "Wie viele warme Duschen hat euer Solarwarmwasserspeicher heute Abend? Kostenloser Rechner nach Sonne und Wolken bei euch: wie viele Minuten ihr den Heizstab einschalten solltet, wann Duschen am besten passt – und er lernt euren Speicher und eure Familie kennen.",
+  "id": "./",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://bambiker.github.io/solarwatermeter/de/manifest.webmanifest"
+    }
+  ],
+  "scope": "./"
+}

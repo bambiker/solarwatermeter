@@ -1,0 +1,33 @@
+{
+  "name": "Μετρητής Ηλιακού",
+  "short_name": "Ηλιακός",
+  "lang": "el",
+  "dir": "ltr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f3",
+  "theme_color": "#e08a00",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "description": "Πόσα ζεστά ντους θα έχει απόψε ο ηλιακός σας; Δωρεάν υπολογιστής με βάση τον ήλιο και τα σύννεφα στην περιοχή σας: πόσα λεπτά να ανάψετε τον θερμοσίφωνα, πότε συμφέρει να κάνετε ντους – και μαθαίνει τον ηλιακό και την οικογένειά σας.",
+  "id": "./",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://bambiker.github.io/solarwatermeter/el/manifest.webmanifest"
+    }
+  ],
+  "scope": "./"
+}

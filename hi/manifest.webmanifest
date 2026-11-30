@@ -1,0 +1,33 @@
+{
+  "name": "सोलर हीटर मीटर",
+  "short_name": "सोलर हीटर",
+  "lang": "hi",
+  "dir": "ltr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f3",
+  "theme_color": "#e08a00",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "description": "आज शाम सोलर वॉटर हीटर में कितने लोगों के लिए गरम पानी होगा? आपके यहाँ की धूप और बादलों के हिसाब से मुफ़्त कैलकुलेटर: गीज़र कितने मिनट चालू करें, कब नहाना सबसे अच्छा है – और यह आपकी टंकी और परिवार के बारे में सीखता है।",
+  "id": "./",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://bambiker.github.io/solarwatermeter/hi/manifest.webmanifest"
+    }
+  ],
+  "scope": "./"
+}

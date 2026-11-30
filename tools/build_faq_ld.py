@@ -18,16 +18,21 @@ def text(fragment):
     return re.sub(r'\s+', ' ', html.unescape(fragment)).strip()
 
 
-def main():
-    page = PAGE.read_text(encoding='utf-8')
+def rebuild(page):
+    """The page with its FAQPage structured data regenerated from its own questions and answers."""
     page = re.sub(re.escape(MARK) + r'\n<script type="application/ld\+json">.*?</script>\n', '', page, flags=re.S)
     page = re.sub(r'<!-- generated from the questions below[^\n]*\n<script type="application/ld\+json">.*?</script>\n', '', page, flags=re.S)
     qa = [{'@type': 'Question', 'name': text(q), 'acceptedAnswer': {'@type': 'Answer', 'text': text(a)}}
           for q, a in re.findall(r'<details[^>]*>\s*<summary>(.*?)</summary>\s*<div>(.*?)</div>\s*</details>', page, re.S)]
     data = json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': qa}, ensure_ascii=False, indent=1)
     page = page.replace('</head>', f'{MARK}\n<script type="application/ld+json">\n{data}\n</script>\n</head>', 1)
+    return page, len(qa)
+
+
+def main():
+    page, n = rebuild(PAGE.read_text(encoding='utf-8'))
     PAGE.write_text(page, encoding='utf-8')
-    print(f'{len(qa)} questions')
+    print(f'{n} questions')
 
 
 if __name__ == '__main__':

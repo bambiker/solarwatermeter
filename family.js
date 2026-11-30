@@ -8,8 +8,10 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
   };
   const ltr = (x) => `<span dir="ltr">${x}</span>`;
+  // "Dana, Avi and Noa" the way the page's language says it
+  const andJoin = (arr) => { try { return new Intl.ListFormat(window.HWM_LOCALE || 'he', { type: 'conjunction' }).format(arr); } catch { return arr.join(', '); } };
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const fmt = (n, d = 0) => n.toLocaleString('he-IL', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmt = (n, d = 0) => n.toLocaleString(window.HWM_LOCALE || 'he-IL', { minimumFractionDigits: d, maximumFractionDigits: d });
   const HOUR = 3600000, DAY = 24 * HOUR;
   const CP = 4.186; // kJ/(kg·°C)
 
@@ -31,7 +33,8 @@
     morning: '07:00', // shower times set by hand – used until there are enough showers to learn them,
     evening: '19:00', // or always if autoTimes is off
     autoTimes: true,
-    kwhPrice: 0.6352, // ₪ per kWh, Israeli home tariff incl. VAT (July 2026) – for the savings card
+    kwhPrice: (window.HWM_CURRENCY || {}).price ?? 0.6352, // per kWh incl. VAT, in `currency` – for the savings card (Israel: July 2026 tariff)
+    currency: (window.HWM_CURRENCY || {}).code || 'ILS',
     accel: 'auto',    // a heating accelerator (the element heats only the top part): true / false / 'auto' = detect
     accelFound: null, // what detection found: true / false / null = not enough data yet
     accelEvidence: 0, // long boiler runs followed by 2+ showers seen at the last check
@@ -59,7 +62,10 @@
   if (saved.model !== MODEL) Object.assign(saved, migration(saved.model, saved));
   const cfg = Object.assign({}, DEFAULTS, { model: MODEL });
   Object.keys(DEFAULTS).forEach(k => { if (saved[k] != null && saved[k] !== '') cfg[k] = saved[k]; });
+  if (saved.kwhPrice != null && !saved.currency) cfg.currency = 'ILS'; // a price set before there were currencies was in shekels
   const fam = Object.assign({ members: [], logs: [], boilers: [] }, store.get('hwm.family', {}));
+  // "someone at home" is stored in the language it was made in: shown in this page's
+  fam.members.forEach(m => { if (m.id.startsWith('gen')) m.name = $t`מישהו מהבית`; });
   const saveLocal = () => { store.set('hwm.tank', cfg); store.set('hwm.family', fam); };
   if (saved.model !== cfg.model || store.get('hwm.tank', {}).model !== MODEL) store.set('hwm.tank', cfg); // keep the migration
 
@@ -117,8 +123,8 @@
 
   async function readJson(r) {
     let j;
-    try { j = await r.json(); } catch { throw new Error('תשובה לא תקינה מהשרת (HTTP ' + r.status + ')'); }
-    if (j.error) throw new Error(j.error === 'bad key' ? 'מפתח שגוי' : j.error === 'too many new families today' ? 'נוצרו היום יותר מדי יומנים – נסו מחר' : j.error);
+    try { j = await r.json(); } catch { throw new Error($t`תשובה לא תקינה מהשרת (HTTP ` + r.status + ')'); }
+    if (j.error) throw new Error(j.error === 'bad key' ? $t`מפתח שגוי` : j.error === 'too many new families today' ? $t`נוצרו היום יותר מדי יומנים – נסו מחר` : j.error);
     return j;
   }
 
@@ -169,7 +175,7 @@
       sync.err = null;
       homeFromFamily();
     } catch (e) {
-      sync.err = e instanceof TypeError ? 'אין חיבור לשרת – השינויים יישלחו כשיחזור' : e.message;
+      sync.err = e instanceof TypeError ? $t`אין חיבור לשרת – השינויים יישלחו כשיחזור` : e.message;
     } finally {
       sync.busy = false;
     }
@@ -180,7 +186,7 @@
   // ---------- Home location: shared in a family, per device for a guest ----------
   const sameLoc = (a, b) => !!a && !!b && a.lat === b.lat && a.lon === b.lon;
   // "my location" means the family's home once it is shared
-  const asHome = (l) => ({ name: l.geo ? 'הבית' : l.name, lat: l.lat, lon: l.lon });
+  const asHome = (l) => ({ name: l.geo ? $t`הבית` : l.name, lat: l.lat, lon: l.lon });
   function homeFromFamily() {
     if (!sync.conf || !window.HWM) return;
     if (cfg.loc) { if (!sameLoc(cfg.loc, HWM.loc)) HWM.setLoc(cfg.loc); }
@@ -198,7 +204,7 @@
     (slot || $('locHome')).appendChild(card);
     const fp = $('famPlace');
     fp.hidden = !(sync.conf && window.HWM && HWM.loc);
-    if (!fp.hidden) fp.innerHTML = `📍 ${esc(HWM.loc.name)} · <button type="button" id="editHome" class="linkish">שינוי מיקום הבית</button>`;
+    if (!fp.hidden) fp.innerHTML = $t`📍 ${esc(HWM.loc.name)} · <button type="button" id="editHome" class="linkish">שינוי מיקום הבית</button>`;
   }
   document.addEventListener('click', (e) => {
     if (e.target.id !== 'editHome') return;
@@ -258,9 +264,9 @@
 
   function syncStatusText() {
     if (!sync.conf) return '';
-    if (sync.err) return `⚠️ בעיה בסנכרון: ${esc(sync.err)}${sync.outbox.length ? ' · יש שינויים שממתינים לשליחה' : ''}`;
-    if (sync.busy && !sync.last) return '⏳ מסנכרן…';
-    return `🔗 משותף עם המשפחה${sync.last ? ' · עודכן ' + new Date(sync.last).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }) : ''}${sync.outbox.length ? ' · ממתין לשליחה' : ''}`;
+    if (sync.err) return $t`⚠️ בעיה בסנכרון: ${esc(sync.err)}${sync.outbox.length ? $t` · יש שינויים שממתינים לשליחה` : ''}`;
+    if (sync.busy && !sync.last) return $t`⏳ מסנכרן…`;
+    return $t`🔗 משותף עם המשפחה${sync.last ? $t` · עודכן ` + new Date(sync.last).toLocaleTimeString(window.HWM_LOCALE || 'he-IL', { hour: '2-digit', minute: '2-digit' }) : ''}${sync.outbox.length ? $t` · ממתין לשליחה` : ''}`;
   }
   function renderSyncStatus() {
     document.querySelectorAll('.sync-status').forEach(el => { el.innerHTML = syncStatusText(); });
@@ -743,23 +749,23 @@
     const parts = [];
     if (m && before.liters !== need(m)) {
       const r = need(m) / before.liters;
-      if (r > 1.08) parts.push(`${m.name} צורך/ת יותר ממה שחשבנו – עכשיו כ-${share(m)}% מדוד חם למקלחת.`);
-      else if (r < 0.93) parts.push(`${m.name} צורך/ת פחות ממה שחשבנו – עכשיו כ-${share(m)}% מדוד חם למקלחת.`);
+      if (r > 1.08) parts.push($t`${m.name} צורך/ת יותר ממה שחשבנו – עכשיו כ-${share(m)}% מדוד חם למקלחת.`);
+      else if (r < 0.93) parts.push($t`${m.name} צורך/ת פחות ממה שחשבנו – עכשיו כ-${share(m)}% מדוד חם למקלחת.`);
     }
     const se = cfg.eff / before.eff;
-    if (se > 1.08) parts.push('הדוד מתחמם מהשמש מהר יותר ממה שחשבנו.');
-    else if (se < 0.93) parts.push('הדוד מתחמם מהשמש לאט יותר ממה שחשבנו.');
+    if (se > 1.08) parts.push($t`הדוד מתחמם מהשמש מהר יותר ממה שחשבנו.`);
+    else if (se < 0.93) parts.push($t`הדוד מתחמם מהשמש לאט יותר ממה שחשבנו.`);
     const st = cfg.tau / before.tau;
-    if (st > 1.1) parts.push('הדוד שומר חום בלילה טוב יותר ממה שחשבנו.');
-    else if (st < 0.9) parts.push('הדוד מתקרר בלילה מהר יותר ממה שחשבנו.');
+    if (st > 1.1) parts.push($t`הדוד שומר חום בלילה טוב יותר ממה שחשבנו.`);
+    else if (st < 0.9) parts.push($t`הדוד מתקרר בלילה מהר יותר ממה שחשבנו.`);
     const sh = cfg.heaterEff / before.heaterEff;
-    if (sh > 1.08) parts.push('הדוד החשמלי מחמם מהר יותר ממה שחשבנו.');
-    else if (sh < 0.93) parts.push('הדוד החשמלי מחמם לאט יותר ממה שחשבנו.');
-    if (cfg.bg - (before.bg || 0) >= 8) parts.push('כנראה הולכים יותר מים חמים מחוץ למקלחות (כלים, ידיים, אורחים) ממה שחשבנו.');
-    else if ((before.bg || 0) - cfg.bg >= 8) parts.push('הולכים פחות מים חמים מחוץ למקלחות ממה שחשבנו.');
+    if (sh > 1.08) parts.push($t`הדוד החשמלי מחמם מהר יותר ממה שחשבנו.`);
+    else if (sh < 0.93) parts.push($t`הדוד החשמלי מחמם לאט יותר ממה שחשבנו.`);
+    if (cfg.bg - (before.bg || 0) >= 8) parts.push($t`כנראה הולכים יותר מים חמים מחוץ למקלחות (כלים, ידיים, אורחים) ממה שחשבנו.`);
+    else if ((before.bg || 0) - cfg.bg >= 8) parts.push($t`הולכים פחות מים חמים מחוץ למקלחות ממה שחשבנו.`);
     return parts.length ? parts.join(' ') : SAME;
   }
-  const SAME = 'תואם את מה שכבר למדנו.';
+  const SAME = $t`תואם את מה שכבר למדנו.`;
 
   // ---------- Time helpers (location-local time) ----------
   const localStr = (t) => new Date(t + wx.off).toISOString();
@@ -773,7 +779,7 @@
   }
   function dayWord(t, now) {
     const d = Math.round((dayStart(t) - dayStart(now)) / DAY);
-    return d === 0 ? 'היום' : d === 1 ? 'מחר' : d === -1 ? 'אתמול' : localStr(t).slice(5, 10);
+    return d === 0 ? $t`היום` : d === 1 ? $t`מחר` : d === -1 ? $t`אתמול` : localStr(t).slice(5, 10);
   }
 
   // ---------- Planning ----------
@@ -958,9 +964,9 @@
   function keepOnAdvice(rows) {
     if (!rows.length) return '';
     const last = rows[rows.length - 1], hot = rows.filter(r => !r.capped).length;
-    if (!last.min) return '<p class="advice ok">✅ אפשר לכבות את הדוד – יספיק לכולם</p>';
-    if (last.capped) return `<p class="advice warn">🔥 גם אם הדוד יישאר דלוק, ברצף יספיק רק ל-${ltr(hot)} מתוך ${ltr(rows.length)} – הטרמוסטט עוצר אותו. לשאר כדאי להדליק שוב אחרי.${why('heat-each-or-all')}</p>`;
-    return `<p class="advice warn">🔥 להשאיר דלוק עוד כ-${ltr(last.min)} דקות – ואז יספיק לכולם ברצף.${why('how-long')}</p>`;
+    if (!last.min) return $t`<p class="advice ok">✅ אפשר לכבות את הדוד – יספיק לכולם</p>`;
+    if (last.capped) return $t`<p class="advice warn">🔥 גם אם הדוד יישאר דלוק, ברצף יספיק רק ל-${ltr(hot)} מתוך ${ltr(rows.length)} – הטרמוסטט עוצר אותו. לשאר כדאי להדליק שוב אחרי.${why('heat-each-or-all')}</p>`;
+    return $t`<p class="advice warn">🔥 להשאיר דלוק עוד כ-${ltr(last.min)} דקות – ואז יספיק לכולם ברצף.${why('how-long')}</p>`;
   }
 
   // The other way: switch the boiler on once before the first shower and leave it on until the last one.
@@ -1000,7 +1006,7 @@
       return { n: anonShowers(p.S0) }; // nobody listed: showers of the default (or learned 'someone') size
     };
     const tonight = at(t, away), yday = at(t - DAY), tmrw = at(t + DAY);
-    const say = (x) => x.total != null ? `${ltr(x.ok)} מתוך ${ltr(x.total)}` : `~${ltr(x.n)} מקלחות`;
+    const say = (x) => x.total != null ? $t`${ltr(x.ok)} מתוך ${ltr(x.total)}` : $t`~${ltr(x.n)} מקלחות`;
     return { tonight, yday, tmrw, t, say, isNow, slot, away, done };
   }
 
@@ -1058,9 +1064,9 @@
     if (!tip) return '';
     const byTime = {};
     tip.moves.forEach(mv => { (byTime[mv.t] ||= []).push(esc(mv.m.name)); });
-    const who = Object.entries(byTime).map(([t, names]) => `${names.join(' ו')} עד ${ltr(hhmm(+t))}`).join(', ו');
-    const plural = tip.moves.length > 1 ? 'יתקלחו' : 'יתקלח/תתקלח';
-    return `<div class="tip-card"><span aria-hidden="true">💡</span><p><b>טיפ:</b> אם ${who} ${plural} במהלך היום במקום בערב – ${tip.hot === tip.total ? 'יספיק לכולם' : `יספיק ל-${ltr(tip.hot)} מתוך ${ltr(tip.total)}`} בלי להדליק דוד (במקום ${ltr(tip.before)}). השמש תספיק לחמם את הדוד מחדש עד הערב.${why('best-time')}</p></div>`;
+    const who = andJoin(Object.entries(byTime).map(([t, names]) => $t`${andJoin(names)} עד ${ltr(hhmm(+t))}`));
+    const plural = tip.moves.length > 1 ? $t`יתקלחו` : $t`יתקלח/תתקלח`;
+    return $t`<div class="tip-card"><span aria-hidden="true">💡</span><p><b>טיפ:</b> אם ${who} ${plural} במהלך היום במקום בערב – ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך ${ltr(tip.total)}`} בלי להדליק דוד (במקום ${ltr(tip.before)}). השמש תספיק לחמם את הדוד מחדש עד הערב.${why('best-time')}</p></div>`;
   }
 
   // ---------- How well we know this home (0–100%): grows with logged showers, and with each named person's ----------
@@ -1120,18 +1126,19 @@
     const sum = (f) => days.reduce((s, d) => s + f(d), 0);
     return { showers: sum(d => d.n), needKwh: sum(d => d.need), usedKwh: sum(d => d.used), money: sum(d => Math.max(0, d.need - d.used)) * cfg.kwhPrice };
   }
-  const shekels = (x) => `${fmt(x, x < 10 ? 1 : 0)} ₪`;
+  const curSym = () => (window.HWM_CURSYM ? HWM_CURSYM(cfg.currency) : '₪');
+  const shekels = (x) => `${fmt(x, x < 10 ? 1 : 0)} ${curSym()}`;
   function savingsHtml(now) {
     const days = savingDays(now);
     if (!days.length || fam.logs.length < 3) return '';
     const all = savings(days);
     const since = days[0].day.split('-').reverse().slice(0, 2).join('.');
-    return `<section class="card know money">
+    return $t`<section class="card know money">
       <div class="know-h">💰 השמש חסכה לכם</div>
       <div class="money-row">
         <div><b>${shekels(all.money)}</b><span>מאז שהתחלתם להשתמש (${ltr(since)})</span></div>
       </div>
-      <p class="note">לעומת דוד חשמלי בלבד: ${ltr(all.showers)} המקלחות שנרשמו צריכות כ-${ltr(fmt(all.needKwh, 0))} קוט״ש, ובפועל הדוד החשמלי עבד כ-${ltr(fmt(all.usedKwh, 0))} קוט״ש. לפי ${ltr(fmt(cfg.kwhPrice, 2))} ₪ לקוט״ש. <a href="faq.html#savings">איך מחשבים?</a></p>
+      <p class="note">לעומת דוד חשמלי בלבד: ${ltr(all.showers)} המקלחות שנרשמו צריכות כ-${ltr(fmt(all.needKwh, 0))} קוט״ש, ובפועל הדוד החשמלי עבד כ-${ltr(fmt(all.usedKwh, 0))} קוט״ש. לפי ${ltr(fmt(cfg.kwhPrice, 2))} ${curSym()} לקוט״ש. <a href="faq.html#savings">איך מחשבים?</a></p>
     </section>`;
   }
 
@@ -1147,9 +1154,9 @@
       : Math.min(1, logs.length / KNOW_PER_PERSON) * 0.5;
     const pct = Math.min(99, Math.round(100 * (0.5 * overall + 0.5 * people)));
     const least = named.map(m => ({ m, n: nOf(m) })).filter(x => x.n < KNOW_PER_PERSON).sort((a, b) => a.n - b.n)[0];
-    const hint = !named.length ? 'הוסיפו את בני הבית (בלשונית "משפחה"), וכל אחד יילמד בנפרד'
-      : least ? (least.n ? `עוד ${ltr(KNOW_PER_PERSON - least.n)} מקלחות של ${esc(least.m.name)}, ונכיר גם אותן` : `עוד לא נרשמה מקלחת של ${esc(least.m.name)}`)
-      : 'כל מקלחת שנרשמת עוד מדייקת את התחזית';
+    const hint = !named.length ? $t`הוסיפו את בני הבית (בלשונית "משפחה"), וכל אחד יילמד בנפרד`
+      : least ? (least.n ? $t`עוד ${ltr(KNOW_PER_PERSON - least.n)} מקלחות של ${esc(least.m.name)}, ונכיר גם אותן` : $t`עוד לא נרשמה מקלחת של ${esc(least.m.name)}`)
+      : $t`כל מקלחת שנרשמת עוד מדייקת את התחזית`;
     return { pct, hint, n: logs.length, named: named.length };
   }
 
@@ -1169,7 +1176,7 @@
          <rect x="8" y="${(4 + 104 * af).toFixed(1)}" width="48" height="${(104 * (1 - af)).toFixed(1)}" fill="${colOf(S.b)}" opacity=".55" clip-path="url(#tankClip)"/>
          <text x="32" y="${Math.min(100, 4 + 104 * af + 24).toFixed(0)}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" stroke="var(--surface)" stroke-width="3" paint-order="stroke">${Math.round(S.b)}°</text>`
       : `<rect x="8" y="${(4 + 104 * (1 - f)).toFixed(1)}" width="48" height="${(104 * f).toFixed(1)}" fill="${col}" clip-path="url(#tankClip)"/>`;
-    return `<svg class="tank" viewBox="0 0 64 112" role="img" aria-label="הדוד עכשיו בערך ${Math.round(T)} מעלות${S && af < 1 ? `, בחלק התחתון ${Math.round(S.b)}` : ''}">
+    return $t`<svg class="tank" viewBox="0 0 64 112" role="img" aria-label="הדוד עכשיו בערך ${Math.round(T)} מעלות${S && af < 1 ? $t`, בחלק התחתון ${Math.round(S.b)}` : ''}">
       <defs><clipPath id="tankClip"><rect x="8" y="4" width="48" height="104" rx="24"/></clipPath></defs>
       <rect x="8" y="4" width="48" height="104" rx="24" fill="var(--bg)"/>
       ${fill}
@@ -1182,23 +1189,23 @@
   const ICON = { ok: '✅', partial: '⚠️', cold: '❌' };
   // b: the button text; t: how it reads in the log. 'full' is kept for showers logged before the split.
   const OUT = {
-    plenty: { b: 'חם עד הסוף, ובסוף עוד הוספתי קר', t: 'חם, ועוד עם קר בסוף', i: '✅', c: 'var(--good)' },
-    edge: { b: 'חם עד הסוף, אבל בסוף כבר רק על חם', t: 'הספיק בדיוק (בסוף רק חם)', i: '🔥', c: 'var(--good)' },
-    full: { t: 'חם עד הסוף', i: '✅', c: 'var(--good)' },
-    partial: { b: 'נגמר באמצע', t: 'נגמר באמצע', i: '⚠️', c: 'var(--mid)' },
-    none: { b: 'לא היו מים חמים', t: 'לא היו מים חמים', i: '❌', c: 'var(--bad)' }
+    plenty: { b: $t`חם עד הסוף, ובסוף עוד הוספתי קר`, t: $t`חם, ועוד עם קר בסוף`, i: '✅', c: 'var(--good)' },
+    edge: { b: $t`חם עד הסוף, אבל בסוף כבר רק על חם`, t: $t`הספיק בדיוק (בסוף רק חם)`, i: '🔥', c: 'var(--good)' },
+    full: { t: $t`חם עד הסוף`, i: '✅', c: 'var(--good)' },
+    partial: { b: $t`נגמר באמצע`, t: $t`נגמר באמצע`, i: '⚠️', c: 'var(--mid)' },
+    none: { b: $t`לא היו מים חמים`, t: $t`לא היו מים חמים`, i: '❌', c: 'var(--bad)' }
   };
 
   // "why?" links from the advice to the matching answer in the Q&A page
-  const why = (id) => ` <a class="why" href="faq.html#${id}">למה?</a>`;
+  const why = (id) => $t` <a class="why" href="faq.html#${id}">למה?</a>`;
 
   // What to do about the boiler for a slot's plan (running: the boiler is on right now)
   function adviceHtml(p, running) {
-    return !p.rows.length ? `<p class="note">בערך ${ltr(anonShowers(p.S0))} מקלחות חמות ברצף</p>`
-      : p.minutes === 0 ? `<p class="advice ok">✅ ${running ? 'אפשר לכבות את הדוד' : 'אין צורך להדליק דוד'}</p>`
-      : running && p.minutes >= 3 ? `<p class="advice warn">🔥 הדוד דלוק – צריך עוד כ-${ltr(p.minutes)} דקות${p.withHeater < p.total ? ` (יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף)${why('heat-each-or-all')}` : why('how-long')}</p>`
-      : p.minutes < 3 ? `<p class="advice warn">⚠️ הדוד כבר חם, אבל יספיק רק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף – כדאי לפזר את המקלחות${why('heat-each-or-all')}</p>`
-      : `<p class="advice warn">🔌 להדליק דוד כ-${ltr(p.minutes)} דקות לפני${p.withHeater < p.total ? ` – יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף${why('heat-each-or-all')}` : why('how-long')}</p>`;
+    return !p.rows.length ? $t`<p class="note">בערך ${ltr(anonShowers(p.S0))} מקלחות חמות ברצף</p>`
+      : p.minutes === 0 ? `<p class="advice ok">✅ ${running ? $t`אפשר לכבות את הדוד` : $t`אין צורך להדליק דוד`}</p>`
+      : running && p.minutes >= 3 ? $t`<p class="advice warn">🔥 הדוד דלוק – צריך עוד כ-${ltr(p.minutes)} דקות${p.withHeater < p.total ? $t` (יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף)${why('heat-each-or-all')}` : why('how-long')}</p>`
+      : p.minutes < 3 ? $t`<p class="advice warn">⚠️ הדוד כבר חם, אבל יספיק רק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף – כדאי לפזר את המקלחות${why('heat-each-or-all')}</p>`
+      : $t`<p class="advice warn">🔌 להדליק דוד כ-${ltr(p.minutes)} דקות לפני${p.withHeater < p.total ? $t` – יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף${why('heat-each-or-all')}` : why('how-long')}</p>`;
   }
 
   function slotCard(title, t, slot, now) {
@@ -1223,12 +1230,12 @@
     // a family joined by link already has its people
     if (welcome.open && fam.members.length && !welcome.added.length) { welcome.open = false; store.set('hwm.welcomeDone', true); }
     if (welcome.done) {
-      box.innerHTML = `<section class="card welcome"><p>${welcome.done}</p>
+      box.innerHTML = $t`<section class="card welcome"><p>${welcome.done}</p>
         <p class="note">אחרי כל מקלחת לוחצים על "התקלחתי" בתחתית המסך, ומסמנים איך היו המים. <button type="button" class="linkish" id="wGo">לנסות עכשיו</button></p></section>`;
       return;
     }
     if (!welcome.open) { box.innerHTML = ''; return; }
-    box.innerHTML = `<section class="card welcome">
+    box.innerHTML = $t`<section class="card welcome">
       <h2>רוצים תחזית שמדויקת לכם?</h2>
       <p>ספרו מי מתקלח בבית, ואחרי כל מקלחת סמנו איך היו המים. כל אחד מתקלח אחרת – ארוך או קצר, חם או פושר – והאתר ילמד כל אחד בנפרד.</p>
       ${welcome.added.length ? `<div class="chips">${welcome.added.map(n => `<span>${esc(n)}</span>`).join('')}</div>` : ''}
@@ -1253,13 +1260,13 @@
     } else if (b.id === 'wDone') {
       store.set('hwm.welcomeDone', true);
       welcome.open = false;
-      welcome.done = `✅ מעולה, נוספו ${welcome.added.map(esc).join(', ')}.`;
+      welcome.done = $t`✅ מעולה, נוספו ${welcome.added.map(esc).join(', ')}.`;
       render();
     } else if (b.id === 'wSkip') {
       store.set('hwm.welcomeDone', true);
       welcome.open = false;
-      welcome.done = '✅ בסדר – נרשום את כל המקלחות תחת "מישהו מהבית".';
-      if (!generic()) commit([{ op: 'member', m: { id: 'gen' + uid(), name: 'מישהו מהבית', liters: null, n: 0, skip: {} } }]);
+      welcome.done = $t`✅ בסדר – נרשום את כל המקלחות תחת "מישהו מהבית".`;
+      if (!generic()) commit([{ op: 'member', m: { id: 'gen' + uid(), name: $t`מישהו מהבית`, liters: null, n: 0, skip: {} } }]);
       else render();
     } else if (b.id === 'wGo') {
       openSheet('log');
@@ -1274,11 +1281,11 @@
   function renderHero(now, cur, sh, sunToday, curS) {
     const box = $('summary');
     if (!sh.tonight) { box.innerHTML = ''; return; }
-    const when = sh.isNow ? 'עכשיו' : 'הערב';
+    const when = sh.isNow ? $t`עכשיו` : $t`הערב`;
     const tn = sh.tonight;
     // with the boiler on, the count already includes its heat – "without the boiler" would be wrong
     const on = activeRun(now);
-    const cond = !on ? 'בלי להדליק דוד' : sh.isNow ? 'עם מה שהדוד כבר חימם' : 'עם הדוד שדלוק עכשיו';
+    const cond = !on ? $t`בלי להדליק דוד` : sh.isNow ? $t`עם מה שהדוד כבר חימם` : $t`עם הדוד שדלוק עכשיו`;
     let head, body = '';
     if (tn.total != null) {
       const he = heatEach(sh.t, sh.away, sh.slot);
@@ -1288,65 +1295,65 @@
         // nobody left to shower: say so, and what's still in the tank for anyone who wants one after all
         const n = anonShowers(he.p.S0), mins = minutesFor(he.p.S0, planNeed(null)).min;
         head = `<div class="k">${when} (${ltr(hhmm(sh.t))})</div>
-          <div class="big">${sh.done.size ? 'כולם כבר התקלחו' : 'אף אחד לא מתקלח'}</div>
-          <p class="note">${n ? `בדוד נשאר מספיק לעוד ~${ltr(n)} ${n === 1 ? 'מקלחת' : 'מקלחות'} בלי דוד` : `למקלחת נוספת צריך להדליק דוד כ-${ltr(mins)} דקות`}</p>`;
-      } else head = `<div class="k">${when} (${ltr(hhmm(sh.t))}) ${cond} יספיק</div>
-        <div class="big">${all ? (tn.total === 1 ? 'מספיק' : 'לכולם') : tn.ok ? `ל־${ltr(tn.ok)} מתוך ${ltr(tn.total)}` : 'לאף אחד'}</div>`;
+          <div class="big">${sh.done.size ? $t`כולם כבר התקלחו` : $t`אף אחד לא מתקלח`}</div>
+          <p class="note">${n ? $t`בדוד נשאר מספיק לעוד ~${ltr(n)} ${n === 1 ? $t`מקלחת` : $t`מקלחות`} בלי דוד` : $t`למקלחת נוספת צריך להדליק דוד כ-${ltr(mins)} דקות`}</p>`;
+      } else head = $t`<div class="k">${when} (${ltr(hhmm(sh.t))}) ${cond} יספיק</div>
+        <div class="big">${all ? (tn.total === 1 ? $t`מספיק` : $t`לכולם`) : tn.ok ? $t`ל־${ltr(tn.ok)} מתוך ${ltr(tn.total)}` : $t`לאף אחד`}</div>`;
       const row = new Map((kept || he.rows).map(r => [r.m.id, r]));
       const done = sh.done;
       const item = (m) => {
         const r = row.get(m.id);
-        if (done.has(m.id)) return `<li class="ok"><button type="button" data-away="${m.id}" aria-pressed="false" disabled><span class="dot">${CHECK}</span>${esc(m.name)}<span class="st">כבר התקלח/ה</span></button></li>`;
-        if (!r) return `<li class="away"><button type="button" data-away="${m.id}" aria-pressed="true"><span class="dot"></span>${esc(m.name)}<span class="st">${sh.isNow ? 'לא עכשיו' : 'לא הערב'}</span></button></li>`;
-        const st = !r.min ? (on ? 'מספיק כבר' : 'בלי דוד') : `${on ? 'עוד' : '🔌'} ${ltr(r.min)} דק׳${r.capped ? ' (גם אז לא עד הסוף)' : ''}`;
-        return `<li class="${r.min ? 'heat' : 'ok'}"><button type="button" data-away="${m.id}" aria-pressed="false"><span class="dot">${r.min ? '' : CHECK}</span>${esc(m.name)}${isElastic(m) ? ' <span aria-label="מתקלח/ת עד שהמים החמים נגמרים">⏳</span>' : ''}<span class="st">${st}</span></button></li>`;
+        if (done.has(m.id)) return $t`<li class="ok"><button type="button" data-away="${m.id}" aria-pressed="false" disabled><span class="dot">${CHECK}</span>${esc(m.name)}<span class="st">כבר התקלח/ה</span></button></li>`;
+        if (!r) return `<li class="away"><button type="button" data-away="${m.id}" aria-pressed="true"><span class="dot"></span>${esc(m.name)}<span class="st">${sh.isNow ? $t`לא עכשיו` : $t`לא הערב`}</span></button></li>`;
+        const st = !r.min ? (on ? $t`מספיק כבר` : $t`בלי דוד`) : $t`${on ? $t`עוד` : '🔌'} ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;
+        return `<li class="${r.min ? 'heat' : 'ok'}"><button type="button" data-away="${m.id}" aria-pressed="false"><span class="dot">${r.min ? '' : CHECK}</span>${esc(m.name)}${isElastic(m) ? $t` <span aria-label="מתקלח/ת עד שהמים החמים נגמרים">⏳</span>` : ''}<span class="st">${st}</span></button></li>`;
       };
       // someone who uses up the hot water, with others still to shower after them: they'd better go last
       const order = (kept || he.rows).map(r => r.m);
       const notLast = order.filter((m, i) => isElastic(m) && order.slice(i + 1).some(x => !isElastic(x)));
-      const elasticNote = order.some(isElastic) ? `<p class="note">⏳ ${order.filter(isElastic).map(m => esc(m.name)).join(' ו')} בדרך כלל ${order.filter(isElastic).length > 1 ? 'מתקלחים' : 'מתקלח/ת'} עד שהמים החמים נגמרים, אז הדקות ${order.filter(isElastic).length > 1 ? 'שלהם' : 'כאן'} מחושבות למקלחת רגילה – עוד דוד רק יאריך אותה.${notLast.length ? ` <b>כדאי ש${notLast.map(m => esc(m.name)).join(' ו')} ${notLast.length > 1 ? 'יתקלחו אחרונים' : 'יתקלח/תתקלח אחרון/ה'}</b>, כדי שיישארו מים חמים לאחרים.` : ''} <a class="why" href="faq.html#uses-it-all">למה?</a></p>` : '';
+      const elasticNote = order.some(isElastic) ? $t`<p class="note">⏳ ${andJoin(order.filter(isElastic).map(m => esc(m.name)))} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`} עד שהמים החמים נגמרים, אז הדקות ${order.filter(isElastic).length > 1 ? $t`שלהם` : $t`כאן`} מחושבות למקלחת רגילה – עוד דוד רק יאריך אותה.${notLast.length ? $t` <b>כדאי ש${andJoin(notLast.map(m => esc(m.name)))} ${notLast.length > 1 ? $t`יתקלחו אחרונים` : $t`יתקלח/תתקלח אחרון/ה`}</b>, כדי שיישארו מים חמים לאחרים.` : ''} <a class="why" href="faq.html#uses-it-all">למה?</a></p>` : '';
       const list = ordered(slotPeople(sh.slot));
-      const moveRow = (m, i) => `<li class="mv"><span class="n">${ltr(i + 1)}.</span> ${esc(m.name)}
+      const moveRow = (m, i) => $t`<li class="mv"><span class="n">${ltr(i + 1)}.</span> ${esc(m.name)}
         <button type="button" data-move="${m.id}" data-dir="-1" aria-label="${esc(m.name)} – מוקדם יותר" ${i ? '' : 'disabled'}>▲</button>
         <button type="button" data-move="${m.id}" data-dir="1" aria-label="${esc(m.name)} – מאוחר יותר" ${i < list.length - 1 ? '' : 'disabled'}>▼</button></li>`;
       const orderCtl = list.length > 1 ? (reorder
-        ? `<p class="order-ctl"><button type="button" class="linkish" data-reorder="done">✓ סיום</button>${todayOrder() ? ' · <button type="button" class="linkish" data-reorder="reset">לסדר הרגיל</button>' : ''}</p>`
-        : `<p class="order-ctl"><button type="button" class="linkish" data-reorder="on">↕ שינוי סדר המקלחות${todayOrder() ? ' (היום בסדר אחר)' : ' להיום'}</button></p>`) : '';
-      body = `${reorder ? `<ul class="people order">${list.map(moveRow).join('')}</ul>` : `<ul class="people">${list.map(item).join('')}</ul>`}
+        ? $t`<p class="order-ctl"><button type="button" class="linkish" data-reorder="done">✓ סיום</button>${todayOrder() ? $t` · <button type="button" class="linkish" data-reorder="reset">לסדר הרגיל</button>` : ''}</p>`
+        : $t`<p class="order-ctl"><button type="button" class="linkish" data-reorder="on">↕ שינוי סדר המקלחות${todayOrder() ? $t` (היום בסדר אחר)` : $t` להיום`}</button></p>`) : '';
+      body = $t`${reorder ? `<ul class="people order">${list.map(moveRow).join('')}</ul>` : `<ul class="people">${list.map(item).join('')}</ul>`}
         ${orderCtl}
         ${elasticNote}
         ${on ? (tn.total ? keepOnAdvice(kept) : '')
-          : he.total ? `<p class="advice warn">🔌 כל אחד מדליק את הדוד לפני המקלחת שלו, לפי הדקות שליד השם – סה״כ כ-${ltr(he.total)} דקות.${why('heat-each-or-all')}</p>` : ''}
-        ${on ? '' : (() => { const th = heatThrough(he); return th && he.total - th.lead >= 5 ? `<p class="note">אפשר גם להדליק כ-${ltr(th.lead)} דקות לפני המקלחת הראשונה ולהשאיר דלוק עד שכולם מתקלחים ברצף: הדוד ממשיך לחמם בזמן המקלחות, אז כולם מסיימים כ-${ltr(he.total - th.lead)} דקות מוקדם יותר. החשמל כמעט זהה (כ-${ltr(th.total)} דקות דוד) – אבל מים חמים "שלא נגמרים" נוטים להאריך מקלחות.</p>` : ''; })()}
-        <p class="note">לחיצה על שם: לא מתקלח/ת ${sh.isNow ? 'עכשיו' : 'הערב'} (לא בבית, התקלח/ה בבריכה…) – והחישוב מתעדכן.</p>`;
+          : he.total ? $t`<p class="advice warn">🔌 כל אחד מדליק את הדוד לפני המקלחת שלו, לפי הדקות שליד השם – סה״כ כ-${ltr(he.total)} דקות.${why('heat-each-or-all')}</p>` : ''}
+        ${on ? '' : (() => { const th = heatThrough(he); return th && he.total - th.lead >= 5 ? $t`<p class="note">אפשר גם להדליק כ-${ltr(th.lead)} דקות לפני המקלחת הראשונה ולהשאיר דלוק עד שכולם מתקלחים ברצף: הדוד ממשיך לחמם בזמן המקלחות, אז כולם מסיימים כ-${ltr(he.total - th.lead)} דקות מוקדם יותר. החשמל כמעט זהה (כ-${ltr(th.total)} דקות דוד) – אבל מים חמים "שלא נגמרים" נוטים להאריך מקלחות.</p>` : ''; })()}
+        <p class="note">לחיצה על שם: לא מתקלח/ת ${sh.isNow ? $t`עכשיו` : $t`הערב`} (לא בבית, התקלח/ה בבריכה…) – והחישוב מתעדכן.</p>`;
     } else {
       const n = tn.n;
-      head = `<div class="k">${when} (${ltr(hhmm(sh.t))}) ${cond} ${n ? 'יספיק בערך ל־' : ''}</div>
-        <div class="big">${n === 0 ? 'אין מים חמים' : n === 1 ? 'מקלחת אחת' : `${ltr(n)} מקלחות`}</div>
+      head = `<div class="k">${when} (${ltr(hhmm(sh.t))}) ${cond} ${n ? $t`יספיק בערך ל־` : ''}</div>
+        <div class="big">${n === 0 ? $t`אין מים חמים` : n === 1 ? $t`מקלחת אחת` : $t`${ltr(n)} מקלחות`}</div>
         <div class="icons">${Array(Math.min(n, 8)).fill(SHOWER).join('')}<span class="off">${SHOWER}</span></div>`;
     }
     const sunLeft = sunToday && !sh.isNow ? sunToday.total - sunToday.soFar : 0;
-    const strip = [sh.yday && `אתמול${sh.isNow ? ' באותה שעה' : ''}: ${sh.say(sh.yday)}`, sh.tmrw && `מחר${sh.isNow ? ' באותה שעה' : ''}: ${sh.say(sh.tmrw)}`].filter(Boolean).join(' · ');
+    const strip = [sh.yday && $t`אתמול${sh.isNow ? $t` באותה שעה` : ''}: ${sh.say(sh.yday)}`, sh.tmrw && $t`מחר${sh.isNow ? $t` באותה שעה` : ''}: ${sh.say(sh.tmrw)}`].filter(Boolean).join(' · ');
     const eve = eveningAhead(now);
-    const seg = eve ? `<div class="seg" role="group" aria-label="מתי">
+    const seg = eve ? $t`<div class="seg" role="group" aria-label="מתי">
         <button type="button" data-hero-view="now" aria-pressed="${sh.isNow}">עכשיו</button>
         <button type="button" data-hero-view="evening" aria-pressed="${!sh.isNow}">הערב (${ltr(hhmm(eve))})</button></div>` : '';
-    box.innerHTML = `<section class="card hero">
+    box.innerHTML = $t`<section class="card hero">
       ${seg}
       <div class="hero-top">
         ${tankSvg(cur, curS)}
         <div>${head}</div>
       </div>
-      ${sunLeft >= 1 ? `<p class="note">☀️ הדוד עוד יתחמם מהשמש בכ-${ltr('+' + Math.round(sunLeft) + '°')} עד הערב</p>` : ''}
+      ${sunLeft >= 1 ? $t`<p class="note">☀️ הדוד עוד יתחמם מהשמש בכ-${ltr('+' + Math.round(sunLeft) + '°')} עד הערב</p>` : ''}
       ${(() => {
         const on = activeRun(now);
         if (!on) return '';
         const perHour = elecPerMin() * 60 / accF(); // with an accelerator: the top part
         const stat = Math.min(cfg.heaterMax, cfg.tankMax);
-        return `<p class="advice warn">🔥 הדוד דלוק מאז ${ltr(hhmm(on.t))}${on.min != null ? ` (עד ${ltr(hhmm(on.t + on.min * 60000))})` : ''} – מחמם ${accF() < 1 ? 'את החלק העליון ' : ''}בכ-${ltr(fmt(perHour, 0) + '°')} לשעה${cur >= stat - 0.5 ? `, והגיע לטרמוסטט (${ltr(stat + '°')})` : ''}.</p>`;
+        return $t`<p class="advice warn">🔥 הדוד דלוק מאז ${ltr(hhmm(on.t))}${on.min != null ? $t` (עד ${ltr(hhmm(on.t + on.min * 60000))})` : ''} – מחמם ${accF() < 1 ? $t`את החלק העליון ` : ''}בכ-${ltr(fmt(perHour, 0) + '°')} לשעה${cur >= stat - 0.5 ? $t`, והגיע לטרמוסטט (${ltr(stat + '°')})` : ''}.</p>`;
       })()}
       ${body}
-      ${learnableLogs().length < 3 ? '<p class="note">זו הערכה כללית וזהירה לדוד ממוצע – עוד לא מכירים את הבית שלכם, אז מניחים מקלחות קצת ארוכות.</p>' : ''}
+      ${learnableLogs().length < 3 ? $t`<p class="note">זו הערכה כללית וזהירה לדוד ממוצע – עוד לא מכירים את הבית שלכם, אז מניחים מקלחות קצת ארוכות.</p>` : ''}
       <div class="hero-strip"><span>${strip}</span><a href="#moreBox" data-more>פרטים וגרפים ‹</a></div>
     </section>`;
   }
@@ -1374,9 +1381,9 @@
       .filter(f => (store.get('hwm.faultSeen.' + f.kind, 0) || 0) < now - 14 * DAY);
   }
   function faultsHtml(now) {
-    return faults(now).map(f => `<section class="card fault"><p>${f.kind === 'sun'
-      ? `⚠️ <b>הדוד מתחמם מהשמש בכ-${ltr(f.drop + '%')} פחות מבחודשים הקודמים.</b> כדאי לבדוק: אבק או לכלוך על הקולטים, הצללה חדשה (עץ, בניין, דוד של שכן), אוויר או דליפה בצנרת, ובבניין – את המשאבה והבקר.`
-      : `⚠️ <b>הדוד החשמלי מחמם בכ-${ltr(f.drop + '%')} לאט יותר מבחודשים הקודמים.</b> ייתכן שהצטברה אבנית על גוף החימום, שגוף החימום או הטרמוסטט התקלקלו בחלקם, או שמישהו שינה את הכיוון של הטרמוסטט – כדאי לבדוק עם טכנאי.`}
+    return faults(now).map(f => $t`<section class="card fault"><p>${f.kind === 'sun'
+      ? $t`⚠️ <b>הדוד מתחמם מהשמש בכ-${ltr(f.drop + '%')} פחות מבחודשים הקודמים.</b> כדאי לבדוק: אבק או לכלוך על הקולטים, הצללה חדשה (עץ, בניין, דוד של שכן), אוויר או דליפה בצנרת, ובבניין – את המשאבה והבקר.`
+      : $t`⚠️ <b>הדוד החשמלי מחמם בכ-${ltr(f.drop + '%')} לאט יותר מבחודשים הקודמים.</b> ייתכן שהצטברה אבנית על גוף החימום, שגוף החימום או הטרמוסטט התקלקלו בחלקם, או שמישהו שינה את הכיוון של הטרמוסטט – כדאי לבדוק עם טכנאי.`}
       <a class="why" href="faq.html#faults">עוד על זה</a></p>
       <p class="note">לפני שמזמינים טכנאי: ודאו שכל ההדלקות נרשמו (ושנלחץ "כיביתי"), ושלא השתנה משהו בבית – יותר אנשים, מקלחות ארוכות יותר.
       <button type="button" class="linkish" data-fault-ok="${f.kind}">הבנתי – להסתיר לשבועיים</button></p></section>`).join('');
@@ -1395,8 +1402,8 @@
     const k = knowledge();
     const showKnow = !welcome.open && (k.n || k.named);
     const accelTip = cfg.accel === 'auto' && cfg.accelFound === true && !store.get('hwm.accelSeen', false)
-      ? `<div class="tip-card"><span aria-hidden="true">🔍</span><p><b>זיהינו שכנראה יש בדוד שלכם מאיץ חימום</b> – הדוד החשמלי מחמם רק את החלק העליון, ואחרי שהוא חם עוד דקות כבר לא מוסיפות מקלחות. מעכשיו ההמלצות מתחשבות בזה. <a class="why" href="faq.html#accelerator">מה זה?</a> <button type="button" class="linkish" data-accel-ok>הבנתי</button></p></div>` : '';
-    $('tips').innerHTML = accelTip + faultsHtml(now) + timingTipHtml(now) + savingsHtml(now) + (showKnow ? `<section class="card know">
+      ? $t`<div class="tip-card"><span aria-hidden="true">🔍</span><p><b>זיהינו שכנראה יש בדוד שלכם מאיץ חימום</b> – הדוד החשמלי מחמם רק את החלק העליון, ואחרי שהוא חם עוד דקות כבר לא מוסיפות מקלחות. מעכשיו ההמלצות מתחשבות בזה. <a class="why" href="faq.html#accelerator">מה זה?</a> <button type="button" class="linkish" data-accel-ok>הבנתי</button></p></div>` : '';
+    $('tips').innerHTML = accelTip + faultsHtml(now) + timingTipHtml(now) + savingsHtml(now) + (showKnow ? $t`<section class="card know">
       <div class="know-h">האתר מכיר אתכם<span>${ltr(k.pct + '%')}</span></div>
       <div class="bar" role="img" aria-label="${k.pct}%"><i style="width:${k.pct}%"></i></div>
       <p class="note">${k.hint}</p>
@@ -1413,8 +1420,8 @@
     document.body.classList.toggle('has-tabs', !!wx);
     if (!wx) return;
     const on = activeRun(now);
-    a.innerHTML = `<button type="button" class="act-shower" data-sheet="log">${SHOWER} התקלחתי</button>
-      <button type="button" class="act-boil${on ? ' on' : ''}" data-sheet="boil">${on ? '🔥 הדוד דלוק' : '🔌 הדלקתי דוד'}</button>`;
+    a.innerHTML = $t`<button type="button" class="act-shower" data-sheet="log">${SHOWER} התקלחתי</button>
+      <button type="button" class="act-boil${on ? ' on' : ''}" data-sheet="boil">${on ? $t`🔥 הדוד דלוק` : $t`🔌 הדלקתי דוד`}</button>`;
   }
 
   document.addEventListener('click', (e) => {
@@ -1484,43 +1491,43 @@
     let html;
     if (sheet.done) html = doneHtml(now);
     else if (sheet.kind === 'log') {
-      const people = fam.members.length ? fam.members : [{ id: 'gen', name: 'מישהו מהבית' }];
+      const people = fam.members.length ? fam.members : [{ id: 'gen', name: $t`מישהו מהבית` }];
       const u = sheet.usual && sheet.who === sheet.usual && member(sheet.usual);
-      html = `<div class="sheet-row"><span class="k" id="whoLbl">מי התקלח?</span>
-          ${sheet.editTime ? '' : `<button type="button" class="linkish" data-edit-time>עכשיו, ${ltr(hhmm(now))} · שינוי</button>`}</div>
-        ${sheet.editTime ? `<label class="note">מתי התקלחת? <input id="sheetTime" type="datetime-local" value="${sheet.timeVal || localStr(now).slice(0, 16)}"></label>` : ''}
+      html = $t`<div class="sheet-row"><span class="k" id="whoLbl">מי התקלח?</span>
+          ${sheet.editTime ? '' : $t`<button type="button" class="linkish" data-edit-time>עכשיו, ${ltr(hhmm(now))} · שינוי</button>`}</div>
+        ${sheet.editTime ? $t`<label class="note">מתי התקלחת? <input id="sheetTime" type="datetime-local" value="${sheet.timeVal || localStr(now).slice(0, 16)}"></label>` : ''}
         <div class="who-chips" role="group" aria-labelledby="whoLbl">
           ${people.map(m => `<button type="button" data-who="${m.id}" aria-pressed="${m.id === sheet.who}">${esc(m.name)}</button>`).join('')}
-          ${sheet.adding ? '' : '<button type="button" class="add" data-add-who>+ להוסיף שם</button>'}
+          ${sheet.adding ? '' : $t`<button type="button" class="add" data-add-who>+ להוסיף שם</button>`}
         </div>
-        ${sheet.adding ? '<div class="add-row"><input id="sheetName" placeholder="שם (למשל: נועה)" aria-label="שם"><button type="button" data-add-save>הוספה</button></div>' : ''}
-        ${u ? `<p class="note">בדרך כלל ${esc(u.name)} מתקלח/ת בשעה הזו, אז כבר סימנו</p>` : ''}
+        ${sheet.adding ? $t`<div class="add-row"><input id="sheetName" placeholder="שם (למשל: נועה)" aria-label="שם"><button type="button" data-add-save>הוספה</button></div>` : ''}
+        ${u ? $t`<p class="note">בדרך כלל ${esc(u.name)} מתקלח/ת בשעה הזו, אז כבר סימנו</p>` : ''}
         <h2>איך היו המים בסוף המקלחת?</h2>
         <div class="outs">${[['plenty', 'var(--hot)', 12], ['edge', 'var(--hot)', 7], ['partial', 'var(--mid)', 3], ['none', 'var(--accent)', 0]]
           .map(([k, c, lv]) => `<button type="button" data-sheet-out="${k}">${thermo(c, lv)}${OUT[k].b}</button>`).join('')}</div>
-        ${learnableLogs().length ? '' : '<p class="note">זה הכול. מהרישום הזה האתר מתחיל ללמוד כמה מים חמים יש אצלכם באמת.</p>'}`;
+        ${learnableLogs().length ? '' : $t`<p class="note">זה הכול. מהרישום הזה האתר מתחיל ללמוד כמה מים חמים יש אצלכם באמת.</p>`}`;
     } else {
       const on = activeRun(now);
       const mins = on ? Math.round((now - on.t) / 60000) : 0;
       // the same people and time as the main card (who's home, who already showered, now or this evening)
       const sh = showersTonight(now), he = heatEach(sh.t, sh.away, sh.slot);
       const eve = he.p, each = he.rows.filter(r => r.min), kept = on ? keepOn(eve) : [];
-      html = on ? `<h2>🔥 הדוד דלוק מאז ${ltr(hhmm(on.t))}</h2>
-          <p class="note">${on.min != null ? `ייכבה בערך ב-${ltr(hhmm(on.t + on.min * 60000))}` : `${ltr(mins)} דק׳ עד עכשיו`}</p>
-          ${kept.some(r => r.min) ? `<ul class="who">${kept.map(r => `<li>${r.min ? `⏳ ${esc(r.m.name)} – עוד ${ltr(r.min)} דק׳${r.capped ? ' (גם אז לא עד הסוף)' : ''}` : `✅ ${esc(r.m.name)} – מספיק כבר`}</li>`).join('')}</ul>` : ''}
+      html = on ? $t`<h2>🔥 הדוד דלוק מאז ${ltr(hhmm(on.t))}</h2>
+          <p class="note">${on.min != null ? $t`ייכבה בערך ב-${ltr(hhmm(on.t + on.min * 60000))}` : $t`${ltr(mins)} דק׳ עד עכשיו`}</p>
+          ${kept.some(r => r.min) ? `<ul class="who">${kept.map(r => `<li>${r.min ? $t`⏳ ${esc(r.m.name)} – עוד ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}` : $t`✅ ${esc(r.m.name)} – מספיק כבר`}</li>`).join('')}</ul>` : ''}
           ${eve.rows.length ? keepOnAdvice(kept) : adviceHtml(eve, true)}
           <button type="button" class="big-btn primary" data-sheet-boil-off>כיביתי את הדוד</button>`
-        : `<h2>הדלקתם את הדוד? לכמה זמן?</h2>
-          ${each.length ? `<p class="k">להדליק לפני המקלחת של:</p><div class="outs">${each.map(r => `<button type="button" data-sheet-boil="${r.min}" data-who2="${esc(r.m.name)}"><span>🔌 ${esc(r.m.name)} – ${ltr(r.min)} דק׳${r.capped ? ' (גם אז לא עד הסוף)' : ''}</span></button>`).join('')}${
+        : $t`<h2>הדלקתם את הדוד? לכמה זמן?</h2>
+          ${each.length ? $t`<p class="k">להדליק לפני המקלחת של:</p><div class="outs">${each.map(r => $t`<button type="button" data-sheet-boil="${r.min}" data-who2="${esc(r.m.name)}"><span>🔌 ${esc(r.m.name)} – ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}</span></button>`).join('')}${
             // once for everyone, then all shower one after another (the thermostat may stop it short of everyone)
-            eve.rows.length > 1 && eve.minutes > 0 ? `<button type="button" data-sheet-boil="${eve.minutes}" data-who2="כולם"><span>🔌 לכולם ברצף – ${ltr(eve.minutes)} דק׳${eve.withHeater < eve.total ? ` (יספיק ל-${ltr(eve.withHeater)} מתוך ${ltr(eve.total)})` : ''}</span></button>` : ''}</div>
+            eve.rows.length > 1 && eve.minutes > 0 ? $t`<button type="button" data-sheet-boil="${eve.minutes}" data-who2="כולם"><span>🔌 לכולם ברצף – ${ltr(eve.minutes)} דק׳${eve.withHeater < eve.total ? $t` (יספיק ל-${ltr(eve.withHeater)} מתוך ${ltr(eve.total)})` : ''}</span></button>` : ''}</div>
             <p class="k">או לבחור זמן:</p>`
-            : eve.rows.length ? '<p class="advice ok">✅ הערב יספיק לכולם בלי דוד</p>' : ''}
-          <div class="boil-grid">${[10, 20, 30, 45, 60, 90].map(m => `<button type="button" data-sheet-boil="${m}">${ltr(m)} דק׳</button>`).join('')}
+            : eve.rows.length ? $t`<p class="advice ok">✅ הערב יספיק לכולם בלי דוד</p>` : ''}
+          <div class="boil-grid">${[10, 20, 30, 45, 60, 90].map(m => $t`<button type="button" data-sheet-boil="${m}">${ltr(m)} דק׳</button>`).join('')}
             <button type="button" class="wide" data-sheet-boil="open">עד שאכבה</button></div>
           <p class="note">⏰ בזמן שהדוד דולק תופיע ספירה לאחור, והאתר ישאיר את המסך דלוק – ובסוף יצפצף (כל עוד האתר פתוח; במצב שקט – בלי צליל). הדלקה מלפני כמה שעות? אפשר לרשום אותה בדיעבד בלשונית "יומן".</p>`;
     }
-    w.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${sheet.kind === 'log' ? 'רישום מקלחת' : 'הדוד החשמלי'}" tabindex="-1">
+    w.innerHTML = $t`<div class="sheet" role="dialog" aria-modal="true" aria-label="${sheet.kind === 'log' ? $t`רישום מקלחת` : $t`הדוד החשמלי`}" tabindex="-1">
       <div class="grab"></div><button type="button" class="sheet-close" data-sheet-close aria-label="סגירה">✕</button>${html}</div>`;
     w.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -1536,12 +1543,12 @@
       const away = new Set(fam.logs.filter(l => l.t <= at && at - l.t < 4 * HOUR).map(l => l.member));
       const p = plan(at, 'evening', [], away);
       const ok = p.rows.filter(r => r.st === 'ok').length;
-      left = `<p>מה נשאר עכשיו: ${p.total ? `יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? `יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : '<b>אין עוד מים חמים</b> בלי להדליק דוד'}.</p>`;
+      left = $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד מים חמים</b> בלי להדליק דוד`}.</p>`;
     }
-    return `<div class="done-ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    return $t`<div class="done-ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <div class="done-h"><h2>נרשם, תודה!</h2><p class="note">${esc(d.name)} · ${dayWord(d.t, now)} ${ltr(hhmm(d.t))} · ${OUT[d.outcome].t}</p></div>
       <div class="learned">
-        <b>💡 ${same ? 'זה תואם את מה שכבר למדנו' : 'למדתי משהו חדש'}</b>
+        <b>💡 ${same ? $t`זה תואם את מה שכבר למדנו` : $t`למדתי משהו חדש`}</b>
         ${same ? '' : `<p>${esc(d.lesson)}</p>`}
         <p class="note">לפי המודל היו בדוד כ-${ltr(Math.round(d.T0) + '°')} לפני המקלחת.</p>
         <div class="know-h">האתר מכיר אתכם<span>${d.k0 === d.k1 ? ltr(d.k1 + '%') : `${ltr(d.k0 + '%')} ← ${ltr(d.k1 + '%')}`}</span></div>
@@ -1558,7 +1565,7 @@
     let id = sheet.who;
     if (id === 'gen') { // the first shower without names: log it for "someone at home"
       id = 'gen' + uid();
-      pre.push({ op: 'member', m: { id, name: 'מישהו מהבית', liters: null, n: 0, skip: {} } });
+      pre.push({ op: 'member', m: { id, name: $t`מישהו מהבית`, liters: null, n: 0, skip: {} } });
       pre.forEach(applyOp);
       store.set('hwm.welcomeDone', true);
       welcome.open = false;
@@ -1602,7 +1609,7 @@
     } else if (d.sheetOut) {
       // learning from a year of showers can take a moment on a phone: show it's working first
       w.querySelectorAll('[data-sheet-out]').forEach(x => { x.disabled = true; });
-      b.lastChild.textContent = ' שומר ולומד…';
+      b.lastChild.textContent = $t` שומר ולומד…`;
       setTimeout(() => logShower(d.sheetOut), 30);
     }
     else if (d.sheetBoil) {
@@ -1626,7 +1633,7 @@
       renderSection();
     } catch (err) {
       console.error(err);
-      $('family').innerHTML = `<p class="card fam err">שגיאה בהצגת מצב הדוד: ${esc(err.message)}</p>`;
+      $('family').innerHTML = $t`<p class="card fam err">שגיאה בהצגת מצב הדוד: ${esc(err.message)}</p>`;
     }
   }
 
@@ -1641,7 +1648,7 @@
     const nowRun = run(now), cur = nowRun.T, curS = nowRun.S;
     const morning = nextAt(slotTime('morning'), now);
     const evening = nextAt(slotTime('evening'), now);
-    const slots = [['עכשיו', now, 'now'], ['בוקר', morning, 'morning'], ['ערב', evening, 'evening']]
+    const slots = [[$t`עכשיו`, now, 'now'], [$t`בוקר`, morning, 'morning'], [$t`ערב`, evening, 'evening']]
       .filter(s => s[1] <= wx.hours[wx.hours.length - 1].end)
       .sort((a, b) => a[1] - b[1]);
     // one journal for showers and boiler runs, newest first (5 visible, the rest by scrolling)
@@ -1655,13 +1662,13 @@
     renderTips(now);
 
     // the tank over the day goes with the other charts, under "details"
-    $('tankSlot').innerHTML = `<section class="card fam" id="tankCard">
+    $('tankSlot').innerHTML = $t`<section class="card fam" id="tankCard">
       <h2>🚿 הדוד לאורך היום</h2>
       <div class="tank-now">
         <div><div class="k">טמפ׳ משוערת עכשיו</div><div class="big">${ltr('~' + fmt(cur) + '°C')}</div></div>
         <div class="note drop">כל מקלחת של ${ltr(cfg.perPerson)} ליטר מכניסה לדוד מים קרים ומורידה אותו בכ-${ltr(fmt(cfg.perPerson * perLiter(), 1) + '°')} · מקלחת ב-${ltr(tsh() + '°')}, מים מהברז ${ltr(tin() + '°')}</div>
       </div>
-      ${sunToday && sunToday.total >= 0.5 ? `<p class="note">☀️ השמש מוסיפה לדוד היום כ-${ltr('+' + Math.round(sunToday.total) + '°')}</p>` : ''}
+      ${sunToday && sunToday.total >= 0.5 ? $t`<p class="note">☀️ השמש מוסיפה לדוד היום כ-${ltr('+' + Math.round(sunToday.total) + '°')}</p>` : ''}
       <div class="chart" id="tankChart"></div>
       <div class="legend">
         <span><i style="background:var(--hot)"></i>טמפ׳ הדוד (תחזית בקו מקווקו)</span>
@@ -1669,35 +1676,35 @@
         <span>● מקלחת שנרשמה</span>
         <span><i style="background:var(--mid);opacity:.25"></i>דוד חשמלי דלוק</span>
       </div>
-      ${fam.members.some(m => !isGeneric(m)) ? '' : '<p class="note">הוסיפו בני משפחה (בלשונית "משפחה") כדי לראות מי יכול להתקלח בכל זמן.</p>'}
+      ${fam.members.some(m => !isGeneric(m)) ? '' : $t`<p class="note">הוסיפו בני משפחה (בלשונית "משפחה") כדי לראות מי יכול להתקלח בכל זמן.</p>`}
       <div class="slots">${slots.map(s => slotCard(s[0], s[1], s[2], now)).join('')}</div>
       <p class="note">הסדר ברשימה הוא סדר המקלחות. ההערכה כוללת רק הדלקות דוד שנרשמו.</p>
     </section>`;
 
-    root.innerHTML = `
+    root.innerHTML = $t`
     <section class="card fam" id="logCard" data-pane="log">
       <h2>📒 היומן – מקלחות והדלקות דוד${journal.length ? ` (${ltr(journal.length)})` : ''}</h2>
-      ${sync.conf ? `<div class="note sync-status">${syncStatusText()}</div>` : '<button type="button" id="openShare" class="linkish">🔗 לשתף את היומן עם כל המשפחה</button>'}
-      ${journal.length ? `<div class="log-scroll" id="journal"><table class="logs"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>
-        ${journal.map(({ t, l, b }) => `<tr class="${b ? 'boil-row' : ''}"><td>${dayWord(t, now)} ${ltr(hhmm(t))}</td>${l ? `
+      ${sync.conf ? `<div class="note sync-status">${syncStatusText()}</div>` : $t`<button type="button" id="openShare" class="linkish">🔗 לשתף את היומן עם כל המשפחה</button>`}
+      ${journal.length ? $t`<div class="log-scroll" id="journal"><table class="logs"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>
+        ${journal.map(({ t, l, b }) => `<tr class="${b ? 'boil-row' : ''}"><td>${dayWord(t, now)} ${ltr(hhmm(t))}</td>${l ? $t`
           <td>${esc(member(l.member)?.name ?? '?')}${l.boiler ? ' 🔌' : ''}</td>
           <td style="color:${OUT[l.outcome].c}">${OUT[l.outcome].i} ${OUT[l.outcome].t}</td>
-          <td><button type="button" class="x" data-del-log="${l.id}" aria-label="מחיקה">✕</button></td>` : `
+          <td><button type="button" class="x" data-del-log="${l.id}" aria-label="מחיקה">✕</button></td>` : $t`
           <td>🔌 דוד חשמלי</td>
-          <td>${ltr(mins(b))} דק׳${b.min == null ? (b === active ? ' (דלוק)' : ' (לא נרשם כיבוי)') : b === active ? ' (דלוק)' : ''}</td>
+          <td>${ltr(mins(b))} דק׳${b.min == null ? (b === active ? $t` (דלוק)` : $t` (לא נרשם כיבוי)`) : b === active ? $t` (דלוק)` : ''}</td>
           <td><button type="button" class="x" data-del-boil="${b.id}" aria-label="מחיקה">✕</button></td>`}</tr>`).join('')}
-      </tbody></table></div>` : '<p class="note">עוד לא נרשמו מקלחות. אחרי מקלחת לוחצים על "התקלחתי" בתחתית המסך.</p>'}
+      </tbody></table></div>` : $t`<p class="note">עוד לא נרשמו מקלחות. אחרי מקלחת לוחצים על "התקלחתי" בתחתית המסך.</p>`}
     </section>
 
     <section class="card fam" id="boilerCard" data-pane="log">
       <h2>🔌 הדוד החשמלי</h2>
-      ${active ? `
+      ${active ? $t`
         <p class="boiler-on">🔥 הדוד דלוק מאז ${ltr(hhmm(active.t))} ·
-          ${active.min != null ? `ייכבה בערך ב-${ltr(hhmm(active.t + active.min * 60000))}` : `${ltr(mins(active))} דק׳ עד עכשיו`}</p>
-        <button type="button" id="boilerOff" class="primary">כיביתי את הדוד</button>` : `
+          ${active.min != null ? $t`ייכבה בערך ב-${ltr(hhmm(active.t + active.min * 60000))}` : $t`${ltr(mins(active))} דק׳ עד עכשיו`}</p>
+        <button type="button" id="boilerOff" class="primary">כיביתי את הדוד</button>` : $t`
         <div class="note">הדלקתם את הדוד עכשיו? לכמה זמן:</div>
         <div class="out-btns">
-          ${[10, 20, 30, 45, 60, 90].map(m => `<button type="button" data-boil="${m}">${ltr(m)} דק׳</button>`).join('')}
+          ${[10, 20, 30, 45, 60, 90].map(m => $t`<button type="button" data-boil="${m}">${ltr(m)} דק׳</button>`).join('')}
           <button type="button" data-boil="open">עד שאכבה</button>
         </div>`}
       <details class="adv">
@@ -1714,11 +1721,11 @@
     <details class="card fam" id="famBox" data-pane="family" ${fam.members.length ? '' : 'open'}>
       <summary>👨‍👩‍👧 בני המשפחה</summary>
       <p class="note">לא צריך לדעת כלום על הדוד. אחרי כל מקלחת רושמים אם היו מים חמים עד הסוף, והאתר לומד כמה כל אחד צורך ביחס לדוד שלכם – לפי מי התקלח לפניו ולפי השמש באותו יום. עד שיש מספיק מקלחות משתמשים בהערכה זהירה של ${Math.round(cfg.perPerson * NEW_PERSON)} ליטר.</p>
-      ${(() => { const acc = accuracy(); return acc ? `<p class="acc">🎯 המודל צודק ב-${ltr(acc.pct + '%')} מ-${ltr(acc.n)} המקלחות של החודש האחרון</p>` : ''; })()}
-      ${fam.members.length ? `<table class="members"><thead><tr><th>שם</th><th>מדוד חם למקלחת</th><th>בוקר</th><th>ערב</th><th></th><th></th></tr></thead><tbody>
-        ${fam.members.map((m, i) => `<tr data-id="${m.id}">
+      ${(() => { const acc = accuracy(); return acc ? $t`<p class="acc">🎯 המודל צודק ב-${ltr(acc.pct + '%')} מ-${ltr(acc.n)} המקלחות של החודש האחרון</p>` : ''; })()}
+      ${fam.members.length ? $t`<table class="members"><thead><tr><th>שם</th><th>מדוד חם למקלחת</th><th>בוקר</th><th>ערב</th><th></th><th></th></tr></thead><tbody>
+        ${fam.members.map((m, i) => $t`<tr data-id="${m.id}">
           <td><input class="m-name" value="${esc(m.name)}" aria-label="שם"></td>
-          <td>${ltr('~' + share(m) + '%')}<div class="note">${m.n ? `נלמד מ-${ltr(m.n)}` : 'עדיין הערכה'}${isElastic(m) ? '<br>⏳ מתקלח/ת עד שהמים החמים נגמרים – ההמלצות לפי מקלחת רגילה' : ''}</div></td>
+          <td>${ltr('~' + share(m) + '%')}<div class="note">${m.n ? $t`נלמד מ-${ltr(m.n)}` : $t`עדיין הערכה`}${isElastic(m) ? $t`<br>⏳ מתקלח/ת עד שהמים החמים נגמרים – ההמלצות לפי מקלחת רגילה` : ''}</div></td>
           <td><input class="m-slot" data-slot="morning" type="checkbox" ${m.skip?.morning ? '' : 'checked'} aria-label="מתקלח בבוקר"></td>
           <td><input class="m-slot" data-slot="evening" type="checkbox" ${m.skip?.evening ? '' : 'checked'} aria-label="מתקלח בערב"></td>
           <td><button type="button" class="x" data-up="${i}" ${i ? '' : 'disabled'} aria-label="הזזה למעלה">▲</button></td>
@@ -1729,7 +1736,7 @@
 
     <details class="card fam" id="shareBox" data-pane="family">
       <summary>🔗 שיתוף עם המשפחה</summary>
-      ${sync.conf ? `
+      ${sync.conf ? $t`
         <p class="sync-status">${syncStatusText()}</p>
         <p class="note">כל מי שפותח את קישור ההצטרפות בטלפון שלו רואה ורושם לאותו יומן משותף.</p>
         <div class="add-row">
@@ -1737,10 +1744,10 @@
           <button type="button" id="syncBtn">🔄 סנכרון עכשיו</button>
           <button type="button" id="disconnect">ניתוק המכשיר הזה</button>
         </div>
-        <div id="shareMsg" class="note"></div>` : `
+        <div id="shareMsg" class="note"></div>` : $t`
         <p class="note">כדי שכל בני המשפחה ירשמו לאותו יומן מהטלפונים שלהם.
           <b>קיבלתם קישור הצטרפות?</b> פשוט פתחו אותו – זה הכל.</p>
-        ${HOSTED_URL ? `
+        ${HOSTED_URL ? $t`
         <p>אחד מבני המשפחה יוצר יומן, ושולח לשאר את קישור ההצטרפות:</p>
         <div class="add-row">
           <input id="famName" placeholder="שם המשפחה (לא חובה)">
@@ -1749,7 +1756,7 @@
         <p class="note">היומן נשמר בשרת של מפעיל האתר, וגישה אליו רק עם קישור ההצטרפות.</p>` : ''}
         ${sync.err ? `<p class="err">${esc(sync.err)}</p>` : ''}
         <details class="adv" ${HOSTED_URL ? '' : 'open'}>
-          <summary>${HOSTED_URL ? 'מתקדם: ' : ''}שרת משלכם (גיליון Google בבעלותכם)</summary>
+          <summary>${HOSTED_URL ? $t`מתקדם: ` : ''}שרת משלכם (גיליון Google בבעלותכם)</summary>
           <p class="note">הקמה חד-פעמית של כ-5 דקות:
             <a href="https://github.com/bambiker/solarwatermeter/blob/main/apps-script/README.md" target="_blank" rel="noopener">הוראות הקמה</a>.</p>
           <div class="grid-inputs">
@@ -1761,17 +1768,18 @@
     </details>
 
     <details class="card fam" id="cfgBox" data-pane="settings">
-      <summary>${sync.conf ? '⚙️ הגדרות המשפחה והדוד' : '⚙️ הגדרות הדוד'}</summary>
-      ${sync.conf ? '<div class="home-loc"><div class="k">📍 מיקום הבית – משותף לכל המשפחה</div><div id="locSlot"></div></div>' : ''}
+      <summary>${sync.conf ? $t`⚙️ הגדרות המשפחה והדוד` : $t`⚙️ הגדרות הדוד`}</summary>
+      ${sync.conf ? $t`<div class="home-loc"><div class="k">📍 מיקום הבית – משותף לכל המשפחה</div><div id="locSlot"></div></div>` : ''}
       <div class="grid-inputs">
         <label class="chk"><input data-cfg="autoTimes" type="checkbox" ${cfg.autoTimes !== false ? 'checked' : ''}> ללמוד לבד מתי מתקלחים (לפי המקלחות שנרשמו)</label>
         ${['morning', 'evening'].map(slot => {
           const auto = cfg.autoTimes !== false, got = auto && learnedTime(slot);
-          return `<label>שעת מקלחות ${slot === 'morning' ? 'בוקר' : 'ערב'}<input data-cfg="${slot}" type="time" value="${got || cfg[slot]}" ${got ? 'disabled' : ''}>
-            <span class="note">${got ? 'נלמד מהמקלחות שנרשמו' : auto ? 'עוד אין מספיק מקלחות ללמוד – בינתיים לפי השעה כאן' : ''}</span></label>`;
+          return $t`<label>שעת מקלחות ${slot === 'morning' ? $t`בוקר` : $t`ערב`}<input data-cfg="${slot}" type="time" value="${got || cfg[slot]}" ${got ? 'disabled' : ''}>
+            <span class="note">${got ? $t`נלמד מהמקלחות שנרשמו` : auto ? $t`עוד אין מספיק מקלחות ללמוד – בינתיים לפי השעה כאן` : ''}</span></label>`;
         }).join('')}
-        <label>מחיר חשמל (₪ לקוט״ש, כולל מע״מ)<input data-cfg="kwhPrice" type="number" min="0.1" max="5" step="0.01" value="${cfg.kwhPrice}"></label>
-        <label>מאיץ חימום (הדוד החשמלי מחמם רק את החלק העליון)<select data-cfg="accel">${[['auto', 'לא יודע – האתר יזהה לבד'], ['yes', 'יש'], ['no', 'אין']]
+        <label>מטבע<select data-cfg="currency">${(window.HWM_CURRENCIES || ['ILS']).map(c => `<option value="${c}"${c === cfg.currency ? ' selected' : ''}>${c} ${window.HWM_CURSYM ? HWM_CURSYM(c) : ''}</option>`).join('')}</select></label>
+        <label>מחיר חשמל (${curSym()} לקוט״ש, כולל מע״מ)<input data-cfg="kwhPrice" type="number" min="0.01" max="50" step="0.01" value="${cfg.kwhPrice}"></label>
+        <label>מאיץ חימום (הדוד החשמלי מחמם רק את החלק העליון)<select data-cfg="accel">${[['auto', $t`לא יודע – האתר יזהה לבד`], ['yes', $t`יש`], ['no', $t`אין`]]
           .map(([v, t]) => `<option value="${v}" ${(cfg.accel === true ? 'yes' : cfg.accel === false ? 'no' : 'auto') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
       </div>
       <details class="adv">
@@ -1792,7 +1800,7 @@
         <label>נפח הדוד (ליטר)<input data-cfg="liters" type="number" min="30" step="10" value="${cfg.liters}"></label>
         <label>שטח קולטים (מ״ר)<input data-cfg="area" type="number" min="0.5" step="0.1" value="${cfg.area}"></label>
         <label>זווית הקולטים (מעלות מהאופק)<input data-cfg="tilt" type="number" min="0" max="90" step="5" value="${cfg.tilt}"></label>
-        <label>כיוון הקולטים<select data-cfg="azimuth">${[[0, 'דרום'], [-45, 'דרום-מזרח'], [45, 'דרום-מערב'], [-90, 'מזרח'], [90, 'מערב']]
+        <label>כיוון הקולטים<select data-cfg="azimuth">${[[0, $t`דרום`], [-45, $t`דרום-מזרח`], [45, $t`דרום-מערב`], [-90, $t`מזרח`], [90, $t`מערב`]]
           .map(([v, t]) => `<option value="${v}" ${+cfg.azimuth === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
         <label>קצב חימום מהשמש (נלמד)<input data-cfg="eff" type="number" min="0.2" max="1" step="0.01" value="${cfg.eff}"></label>
         <label>הפסדי חום של הקולט (W/m²·°C)<input data-cfg="ul" type="number" min="0" max="20" step="0.5" value="${cfg.ul}"></label>
@@ -1811,7 +1819,7 @@
         <label class="file-btn">⬆️ ייבוא נתונים<input id="importFile" type="file" accept="application/json" hidden></label>
         <button type="button" id="resetLearn">↺ איפוס הלמידה</button>
       </div>
-      <p class="note">${sync.conf ? 'ההגדרות ומיקום הבית משותפים לכל המשפחה.' : 'בלי שיתוף, הנתונים נשמרים רק בדפדפן הזה.'}</p>
+      <p class="note">${sync.conf ? $t`ההגדרות ומיקום הבית משותפים לכל המשפחה.` : $t`בלי שיתוף, הנתונים נשמרים רק בדפדפן הזה.`}</p>
     </details>
     <div class="card contact-card" data-pane="settings">
       <b>✉️ צרו קשר</b>
@@ -1831,18 +1839,18 @@
   }
 
   function accelNote() {
-    const share = `מחמם בערך את ה-${ltr(Math.round(accF() * 100) + '%')} העליונים של הדוד`;
-    if (cfg.accel === true) return `🔥 מאיץ חימום: סימנתם שיש – ${share} (נלמד מהמקלחות שאחרי הדלקות ארוכות).`;
-    if (cfg.accel === false) return '🔥 מאיץ חימום: סימנתם שאין.';
-    if (cfg.accelFound === true) return `🔍 האתר זיהה שכנראה יש בדוד <b>מאיץ חימום</b> – ${share}. <a href="faq.html#accelerator">מה זה?</a>`;
-    if (cfg.accelFound === false) return `🔍 אין סימנים למאיץ חימום בדוד (נבדק לפי ${ltr(cfg.accelEvidence)} ערבים עם הדלקה ארוכה). <a href="faq.html#accelerator">מה זה?</a>`;
-    return `🔍 האתר יבדוק לבד אם יש בדוד מאיץ חימום. לשם כך הוא צריך ${ltr(ACCEL_RUNS)} ערבים שבהם הדוד הודלק לפחות חצי שעה ואחר כך התקלחו שניים או יותר (עד עכשיו: ${ltr(Math.min(ACCEL_RUNS, accelEvidence(Date.now())))}). <a href="faq.html#accelerator">מה זה?</a>`;
+    const share = $t`מחמם בערך את ה-${ltr(Math.round(accF() * 100) + '%')} העליונים של הדוד`;
+    if (cfg.accel === true) return $t`🔥 מאיץ חימום: סימנתם שיש – ${share} (נלמד מהמקלחות שאחרי הדלקות ארוכות).`;
+    if (cfg.accel === false) return $t`🔥 מאיץ חימום: סימנתם שאין.`;
+    if (cfg.accelFound === true) return $t`🔍 האתר זיהה שכנראה יש בדוד <b>מאיץ חימום</b> – ${share}. <a href="faq.html#accelerator">מה זה?</a>`;
+    if (cfg.accelFound === false) return $t`🔍 אין סימנים למאיץ חימום בדוד (נבדק לפי ${ltr(cfg.accelEvidence)} ערבים עם הדלקה ארוכה). <a href="faq.html#accelerator">מה זה?</a>`;
+    return $t`🔍 האתר יבדוק לבד אם יש בדוד מאיץ חימום. לשם כך הוא צריך ${ltr(ACCEL_RUNS)} ערבים שבהם הדוד הודלק לפחות חצי שעה ואחר כך התקלחו שניים או יותר (עד עכשיו: ${ltr(Math.min(ACCEL_RUNS, accelEvidence(Date.now())))}). <a href="faq.html#accelerator">מה זה?</a>`;
   }
 
   function bgNote() {
-    if (learnableLogs().length < BG_MIN_LOGS) return `🚰 מים חמים מחוץ למקלחות (כלים, ידיים, אורחים): האתר ילמד כמה הולך כך אחרי ${ltr(BG_MIN_LOGS)} מקלחות רשומות.`;
-    if (cfg.bg < 5) return '🚰 מים חמים מחוץ למקלחות (כלים, ידיים, אורחים): כמעט אין. מקלחת שלא נרשמה לא מקלקלת – התחזית ממילא מניחה שכל בני הבית מתקלחים.';
-    return `🚰 מים חמים מחוץ למקלחות שנרשמו (כלים, ידיים, אורחים): כ-${ltr(cfg.bg + ' ליטר')} ביום, בערך ${ltr(Math.round(cfg.bg / Math.max(1, cfg.perPerson) * 10) / 10)} מקלחות. האתר מוריד אותם מהדוד בין <span dir="ltr">17:00</span> ל-<span dir="ltr">24:00</span>. `;
+    if (learnableLogs().length < BG_MIN_LOGS) return $t`🚰 מים חמים מחוץ למקלחות (כלים, ידיים, אורחים): האתר ילמד כמה הולך כך אחרי ${ltr(BG_MIN_LOGS)} מקלחות רשומות.`;
+    if (cfg.bg < 5) return $t`🚰 מים חמים מחוץ למקלחות (כלים, ידיים, אורחים): כמעט אין. מקלחת שלא נרשמה לא מקלקלת – התחזית ממילא מניחה שכל בני הבית מתקלחים.`;
+    return $t`🚰 מים חמים מחוץ למקלחות שנרשמו (כלים, ידיים, אורחים): כ-${ltr(cfg.bg + $t` ליטר`)} ביום, בערך ${ltr(Math.round(cfg.bg / Math.max(1, cfg.perPerson) * 10) / 10)} מקלחות. האתר מוריד אותם מהדוד בין <span dir="ltr">17:00</span> ל-<span dir="ltr">24:00</span>. `;
   }
 
   // What the learning found, month by month (100% = an average tank)
@@ -1852,18 +1860,18 @@
     const heat = cfg.heatMonths && cfg.heatMonths.length ? cfg.heatMonths : [cfg.heaterEff];
     const cool = cfg.tauMonths && cfg.tauMonths.length ? cfg.tauMonths : [cfg.tau];
     const elec = fam.boilers.length > 0;
-    const hours = (tau) => ltr(Math.round(tau * Math.LN2) + ' ש׳');
+    const hours = (tau) => ltr(Math.round(tau * Math.LN2) + $t` ש׳`);
     const day = (t) => localStr(t).slice(5, 10).split('-').reverse().join('.');
     const bar = (r) => `<span class="mbar"><i style="width:${Math.min(100, r * 50).toFixed(0)}%"></i></span> ${ltr(Math.round(r * 100) + '%')}`;
-    const rows = eff.map((e, b) => `<tr><td>${b ? `${ltr(day(at - (b + 1) * BLOCK))}–${ltr(day(at - b * BLOCK))}` : '30 הימים האחרונים'}</td>
+    const rows = eff.map((e, b) => `<tr><td>${b ? `${ltr(day(at - (b + 1) * BLOCK))}–${ltr(day(at - b * BLOCK))}` : $t`30 הימים האחרונים`}</td>
       <td>${bar(e / DEFAULTS.eff)}</td>${elec ? `<td>${bar((heat[b] ?? heat[heat.length - 1]) / DEFAULTS.heaterEff)}</td>` : ''}<td>${hours(cool[b] ?? cool[cool.length - 1])}</td></tr>`).join('');
-    return `<div class="learned-box">
+    return $t`<div class="learned-box">
       <h3>🧠 מה האתר למד על הדוד</h3>
       <p class="note">כמה מהר הדוד שלכם מתחמם בכל חודש, ביחס לדוד ממוצע (<span dir="ltr">100%</span>). ירידה יכולה לרמז על קולטים מאובקים או אבנית בגוף החימום; עלייה – למשל אחרי גשם שניקה את הקולטים. כשבחודש האחרון החימום יורד בחמישית (20%) או יותר לעומת החודשים הקודמים, מופיעה התראה בלשונית "היום". <a href="faq.html#faults">איך זה עובד?</a></p>
-      <table class="months"><thead><tr><th>תקופה</th><th>מהשמש</th>${elec ? '<th>מהדוד החשמלי</th>' : ''}<th>שומר חום</th></tr></thead><tbody>${rows}</tbody></table>
+      <table class="months"><thead><tr><th>תקופה</th><th>מהשמש</th>${elec ? $t`<th>מהדוד החשמלי</th>` : ''}<th>שומר חום</th></tr></thead><tbody>${rows}</tbody></table>
       <p class="note">${accelNote()}</p>
       <p class="note">${bgNote()}</p>
-      <p class="note">"שומר חום": אחרי כמה שעות נשאר בדוד חצי מהחום שמעל טמפ׳ האוויר – בחורף, על גג קר ובמקום עם רוח, זה פחות. כמה כל אחד צורך – בלשונית "משפחה".${cfg.effMonths ? '' : ' (הפירוט לפי חודשים יופיע אחרי הלמידה הבאה.)'}</p>
+      <p class="note">"שומר חום": אחרי כמה שעות נשאר בדוד חצי מהחום שמעל טמפ׳ האוויר – בחורף, על גג קר ובמקום עם רוח, זה פחות. כמה כל אחד צורך – בלשונית "משפחה".${cfg.effMonths ? '' : $t` (הפירוט לפי חודשים יופיע אחרי הלמידה הבאה.)`}</p>
     </div>`;
   }
 
@@ -1890,7 +1898,7 @@
     const path = arr => arr.map((p, i) => (i ? 'L' : 'M') + x(p.t).toFixed(1) + ',' + y(p.T).toFixed(1)).join('');
     const past = pts.filter(p => p.t <= now), fut = pts.filter(p => p.t >= now);
     const nowPt = { t: now, T: run(now).T };
-    let s = `<svg viewBox="0 0 ${W} ${H}" direction="ltr" role="img" aria-label="טמפרטורת הדוד המשוערת">`;
+    let s = $t`<svg viewBox="0 0 ${W} ${H}" direction="ltr" role="img" aria-label="טמפרטורת הדוד המשוערת">`;
     for (let v = yMin; v <= yMax; v += 10) {
       s += `<line x1="${padL}" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>`;
       s += `<text x="${padL - 4}" y="${y(v) + 4}" font-size="10" text-anchor="end" fill="var(--ink-3)">${v}°</text>`;
@@ -1907,7 +1915,7 @@
       if (hhmm(t) === '00:00') s += `<line x1="${x(t)}" x2="${x(t)}" y1="${padT}" y2="${H - padB}" stroke="var(--line)"/>`;
     }
     s += `<line x1="${x(now)}" x2="${x(now)}" y1="${padT}" y2="${H - padB}" stroke="var(--ink-3)" stroke-width="1"/>`;
-    s += `<text x="${x(now)}" y="${padT + 8}" font-size="10" text-anchor="middle" fill="var(--ink-2)">עכשיו</text>`;
+    s += $t`<text x="${x(now)}" y="${padT + 8}" font-size="10" text-anchor="middle" fill="var(--ink-2)">עכשיו</text>`;
     s += `<path d="${path([...past, nowPt])}" fill="none" stroke="var(--hot)" stroke-width="2" stroke-linejoin="round"/>`;
     s += `<path d="${path([nowPt, ...fut])}" fill="none" stroke="var(--hot)" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>`;
     pts.filter(p => p.log).forEach(p => {
@@ -1926,8 +1934,8 @@
       pts.forEach(q => { if (Math.abs(q.t - t) < Math.abs(best.t - t)) best = q; });
       cross.setAttribute('x1', x(best.t)); cross.setAttribute('x2', x(best.t)); cross.setAttribute('visibility', 'visible');
       const lg = (best.log ? `<br>${esc(member(best.log.member)?.name ?? '?')}: ${OUT[best.log.outcome].t}` : '') +
-        (overlap(spans, best.t, best.t + 1) ? '<br>🔌 דוד חשמלי דלוק' : '');
-      tip.innerHTML = `<b>${dayWord(best.t, now)} ${ltr(hhmm(best.t))}</b>${best.t > now ? ' (תחזית)' : ''}<br>${ltr('~' + fmt(best.T) + '°C')}${lg}`;
+        (overlap(spans, best.t, best.t + 1) ? $t`<br>🔌 דוד חשמלי דלוק` : '');
+      tip.innerHTML = `<b>${dayWord(best.t, now)} ${ltr(hhmm(best.t))}</b>${best.t > now ? $t` (תחזית)` : ''}<br>${ltr('~' + fmt(best.T) + '°C')}${lg}`;
       tip.style.display = 'block';
       const box = host.getBoundingClientRect();
       let left = ev.clientX - box.left + 12;
@@ -1947,12 +1955,12 @@
   function armed(b, warning) {
     if (b.classList.contains('arm')) return true;
     b.classList.add('arm');
-    b.textContent = 'מחיקה?';
-    b.setAttribute('aria-label', 'לחיצה נוספת תמחק');
+    b.textContent = $t`מחיקה?`;
+    b.setAttribute('aria-label', $t`לחיצה נוספת תמחק`);
     showToast('⚠️ ' + warning, null, ARM_MS);
     setTimeout(() => {
       if (!b.isConnected || !b.classList.contains('arm')) return;
-      b.classList.remove('arm'); b.textContent = '✕'; b.setAttribute('aria-label', 'מחיקה');
+      b.classList.remove('arm'); b.textContent = '✕'; b.setAttribute('aria-label', $t`מחיקה`);
     }, ARM_MS);
     return false;
   }
@@ -1971,7 +1979,7 @@
       armAlarm(b, forName);
       // on an iPhone a calendar alert can also ring when it's locked (Android's Chrome won't let a page set the
       // clock's timer); everywhere, the countdown keeps the screen on so the page's own beep sounds
-      if (IOS) showToast(`🔌 נרשם: הדוד דלוק ל-${min} דק׳${forName ? ` (ל${forName})` : ''}`, () => calendarReminder(b, forName), 20000, '⏰ תזכורת ביומן');
+      if (IOS) showToast($t`🔌 נרשם: הדוד דלוק ל-${min} דק׳${forName ? $t` (ל${forName})` : ''}`, () => calendarReminder(b, forName), 20000, $t`⏰ תזכורת ביומן`);
     }
     return true;
   }
@@ -1984,9 +1992,9 @@
     const text = (s) => s.replace(/[\\,;]/g, (c) => '\\' + c);
     const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//solarwatermeter//HE', 'BEGIN:VEVENT',
       'UID:' + b.id + '@solarwatermeter', 'DTSTAMP:' + at(Date.now()), 'DTSTART:' + at(end), 'DTEND:' + at(end + 5 * 60000),
-      'SUMMARY:' + text('🔌 לכבות את הדוד'),
-      'DESCRIPTION:' + text(`עברו ${b.min} הדקות${forName ? ` – ${forName} יכול/ה להתקלח` : ''}. אם לדוד יש שעון שמכבה אותו לבד, אפשר להתעלם. (מד דוד שמש)`),
-      'BEGIN:VALARM', 'TRIGGER:PT0S', 'ACTION:DISPLAY', 'DESCRIPTION:' + text('🔌 לכבות את הדוד'), 'END:VALARM',
+      'SUMMARY:' + text($t`🔌 לכבות את הדוד`),
+      'DESCRIPTION:' + text($t`עברו ${b.min} הדקות${forName ? $t` – ${forName} יכול/ה להתקלח` : ''}. אם לדוד יש שעון שמכבה אותו לבד, אפשר להתעלם. (מד דוד שמש)`),
+      'BEGIN:VALARM', 'TRIGGER:PT0S', 'ACTION:DISPLAY', 'DESCRIPTION:' + text($t`🔌 לכבות את הדוד`), 'END:VALARM',
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
   }
@@ -2057,9 +2065,9 @@
     }
     const draw = () => {
       const left = Math.max(0, a.end - Date.now()), mm = Math.floor(left / 60000), ss = Math.floor(left % 60000 / 1000);
-      el.firstChild.innerHTML = `⏰ <b dir="ltr">${mm}:${String(ss).padStart(2, '0')}</b> עד סוף הדוד${a.name ? ` (ל${esc(a.name)})` : ''}`;
+      el.firstChild.innerHTML = $t`⏰ <b dir="ltr">${mm}:${String(ss).padStart(2, '0')}</b> עד סוף הדוד${a.name ? $t` (ל${esc(a.name)})` : ''}`;
       const btn = el.querySelector('[data-awake]');
-      if (btn) btn.textContent = keepAwake() ? '📱 המסך יישאר דלוק עד הצפצוף · לא צריך' : '📱 להשאיר את המסך דלוק';
+      if (btn) btn.textContent = keepAwake() ? $t`📱 המסך יישאר דלוק עד הצפצוף · לא צריך` : $t`📱 להשאיר את המסך דלוק`;
     };
     draw();
     holdScreen(keepAwake());
@@ -2074,14 +2082,14 @@
   function ring(a, now) {
     const late = now - a.end > 2 * 60000; // the page was closed or asleep when it was due
     if (!late) { beep(); try { navigator.vibrate && navigator.vibrate([300, 150, 300, 150, 300]); } catch {} }
-    const what = `${a.min} הדקות של הדוד${a.name ? ` (ל${a.name})` : ''}`;
-    showToast(`⏰ ${late ? `${what} נגמרו ב-${wx ? hhmm(a.end) : ''}` : `עברו ${what}`} – זה הזמן לכבות אותו, אם הוא לא כבה לבד.`, null, 60000);
+    const what = $t`${a.min} הדקות של הדוד${a.name ? $t` (ל${a.name})` : ''}`;
+    showToast($t`⏰ ${late ? $t`${what} נגמרו ב-${wx ? hhmm(a.end) : ''}` : $t`עברו ${what}`} – זה הזמן לכבות אותו, אם הוא לא כבה לבד.`, null, 60000);
   }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') scheduleAlarms(); }); // also takes the screen lock back
   // any tap makes the sound ready, so a run started before a reload can still beep
   document.addEventListener('pointerdown', () => { if (!audio && store.get(ALARMS, []).length) unlockAudio(); }, { passive: true });
 
-  function showToast(text, action, ms, label = 'ביטול') {
+  function showToast(text, action, ms, label = $t`ביטול`) {
     if (!toast) {
       toast = document.createElement('div');
       toast.className = 'toast';
@@ -2107,14 +2115,14 @@
       commit([{ op: 'member', m: { id: uid(), name, liters: null, n: 0, skip: {} } }]);
       $('newName').focus();
     } else if (b.dataset.delLog) {
-      if (!armed(b, 'מוחקים רק רישום שגוי. אם המקלחת באמת הייתה – מחיקה שלה תפגע בלמידה של הדוד והמשפחה. כדי למחוק, לוחצים שוב על "מחיקה?".')) return;
+      if (!armed(b, $t`מוחקים רק רישום שגוי. אם המקלחת באמת הייתה – מחיקה שלה תפגע בלמידה של הדוד והמשפחה. כדי למחוק, לוחצים שוב על "מחיקה?".`)) return;
       const l = fam.logs.find(x => x.id === b.dataset.delLog);
       fam.logs = fam.logs.filter(x => x !== l);
       commit([{ op: 'delLog', id: l.id }, ...fit()]);
-      undoable(`המקלחת של ${member(l.member)?.name ?? '?'} נמחקה מהיומן`, () => { fam.logs.push(l); commit([{ op: 'log', l }, ...fit()]); });
+      undoable($t`המקלחת של ${member(l.member)?.name ?? '?'} נמחקה מהיומן`, () => { fam.logs.push(l); commit([{ op: 'log', l }, ...fit()]); });
     } else if (b.dataset.delM) {
       const m = member(b.dataset.delM);
-      if (!confirm(`למחוק את ${m.name}?`)) return;
+      if (!confirm($t`למחוק את ${m.name}?`)) return;
       commit([{ op: 'delMember', id: m.id }]);
     } else if (b.dataset.up) {
       const i = +b.dataset.up;
@@ -2129,10 +2137,10 @@
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     } else if (b.id === 'resetLearn') {
-      if (!confirm('לאפס את מה שנלמד (ליטרים לכל אחד וכיול הדוד)? יומן המקלחות יישמר.')) return;
+      if (!confirm($t`לאפס את מה שנלמד (ליטרים לכל אחד וכיול הדוד)? יומן המקלחות יישמר.`)) return;
       commit([...fam.members.map(m => ({ op: 'member', m: { id: m.id, liters: null, n: 0 } })), { op: 'cfg', cfg: { eff: DEFAULTS.eff, heaterEff: DEFAULTS.heaterEff, tau: DEFAULTS.tau, effMonths: null, heatMonths: null, tauMonths: null, driftAt: null, bg: 0 } }]);
     } else if (b.id === 'connectBtn') {
-      b.disabled = true; b.textContent = 'מתחבר…';
+      b.disabled = true; b.textContent = $t`מתחבר…`;
       connect($('syncUrl').value, $('syncKey').value);
     } else if (b.dataset.boil) {
       startBoiler(b.dataset.boil === 'open' ? null : +b.dataset.boil);
@@ -2144,31 +2152,31 @@
       if (!v || !(min > 0)) return;
       commit([{ op: 'boiler', b: { id: uid(), t: Date.parse(v + ':00Z') - wx.off, min: Math.min(600, Math.round(min)) } }]);
     } else if (b.dataset.delBoil) {
-      if (!armed(b, 'מוחקים רק רישום שגוי. אם הדוד באמת הודלק – מחיקה תפגע בלמידה של קצב החימום, וההמלצות כמה דקות להדליק ייפגעו. כדי למחוק, לוחצים שוב על "מחיקה?".')) return;
+      if (!armed(b, $t`מוחקים רק רישום שגוי. אם הדוד באמת הודלק – מחיקה תפגע בלמידה של קצב החימום, וההמלצות כמה דקות להדליק ייפגעו. כדי למחוק, לוחצים שוב על "מחיקה?".`)) return;
       const r = fam.boilers.find(x => x.id === b.dataset.delBoil);
       commit([{ op: 'delBoiler', id: r.id }]);
-      undoable('הדלקת הדוד נמחקה מהיומן', () => commit([{ op: 'boiler', b: r }]));
+      undoable($t`הדלקת הדוד נמחקה מהיומן`, () => commit([{ op: 'boiler', b: r }]));
     } else if (b.id === 'openShare') {
       HWM.showTab('family');
       $('shareBox').open = true;
       $('shareBox').scrollIntoView({ block: 'start' });
     } else if (b.id === 'createFam') {
-      b.disabled = true; b.textContent = 'יוצר יומן…';
+      b.disabled = true; b.textContent = $t`יוצר יומן…`;
       createFamily($('famName').value).then(ok => {
-        if (ok) { $('shareBox').open = true; $('shareMsg').textContent = 'היומן נוצר ✓ עכשיו שלחו את קישור ההצטרפות לבני המשפחה 👇'; }
-      }).catch(err => { sync.err = err instanceof TypeError ? 'אין חיבור לשרת' : err.message; render(); });
+        if (ok) { $('shareBox').open = true; $('shareMsg').textContent = $t`היומן נוצר ✓ עכשיו שלחו את קישור ההצטרפות לבני המשפחה 👇`; }
+      }).catch(err => { sync.err = err instanceof TypeError ? $t`אין חיבור לשרת` : err.message; render(); });
     } else if (b.id === 'syncBtn') {
       syncNow();
     } else if (b.id === 'disconnect') {
-      if (!confirm('לנתק את המכשיר הזה מהיומן המשותף? הנתונים יישארו בגיליון ובשאר הטלפונים.')) return;
+      if (!confirm($t`לנתק את המכשיר הזה מהיומן המשותף? הנתונים יישארו בגיליון ובשאר הטלפונים.`)) return;
       sync.conf = null; sync.outbox = []; sync.last = null; sync.err = null;
       store.set('hwm.sync', null); store.set('hwm.outbox', []);
       render();
     } else if (b.id === 'shareLink') {
       const url = joinLink();
       const done = (t) => { $('shareMsg').textContent = t; };
-      if (navigator.share) navigator.share({ title: 'מד דוד שמש', text: 'הצטרפות ליומן המקלחות של המשפחה', url }).catch(() => {});
-      else navigator.clipboard.writeText(url).then(() => done('הקישור הועתק ✓ – שלחו אותו לבני המשפחה'), () => done(url));
+      if (navigator.share) navigator.share({ title: $t`מד דוד שמש`, text: $t`הצטרפות ליומן המקלחות של המשפחה`, url }).catch(() => {});
+      else navigator.clipboard.writeText(url).then(() => done($t`הקישור הועתק ✓ – שלחו אותו לבני המשפחה`), () => done(url));
     }
   });
 
@@ -2184,6 +2192,7 @@
       const k = el.dataset.cfg;
       let v = null;
       if (el.type === 'checkbox') { commit([{ op: 'cfg', cfg: { [k]: el.checked } }]); return; }
+      if (k === 'currency') { commit([{ op: 'cfg', cfg: { currency: el.value } }]); return; }
       if (k === 'accel') { commit([{ op: 'cfg', cfg: { accel: el.value === 'yes' ? true : el.value === 'no' ? false : 'auto' } }]); return; }
       if (k === 'morning' || k === 'evening') { if (el.value) v = el.value; }
       else if ((k === 'tin' || k === 'tshower') && el.value === '') { commit([{ op: 'cfg', cfg: { [k]: null } }]); return; }
@@ -2202,9 +2211,9 @@
     } else if (el.id === 'importFile' && el.files[0]) {
       el.files[0].text().then(txt => {
         const j = JSON.parse(txt);
-        if (!j.fam || !Array.isArray(j.fam.members)) throw new Error('קובץ לא תקין');
+        if (!j.fam || !Array.isArray(j.fam.members)) throw new Error($t`קובץ לא תקין`);
         commit([{ op: 'replace', members: j.fam.members, logs: j.fam.logs || [], boilers: j.fam.boilers || [], cfg: Object.assign({}, cfg, j.cfg || {}) }]);
-      }).catch(err => alert('ייבוא נכשל: ' + err.message));
+      }).catch(err => alert($t`ייבוא נכשל: ` + err.message));
     }
   });
 

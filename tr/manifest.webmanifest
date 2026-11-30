@@ -1,0 +1,33 @@
+{
+  "name": "Güneş Su Isıtıcısı Ölçer",
+  "short_name": "Güneş Su",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f3",
+  "theme_color": "#e08a00",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "description": "Bu akşam güneş enerjili su ısıtıcınızda kaç sıcak duşluk su olacak? Bulunduğunuz yerdeki güneşe ve bulutlara göre ücretsiz hesaplayıcı: elektrikli rezistansı kaç dakika açmalı, ne zaman duş almak en iyisi – ve sisteminizi ve ailenizi öğrenir.",
+  "id": "./",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://bambiker.github.io/solarwatermeter/tr/manifest.webmanifest"
+    }
+  ],
+  "scope": "./"
+}
