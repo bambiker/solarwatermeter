@@ -1187,6 +1187,8 @@
 
   // ---------- Rendering ----------
   const ICON = { ok: '✅', partial: '⚠️', cold: '❌' };
+  // what each person's shower would be at that time, without switching on the boiler
+  const SLOT_ST = { ok: () => $t`חם עד הסוף`, partial: () => $t`ייגמר באמצע`, cold: () => $t`בלי מים חמים` };
   // b: the button text; t: how it reads in the log. 'full' is kept for showers logged before the split.
   const OUT = {
     plenty: { b: $t`חם עד הסוף, ובסוף עוד הוספתי קר`, t: $t`חם, ועוד עם קר בסוף`, i: '✅', c: 'var(--good)' },
@@ -1215,7 +1217,7 @@
     return `<div class="slot ${status}">
       <div class="slot-h"><b>${title}</b> <span class="note">${dayWord(t, now)} ${ltr(hhmm(t))}</span></div>
       <div class="slot-t">${ltr('~' + fmt(p.T0) + '°C')}</div>
-      <ul class="who">${p.rows.map(r => `<li>${ICON[r.st]} ${esc(r.m.name)} <span class="note">${ltr(share(r.m) + '%')}</span></li>`).join('')}</ul>
+      <ul class="who">${p.rows.map(r => `<li>${ICON[r.st]} ${esc(r.m.name)} <span class="note">${SLOT_ST[r.st]()}</span></li>`).join('')}</ul>
       ${advice}
     </div>`;
   }

@@ -172,6 +172,18 @@
   "ctx": "family.js: return $t`<svg class=\"tank\" viewBox=\"0 0 64 112\" role=\"img\" aria-label=\"הדוד עכשיו בערך ${Math.round(T)} מעלות${S && af < 1 ? $t`, בחלק התחתון ${Math.round(S.b)}` : ''}\">"
  },
  {
+  "key": "חם עד הסוף",
+  "ctx": "family.js: const SLOT_ST = { ok: () => $t`חם עד הסוף`, partial: () => $t`ייגמר באמצע`, cold: () => $t`בלי מים חמים` };"
+ },
+ {
+  "key": "ייגמר באמצע",
+  "ctx": "family.js: const SLOT_ST = { ok: () => $t`חם עד הסוף`, partial: () => $t`ייגמר באמצע`, cold: () => $t`בלי מים חמים` };"
+ },
+ {
+  "key": "בלי מים חמים",
+  "ctx": "family.js: const SLOT_ST = { ok: () => $t`חם עד הסוף`, partial: () => $t`ייגמר באמצע`, cold: () => $t`בלי מים חמים` };"
+ },
+ {
   "key": "חם עד הסוף, ובסוף עוד הוספתי קר",
   "ctx": "family.js: plenty: { b: $t`חם עד הסוף, ובסוף עוד הוספתי קר`, t: $t`חם, ועוד עם קר בסוף`, i: '✅', c: 'var(--good)' },"
  },
@@ -186,10 +198,6 @@
  {
   "key": "הספיק בדיוק (בסוף רק חם)",
   "ctx": "family.js: edge: { b: $t`חם עד הסוף, אבל בסוף כבר רק על חם`, t: $t`הספיק בדיוק (בסוף רק חם)`, i: '🔥', c: 'var(--good)' },"
- },
- {
-  "key": "חם עד הסוף",
-  "ctx": "family.js: full: { t: $t`חם עד הסוף`, i: '✅', c: 'var(--good)' },"
  },
  {
   "key": "נגמר באמצע",
