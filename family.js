@@ -8,6 +8,8 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
   };
   const ltr = (x) => `<span dir="ltr">${x}</span>`;
+  // "Dana, Avi and Noa" the way the page's language says it
+  const andJoin = (arr) => { try { return new Intl.ListFormat(window.HWM_LOCALE || 'he', { type: 'conjunction' }).format(arr); } catch { return arr.join(', '); } };
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = (n, d = 0) => n.toLocaleString(window.HWM_LOCALE || 'he-IL', { minimumFractionDigits: d, maximumFractionDigits: d });
   const HOUR = 3600000, DAY = 24 * HOUR;
@@ -1062,7 +1064,7 @@
     if (!tip) return '';
     const byTime = {};
     tip.moves.forEach(mv => { (byTime[mv.t] ||= []).push(esc(mv.m.name)); });
-    const who = Object.entries(byTime).map(([t, names]) => $t`${names.join($t` ו`)} עד ${ltr(hhmm(+t))}`).join($t`, ו`);
+    const who = andJoin(Object.entries(byTime).map(([t, names]) => $t`${andJoin(names)} עד ${ltr(hhmm(+t))}`));
     const plural = tip.moves.length > 1 ? $t`יתקלחו` : $t`יתקלח/תתקלח`;
     return $t`<div class="tip-card"><span aria-hidden="true">💡</span><p><b>טיפ:</b> אם ${who} ${plural} במהלך היום במקום בערב – ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך ${ltr(tip.total)}`} בלי להדליק דוד (במקום ${ltr(tip.before)}). השמש תספיק לחמם את הדוד מחדש עד הערב.${why('best-time')}</p></div>`;
   }
@@ -1309,7 +1311,7 @@
       // someone who uses up the hot water, with others still to shower after them: they'd better go last
       const order = (kept || he.rows).map(r => r.m);
       const notLast = order.filter((m, i) => isElastic(m) && order.slice(i + 1).some(x => !isElastic(x)));
-      const elasticNote = order.some(isElastic) ? $t`<p class="note">⏳ ${order.filter(isElastic).map(m => esc(m.name)).join($t` ו`)} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`} עד שהמים החמים נגמרים, אז הדקות ${order.filter(isElastic).length > 1 ? $t`שלהם` : $t`כאן`} מחושבות למקלחת רגילה – עוד דוד רק יאריך אותה.${notLast.length ? $t` <b>כדאי ש${notLast.map(m => esc(m.name)).join($t` ו`)} ${notLast.length > 1 ? $t`יתקלחו אחרונים` : $t`יתקלח/תתקלח אחרון/ה`}</b>, כדי שיישארו מים חמים לאחרים.` : ''} <a class="why" href="faq.html#uses-it-all">למה?</a></p>` : '';
+      const elasticNote = order.some(isElastic) ? $t`<p class="note">⏳ ${andJoin(order.filter(isElastic).map(m => esc(m.name)))} בדרך כלל ${order.filter(isElastic).length > 1 ? $t`מתקלחים` : $t`מתקלח/ת`} עד שהמים החמים נגמרים, אז הדקות ${order.filter(isElastic).length > 1 ? $t`שלהם` : $t`כאן`} מחושבות למקלחת רגילה – עוד דוד רק יאריך אותה.${notLast.length ? $t` <b>כדאי ש${andJoin(notLast.map(m => esc(m.name)))} ${notLast.length > 1 ? $t`יתקלחו אחרונים` : $t`יתקלח/תתקלח אחרון/ה`}</b>, כדי שיישארו מים חמים לאחרים.` : ''} <a class="why" href="faq.html#uses-it-all">למה?</a></p>` : '';
       const list = ordered(slotPeople(sh.slot));
       const moveRow = (m, i) => $t`<li class="mv"><span class="n">${ltr(i + 1)}.</span> ${esc(m.name)}
         <button type="button" data-move="${m.id}" data-dir="-1" aria-label="${esc(m.name)} – מוקדם יותר" ${i ? '' : 'disabled'}>▲</button>
