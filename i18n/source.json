@@ -960,8 +960,12 @@
   "ctx": "family.js: 'DESCRIPTION:' + text($t`עברו ${b.min} הדקות${forName ? $t` – ${forName} יכול/ה להתקלח` : ''}. אם לדוד יש שעון שמכבה אותו לבד, אפשר להתעלם. (מד דוד שמש)`),"
  },
  {
+  "key": "להקטין",
+  "ctx": "family.js: + `<button type=\"button\" class=\"x\" data-cd-min aria-label=\"${esc($t`להקטין`)}\">✕</button>`;"
+ },
+ {
   "key": "⏰ <b dir=\"ltr\">{0}:{1}</b> עד סוף הדוד{2}",
-  "ctx": "family.js: el.firstChild.innerHTML = $t`⏰ <b dir=\"ltr\">${mm}:${String(ss).padStart(2, '0')}</b> עד סוף הדוד${a.name ? $t` (ל${esc(a.name)})` : ''}`;"
+  "ctx": "family.js: : $t`⏰ <b dir=\"ltr\">${mm}:${String(ss).padStart(2, '0')}</b> עד סוף הדוד${a.name ? $t` (ל${esc(a.name)})` : ''}`;"
  },
  {
   "key": "📱 המסך יישאר דלוק עד הצפצוף · לא צריך",
@@ -990,6 +994,10 @@
  {
   "key": "ביטול",
   "ctx": "family.js: function showToast(text, action, ms, label = $t`ביטול`) {"
+ },
+ {
+  "key": "סגירה",
+  "ctx": "family.js: toast.innerHTML = `<span>${esc(text)}</span>${action ? `<button type=\"button\" class=\"act\">${esc(label)}</button>` : ''}<button type=\"button\" class=\"x\" aria-label=\"${esc($t`סגירה`)}\">✕</button>`;"
  },
  {
   "key": "מוחקים רק רישום שגוי. אם המקלחת באמת הייתה – מחיקה שלה תפגע בלמידה של הדוד והמשפחה. כדי למחוק, לוחצים שוב על \"מחיקה?\".",

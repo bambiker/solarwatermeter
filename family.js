@@ -2075,12 +2075,17 @@
     if (!el) {
       el = document.createElement('div');
       el.id = 'countdown'; el.className = 'countdown';
-      el.innerHTML = '<span role="timer" aria-live="off"></span>' + ('wakeLock' in navigator ? '<button type="button" class="linkish" data-awake></button>' : '');
+      el.innerHTML = '<span role="timer" aria-live="off"></span>' + ('wakeLock' in navigator ? '<button type="button" class="linkish" data-awake></button>' : '')
+        + `<button type="button" class="x" data-cd-min aria-label="${esc($t`להקטין`)}">✕</button>`;
       document.body.appendChild(el);
     }
+    // made small with ✕ (kept for this run): only the time, in a corner, out of the way
+    el.classList.toggle('mini', store.get('hwm.cdMini', null) === a.id);
+    el.dataset.run = a.id;
     const draw = () => {
       const left = Math.max(0, a.end - Date.now()), mm = Math.floor(left / 60000), ss = Math.floor(left % 60000 / 1000);
-      el.firstChild.innerHTML = $t`⏰ <b dir="ltr">${mm}:${String(ss).padStart(2, '0')}</b> עד סוף הדוד${a.name ? $t` (ל${esc(a.name)})` : ''}`;
+      el.firstChild.innerHTML = el.classList.contains('mini') ? `⏰ <b dir="ltr">${mm}:${String(ss).padStart(2, '0')}</b>`
+        : $t`⏰ <b dir="ltr">${mm}:${String(ss).padStart(2, '0')}</b> עד סוף הדוד${a.name ? $t` (ל${esc(a.name)})` : ''}`;
       const btn = el.querySelector('[data-awake]');
       if (btn) btn.textContent = keepAwake() ? $t`📱 המסך יישאר דלוק עד הצפצוף · לא צריך` : $t`📱 להשאיר את המסך דלוק`;
     };
@@ -2090,6 +2095,12 @@
     tick = setInterval(() => { if (Date.now() >= a.end) scheduleAlarms(); else draw(); }, 1000);
   }
   document.addEventListener('click', (e) => {
+    const cd = e.target.closest('#countdown');
+    if (cd && (e.target.closest('[data-cd-min]') || cd.classList.contains('mini'))) {
+      store.set('hwm.cdMini', cd.classList.contains('mini') ? null : cd.dataset.run);
+      scheduleAlarms();
+      return;
+    }
     if (!e.target.closest('[data-awake]')) return;
     store.set('hwm.keepAwake', !keepAwake());
     scheduleAlarms();
@@ -2112,9 +2123,10 @@
       document.body.appendChild(toast);
     }
     clearTimeout(toast.timer);
-    toast.innerHTML = `<span>${esc(text)}</span>${action ? `<button type="button">${esc(label)}</button>` : ''}`;
+    toast.innerHTML = `<span>${esc(text)}</span>${action ? `<button type="button" class="act">${esc(label)}</button>` : ''}<button type="button" class="x" aria-label="${esc($t`סגירה`)}">✕</button>`;
     toast.hidden = false;
-    if (action) toast.querySelector('button').onclick = () => { toast.hidden = true; action(); };
+    if (action) toast.querySelector('.act').onclick = (e) => { e.stopPropagation(); toast.hidden = true; action(); };
+    toast.onclick = () => { toast.hidden = true; }; // a tap anywhere on it (or on ✕) closes it
     toast.timer = setTimeout(() => { toast.hidden = true; }, ms);
   }
 
