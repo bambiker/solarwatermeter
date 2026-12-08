@@ -1169,6 +1169,12 @@
   const thermo = (color, level) => `<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" style="fill:color-mix(in srgb, ${color} 16%, var(--surface))"/><rect x="14" y="6" width="6" height="17" rx="3" fill="none" stroke="${color}" stroke-width="2"/><circle cx="17" cy="25" r="4" fill="${color}"/>${level ? `<rect x="16" y="${23 - level}" width="2" height="${level}" fill="${color}"/>` : ''}</svg>`;
   // The tank, filled and coloured by its temperature
   // (S: with an accelerator, the two layers – the top coloured by its temperature, the bottom by its own)
+  // The tank on the main card shows the time the card answers for: now, or this evening as the model expects it
+  function heroTank(now, sh, cur, curS) {
+    if (sh.isNow || sh.t <= now) return tankSvg(cur, curS);
+    const ev = run(sh.t);
+    return tankSvg(ev.T, ev.S).replace(/aria-label="[^"]*"/, `aria-label="${esc($t`הדוד הערב (${hhmm(sh.t)}) בערך ${Math.round(ev.T)} מעלות`)}"`);
+  }
   function tankSvg(T, S) {
     const f = Math.max(0.08, Math.min(1, (T - tin()) / (Math.max(cfg.heaterMax, 65) - tin())));
     const colOf = (x) => x < tsh() ? 'var(--accent)' : x < tsh() + 10 ? 'var(--mid)' : 'var(--hot)';
@@ -1356,7 +1362,7 @@
     box.innerHTML = $t`<section class="card hero">
       ${seg}
       <div class="hero-top">
-        ${tankSvg(cur, curS)}
+        ${heroTank(now, sh, cur, curS)}
         <div>${head}</div>
       </div>
       ${sunLeft >= 1 ? $t`<p class="note">☀️ הדוד עוד יתחמם מהשמש בכ-${ltr('+' + Math.round(sunLeft) + '°')} עד הערב</p>` : ''}

@@ -164,6 +164,10 @@
   "ctx": "family.js: : $t`כל מקלחת שנרשמת עוד מדייקת את התחזית`;"
  },
  {
+  "key": "הדוד הערב ({0}) בערך {1} מעלות",
+  "ctx": "family.js: return tankSvg(ev.T, ev.S).replace(/aria-label=\"[^\"]*\"/, `aria-label=\"${esc($t`הדוד הערב (${hhmm(sh.t)}) בערך ${Math.round(ev.T)} מעלות`)}\"`);"
+ },
+ {
   "key": ", בחלק התחתון {0}",
   "ctx": "family.js: return $t`<svg class=\"tank\" viewBox=\"0 0 64 112\" role=\"img\" aria-label=\"הדוד עכשיו בערך ${Math.round(T)} מעלות${S && af < 1 ? $t`, בחלק התחתון ${Math.round(S.b)}` : ''}\">"
  },
