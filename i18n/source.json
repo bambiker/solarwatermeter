@@ -648,20 +648,24 @@
   "ctx": "family.js: w.innerHTML = $t`<div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"${sheet.kind === 'log' ? $t`רישום מקלחת` : $t`הדוד החשמלי`}\" tabindex=\"-1\">"
  },
  {
+  "key": "<p class=\"note\">אחרי המקלחת, לפי מה שסימנתם: בדוד כ-{0}.</p>",
+  "ctx": "family.js: let left = d.T1 != null && Math.abs(d.T1 - d.T0) >= 3 ? $t`<p class=\"note\">אחרי המקלחת, לפי מה שסימנתם: בדוד כ-${ltr(Math.round(d.T1) + '°')}.</p>` : '';"
+ },
+ {
   "key": "יספיק ל-<b>{0} מתוך {1}</b> שעוד לא התקלחו",
-  "ctx": "family.js: left = $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד "
+  "ctx": "family.js: left += $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד"
  },
  {
   "key": "יספיק לעוד <b>~{0} מקלחות</b>",
-  "ctx": "family.js: left = $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד "
+  "ctx": "family.js: left += $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד"
  },
  {
   "key": "<b>אין עוד מים חמים</b> בלי להדליק דוד",
-  "ctx": "family.js: left = $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד "
+  "ctx": "family.js: left += $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד"
  },
  {
   "key": "<p>מה נשאר עכשיו: {0}.</p>",
-  "ctx": "family.js: left = $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד "
+  "ctx": "family.js: left += $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד"
  },
  {
   "key": "זה תואם את מה שכבר למדנו",

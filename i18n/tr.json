@@ -458,5 +458,6 @@
  "צריך להדליק דוד לפני המקלחת – הדקות ליד השם": "duştan önce rezistansı açın – dakikalar ismin yanında",
  "סגירה": "Kapat",
  "להקטין": "Küçült",
- "הדוד הערב ({0}) בערך {1} מעלות": "Bu akşam depo ({0}): yaklaşık {1} derece"
+ "הדוד הערב ({0}) בערך {1} מעלות": "Bu akşam depo ({0}): yaklaşık {1} derece",
+ "<p class=\"note\">אחרי המקלחת, לפי מה שסימנתם: בדוד כ-{0}.</p>": "<p class=\"note\">Duştan sonra, cevabınıza göre: depoda yaklaşık {0}.</p>"
 }

@@ -1558,13 +1558,13 @@
     const d = sheet.done;
     const same = d.lesson === SAME;
     // what's left for those who haven't showered yet (only when the shower was just now)
-    let left = '';
+    let left = d.T1 != null && Math.abs(d.T1 - d.T0) >= 3 ? $t`<p class="note">אחרי המקלחת, לפי מה שסימנתם: בדוד כ-${ltr(Math.round(d.T1) + '°')}.</p>` : '';
     if (now - d.t < 3 * HOUR) {
       const at = now + 60000;
       const away = new Set(fam.logs.filter(l => l.t <= at && at - l.t < 4 * HOUR).map(l => l.member));
       const p = plan(at, 'evening', [], away);
       const ok = p.rows.filter(r => r.st === 'ok').length;
-      left = $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד מים חמים</b> בלי להדליק דוד`}.</p>`;
+      left += $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד מים חמים</b> בלי להדליק דוד`}.</p>`;
     }
     return $t`<div class="done-ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <div class="done-h"><h2>נרשם, תודה!</h2><p class="note">${esc(d.name)} · ${dayWord(d.t, now)} ${ltr(hhmm(d.t))} · ${OUT[d.outcome].t}</p></div>
@@ -1600,7 +1600,10 @@
     const ops = fit(); // adjusts cfg and members in place, and returns them as ops to share
     const text = lesson(before, l);
     commit([...pre, { op: 'log', l }, ...ops]);
-    sheet.done = { name: m.name, t, outcome, T0, lesson: text, k0, k1: knowledge().pct };
+    // the tank right after it, as corrected by the answer: "ran out" / "no hot water" / "hot tap only" put it at
+    // about shower temperature however hot it was thought to be; only "added cold water" keeps the earlier heat
+    const T1 = run(l.t + 60000).T;
+    sheet.done = { name: m.name, t, outcome, T0, T1, lesson: text, k0, k1: knowledge().pct };
     renderSheet();
   }
 
