@@ -458,5 +458,6 @@
  "צריך להדליק דוד לפני המקלחת – הדקות ליד השם": "allumer la résistance avant la douche – minutes à côté du nom",
  "סגירה": "Fermer",
  "להקטין": "Réduire",
- "הדוד הערב ({0}) בערך {1} מעלות": "Le ballon ce soir ({0}) : environ {1} degrés"
+ "הדוד הערב ({0}) בערך {1} מעלות": "Le ballon ce soir ({0}) : environ {1} degrés",
+ "<p class=\"note\">אחרי המקלחת, לפי מה שסימנתם: בדוד כ-{0}.</p>": "<p class=\"note\">Après la douche, d’après votre réponse : environ {0} dans le ballon.</p>"
 }

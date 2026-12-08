@@ -458,5 +458,6 @@
  "צריך להדליק דוד לפני המקלחת – הדקות ליד השם": "switch on the heater before their shower – minutes next to the name",
  "סגירה": "Close",
  "להקטין": "Make smaller",
- "הדוד הערב ({0}) בערך {1} מעלות": "Tank tonight ({0}): about {1} degrees"
+ "הדוד הערב ({0}) בערך {1} מעלות": "Tank tonight ({0}): about {1} degrees",
+ "<p class=\"note\">אחרי המקלחת, לפי מה שסימנתם: בדוד כ-{0}.</p>": "<p class=\"note\">After the shower, going by your answer: about {0} in the tank.</p>"
 }

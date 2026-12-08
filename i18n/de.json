@@ -458,5 +458,6 @@
  "צריך להדליק דוד לפני המקלחת – הדקות ליד השם": "Heizstab vor dem Duschen einschalten – Minuten neben dem Namen",
  "סגירה": "Schließen",
  "להקטין": "Verkleinern",
- "הדוד הערב ({0}) בערך {1} מעלות": "Speicher heute Abend ({0}): etwa {1} Grad"
+ "הדוד הערב ({0}) בערך {1} מעלות": "Speicher heute Abend ({0}): etwa {1} Grad",
+ "<p class=\"note\">אחרי המקלחת, לפי מה שסימנתם: בדוד כ-{0}.</p>": "<p class=\"note\">Nach dem Duschen, laut eurer Antwort: etwa {0} im Speicher.</p>"
 }
