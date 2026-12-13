@@ -450,13 +450,13 @@
  "להקטין": "Reducir",
  "הדוד הערב ({0}) בערך {1} מעלות": "El tanque esta noche ({0}): unos {1} grados",
  "<p class=\"note\">אחרי המקלחת, לפי מה שסימנתם: בדוד כ-{0}.</p>": "<p class=\"note\">Después de la ducha, según su respuesta: unos {0} en el tanque.</p>",
- "עברו {0} הדקות{1}. אם לדוד יש שעון שמכבה אותו לבד, אפשר להתעלם. (דודוש)": "Pasaron los {0} minutos{1}. Si la resistencia tiene un temporizador que la apaga sola, pueden ignorar esto. (Doodush)",
- "דודוש": "Doodush",
- "מתי להדליק את הדוד? מחשבון דוד שמש לפי מזג האוויר | דודוש": "¿Cuándo encender la resistencia? Calculadora del calentador solar según el clima | Doodush",
- "דודוש בודק את תחזית השמש והעננים במקום שלכם (נתוני <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>), ומעריך כמה הדוד מתחמם היום ולכמה מקלחות חמות הוא יספיק הערב – בלי להדליק את הדוד החשמלי.": "Doodush consulta el pronóstico de sol y nubes en su zona (datos de <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>) y estima cuánto se calienta hoy el tanque y para cuántas duchas calientes alcanzará esta noche – sin encender la resistencia eléctrica.",
- "שאלות ותשובות על דוד שמש: כמה זמן להדליק דוד ומתי להתקלח | דודוש": "Preguntas frecuentes sobre el calentador solar: cuánto tiempo encender la resistencia y cuándo ducharse | Doodush",
- "→ חזרה לדודוש": "← Volver a Doodush",
- "<a href=\"./\">→ חזרה לדודוש</a> · לא מצאתם תשובה? <a href=\"contact.html\">✉️ צרו קשר</a>": "<a href=\"./\">← Volver a Doodush</a> · ¿No encontraron la respuesta? <a href=\"contact.html\">✉️ Contacto</a>",
- "צרו קשר | דודוש": "Contacto | Doodush",
- "<a href=\"./\">→ חזרה לדודוש</a> · <a href=\"faq.html\">שאלות ותשובות</a>": "<a href=\"./\">← Volver a Doodush</a> · <a href=\"faq.html\">Preguntas frecuentes</a>"
+ "עברו {0} הדקות{1}. אם לדוד יש שעון שמכבה אותו לבד, אפשר להתעלם. (דּוּדוּשׁ)": "Pasaron los {0} minutos{1}. Si la resistencia tiene un temporizador que la apaga sola, pueden ignorar esto. (Doodush)",
+ "דּוּדוּשׁ": "Doodush",
+ "מתי להדליק את הדוד? מחשבון דוד שמש לפי מזג האוויר | דּוּדוּשׁ": "¿Cuándo encender la resistencia? Calculadora del calentador solar según el clima | Doodush",
+ "דּוּדוּשׁ בודק את תחזית השמש והעננים במקום שלכם (נתוני <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>), ומעריך כמה הדוד מתחמם היום ולכמה מקלחות חמות הוא יספיק הערב – בלי להדליק את הדוד החשמלי.": "Doodush consulta el pronóstico de sol y nubes en su zona (datos de <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>) y estima cuánto se calienta hoy el tanque y para cuántas duchas calientes alcanzará esta noche – sin encender la resistencia eléctrica.",
+ "שאלות ותשובות על דוד שמש: כמה זמן להדליק דוד ומתי להתקלח | דּוּדוּשׁ": "Preguntas frecuentes sobre el calentador solar: cuánto tiempo encender la resistencia y cuándo ducharse | Doodush",
+ "→ חזרה לְדוּדוּשׁ": "← Volver a Doodush",
+ "<a href=\"./\">→ חזרה לְדוּדוּשׁ</a> · לא מצאתם תשובה? <a href=\"contact.html\">✉️ צרו קשר</a>": "<a href=\"./\">← Volver a Doodush</a> · ¿No encontraron la respuesta? <a href=\"contact.html\">✉️ Contacto</a>",
+ "צרו קשר | דּוּדוּשׁ": "Contacto | Doodush",
+ "<a href=\"./\">→ חזרה לְדוּדוּשׁ</a> · <a href=\"faq.html\">שאלות ותשובות</a>": "<a href=\"./\">← Volver a Doodush</a> · <a href=\"faq.html\">Preguntas frecuentes</a>"
 }

@@ -450,13 +450,13 @@
  "להקטין": "Riduci",
  "הדוד הערב ({0}) בערך {1} מעלות": "Il boiler stasera ({0}): circa {1} gradi",
  "<p class=\"note\">אחרי המקלחת, לפי מה שסימנתם: בדוד כ-{0}.</p>": "<p class=\"note\">Dopo la doccia, in base alla vostra risposta: circa {0} nel boiler.</p>",
- "עברו {0} הדקות{1}. אם לדוד יש שעון שמכבה אותו לבד, אפשר להתעלם. (דודוש)": "Sono passati i {0} minuti{1}. Se la resistenza ha un timer che la spegne da sola, potete ignorarlo. (Doodush)",
- "דודוש": "Doodush",
- "מתי להדליק את הדוד? מחשבון דוד שמש לפי מזג האוויר | דודוש": "Quando accendere la resistenza? Calcolatore per scaldabagno solare in base al meteo | Doodush",
- "דודוש בודק את תחזית השמש והעננים במקום שלכם (נתוני <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>), ומעריך כמה הדוד מתחמם היום ולכמה מקלחות חמות הוא יספיק הערב – בלי להדליק את הדוד החשמלי.": "Doodush controlla la previsione di sole e nuvole nella vostra zona (dati <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>) e stima quanto si scalda oggi il boiler e per quante docce calde basterà stasera – senza accendere la resistenza elettrica.",
- "שאלות ותשובות על דוד שמש: כמה זמן להדליק דוד ומתי להתקלח | דודוש": "Domande e risposte sullo scaldabagno solare: per quanto accendere la resistenza e quando fare la doccia | Doodush",
- "→ חזרה לדודוש": "← Torna a Doodush",
- "<a href=\"./\">→ חזרה לדודוש</a> · לא מצאתם תשובה? <a href=\"contact.html\">✉️ צרו קשר</a>": "<a href=\"./\">← Torna a Doodush</a> · Non avete trovato la risposta? <a href=\"contact.html\">✉️ Contattateci</a>",
- "צרו קשר | דודוש": "Contatti | Doodush",
- "<a href=\"./\">→ חזרה לדודוש</a> · <a href=\"faq.html\">שאלות ותשובות</a>": "<a href=\"./\">← Torna a Doodush</a> · <a href=\"faq.html\">Domande e risposte</a>"
+ "עברו {0} הדקות{1}. אם לדוד יש שעון שמכבה אותו לבד, אפשר להתעלם. (דּוּדוּשׁ)": "Sono passati i {0} minuti{1}. Se la resistenza ha un timer che la spegne da sola, potete ignorarlo. (Doodush)",
+ "דּוּדוּשׁ": "Doodush",
+ "מתי להדליק את הדוד? מחשבון דוד שמש לפי מזג האוויר | דּוּדוּשׁ": "Quando accendere la resistenza? Calcolatore per scaldabagno solare in base al meteo | Doodush",
+ "דּוּדוּשׁ בודק את תחזית השמש והעננים במקום שלכם (נתוני <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>), ומעריך כמה הדוד מתחמם היום ולכמה מקלחות חמות הוא יספיק הערב – בלי להדליק את הדוד החשמלי.": "Doodush controlla la previsione di sole e nuvole nella vostra zona (dati <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>) e stima quanto si scalda oggi il boiler e per quante docce calde basterà stasera – senza accendere la resistenza elettrica.",
+ "שאלות ותשובות על דוד שמש: כמה זמן להדליק דוד ומתי להתקלח | דּוּדוּשׁ": "Domande e risposte sullo scaldabagno solare: per quanto accendere la resistenza e quando fare la doccia | Doodush",
+ "→ חזרה לְדוּדוּשׁ": "← Torna a Doodush",
+ "<a href=\"./\">→ חזרה לְדוּדוּשׁ</a> · לא מצאתם תשובה? <a href=\"contact.html\">✉️ צרו קשר</a>": "<a href=\"./\">← Torna a Doodush</a> · Non avete trovato la risposta? <a href=\"contact.html\">✉️ Contattateci</a>",
+ "צרו קשר | דּוּדוּשׁ": "Contatti | Doodush",
+ "<a href=\"./\">→ חזרה לְדוּדוּשׁ</a> · <a href=\"faq.html\">שאלות ותשובות</a>": "<a href=\"./\">← Torna a Doodush</a> · <a href=\"faq.html\">Domande e risposte</a>"
 }

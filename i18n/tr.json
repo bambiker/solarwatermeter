@@ -450,13 +450,13 @@
  "להקטין": "Küçült",
  "הדוד הערב ({0}) בערך {1} מעלות": "Bu akşam depo ({0}): yaklaşık {1} derece",
  "<p class=\"note\">אחרי המקלחת, לפי מה שסימנתם: בדוד כ-{0}.</p>": "<p class=\"note\">Duştan sonra, cevabınıza göre: depoda yaklaşık {0}.</p>",
- "עברו {0} הדקות{1}. אם לדוד יש שעון שמכבה אותו לבד, אפשר להתעלם. (דודוש)": "{0} dakika doldu{1}. Rezistansın kendini kapatan bir zamanlayıcısı varsa bunu dikkate almayın. (Doodush)",
- "דודוש": "Doodush",
- "מתי להדליק את הדוד? מחשבון דוד שמש לפי מזג האוויר | דודוש": "Rezistansı ne zaman açmalı? Hava durumuna göre güneş enerjisi hesaplayıcısı | Doodush",
- "דודוש בודק את תחזית השמש והעננים במקום שלכם (נתוני <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>), ומעריך כמה הדוד מתחמם היום ולכמה מקלחות חמות הוא יספיק הערב – בלי להדליק את הדוד החשמלי.": "Doodush, bulunduğunuz yerdeki güneş ve bulut tahminine bakar (<a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a> verileri) ve deponun bugün ne kadar ısındığını, bu akşam elektrikli rezistansı açmadan kaç sıcak duşa yeteceğini tahmin eder.",
- "שאלות ותשובות על דוד שמש: כמה זמן להדליק דוד ומתי להתקלח | דודוש": "Güneş enerjisi sistemi SSS: rezistansı ne kadar açmalı, ne zaman duş almalı | Doodush",
- "→ חזרה לדודוש": "← Doodush'a dön",
- "<a href=\"./\">→ חזרה לדודוש</a> · לא מצאתם תשובה? <a href=\"contact.html\">✉️ צרו קשר</a>": "<a href=\"./\">← Doodush'a dön</a> · Cevap bulamadınız mı? <a href=\"contact.html\">✉️ Bize ulaşın</a>",
- "צרו קשר | דודוש": "Bize ulaşın | Doodush",
- "<a href=\"./\">→ חזרה לדודוש</a> · <a href=\"faq.html\">שאלות ותשובות</a>": "<a href=\"./\">← Doodush'a dön</a> · <a href=\"faq.html\">Sık Sorulan Sorular</a>"
+ "עברו {0} הדקות{1}. אם לדוד יש שעון שמכבה אותו לבד, אפשר להתעלם. (דּוּדוּשׁ)": "{0} dakika doldu{1}. Rezistansın kendini kapatan bir zamanlayıcısı varsa bunu dikkate almayın. (Doodush)",
+ "דּוּדוּשׁ": "Doodush",
+ "מתי להדליק את הדוד? מחשבון דוד שמש לפי מזג האוויר | דּוּדוּשׁ": "Rezistansı ne zaman açmalı? Hava durumuna göre güneş enerjisi hesaplayıcısı | Doodush",
+ "דּוּדוּשׁ בודק את תחזית השמש והעננים במקום שלכם (נתוני <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>), ומעריך כמה הדוד מתחמם היום ולכמה מקלחות חמות הוא יספיק הערב – בלי להדליק את הדוד החשמלי.": "Doodush, bulunduğunuz yerdeki güneş ve bulut tahminine bakar (<a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a> verileri) ve deponun bugün ne kadar ısındığını, bu akşam elektrikli rezistansı açmadan kaç sıcak duşa yeteceğini tahmin eder.",
+ "שאלות ותשובות על דוד שמש: כמה זמן להדליק דוד ומתי להתקלח | דּוּדוּשׁ": "Güneş enerjisi sistemi SSS: rezistansı ne kadar açmalı, ne zaman duş almalı | Doodush",
+ "→ חזרה לְדוּדוּשׁ": "← Doodush'a dön",
+ "<a href=\"./\">→ חזרה לְדוּדוּשׁ</a> · לא מצאתם תשובה? <a href=\"contact.html\">✉️ צרו קשר</a>": "<a href=\"./\">← Doodush'a dön</a> · Cevap bulamadınız mı? <a href=\"contact.html\">✉️ Bize ulaşın</a>",
+ "צרו קשר | דּוּדוּשׁ": "Bize ulaşın | Doodush",
+ "<a href=\"./\">→ חזרה לְדוּדוּשׁ</a> · <a href=\"faq.html\">שאלות ותשובות</a>": "<a href=\"./\">← Doodush'a dön</a> · <a href=\"faq.html\">Sık Sorulan Sorular</a>"
 }

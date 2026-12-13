@@ -450,13 +450,13 @@
  "להקטין": "Make smaller",
  "הדוד הערב ({0}) בערך {1} מעלות": "Tank tonight ({0}): about {1} degrees",
  "<p class=\"note\">אחרי המקלחת, לפי מה שסימנתם: בדוד כ-{0}.</p>": "<p class=\"note\">After the shower, going by your answer: about {0} in the tank.</p>",
- "עברו {0} הדקות{1}. אם לדוד יש שעון שמכבה אותו לבד, אפשר להתעלם. (דודוש)": "The {0} minutes are up{1}. If your heater has a timer that switches it off, you can ignore this. (Doodush)",
- "דודוש": "Doodush",
- "מתי להדליק את הדוד? מחשבון דוד שמש לפי מזג האוויר | דודוש": "When to switch on the water heater? Solar water heater calculator by weather | Doodush",
- "דודוש בודק את תחזית השמש והעננים במקום שלכם (נתוני <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>), ומעריך כמה הדוד מתחמם היום ולכמה מקלחות חמות הוא יספיק הערב – בלי להדליק את הדוד החשמלי.": "Doodush checks the sun and cloud forecast where you live (<a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a> data), and estimates how much your tank heats up today and how many hot showers it will have tonight – without the electric heater.",
- "שאלות ותשובות על דוד שמש: כמה זמן להדליק דוד ומתי להתקלח | דודוש": "Solar water heater FAQ: how long to switch on the heater and when to shower | Doodush",
- "→ חזרה לדודוש": "← Back to Doodush",
- "<a href=\"./\">→ חזרה לדודוש</a> · לא מצאתם תשובה? <a href=\"contact.html\">✉️ צרו קשר</a>": "<a href=\"./\">← Back to Doodush</a> · Didn’t find an answer? <a href=\"contact.html\">✉️ Contact us</a>",
- "צרו קשר | דודוש": "Contact | Doodush",
- "<a href=\"./\">→ חזרה לדודוש</a> · <a href=\"faq.html\">שאלות ותשובות</a>": "<a href=\"./\">← Back to Doodush</a> · <a href=\"faq.html\">FAQ</a>"
+ "עברו {0} הדקות{1}. אם לדוד יש שעון שמכבה אותו לבד, אפשר להתעלם. (דּוּדוּשׁ)": "The {0} minutes are up{1}. If your heater has a timer that switches it off, you can ignore this. (Doodush)",
+ "דּוּדוּשׁ": "Doodush",
+ "מתי להדליק את הדוד? מחשבון דוד שמש לפי מזג האוויר | דּוּדוּשׁ": "When to switch on the water heater? Solar water heater calculator by weather | Doodush",
+ "דּוּדוּשׁ בודק את תחזית השמש והעננים במקום שלכם (נתוני <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>), ומעריך כמה הדוד מתחמם היום ולכמה מקלחות חמות הוא יספיק הערב – בלי להדליק את הדוד החשמלי.": "Doodush checks the sun and cloud forecast where you live (<a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a> data), and estimates how much your tank heats up today and how many hot showers it will have tonight – without the electric heater.",
+ "שאלות ותשובות על דוד שמש: כמה זמן להדליק דוד ומתי להתקלח | דּוּדוּשׁ": "Solar water heater FAQ: how long to switch on the heater and when to shower | Doodush",
+ "→ חזרה לְדוּדוּשׁ": "← Back to Doodush",
+ "<a href=\"./\">→ חזרה לְדוּדוּשׁ</a> · לא מצאתם תשובה? <a href=\"contact.html\">✉️ צרו קשר</a>": "<a href=\"./\">← Back to Doodush</a> · Didn’t find an answer? <a href=\"contact.html\">✉️ Contact us</a>",
+ "צרו קשר | דּוּדוּשׁ": "Contact | Doodush",
+ "<a href=\"./\">→ חזרה לְדוּדוּשׁ</a> · <a href=\"faq.html\">שאלות ותשובות</a>": "<a href=\"./\">← Back to Doodush</a> · <a href=\"faq.html\">FAQ</a>"
 }
