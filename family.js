@@ -2017,7 +2017,7 @@
     const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//solarwatermeter//HE', 'BEGIN:VEVENT',
       'UID:' + b.id + '@solarwatermeter', 'DTSTAMP:' + at(Date.now()), 'DTSTART:' + at(end), 'DTEND:' + at(end + 5 * 60000),
       'SUMMARY:' + text($t`🔌 לכבות את הדוד`),
-      'DESCRIPTION:' + text($t`עברו ${b.min} הדקות${forName ? $t` – ${forName} יכול/ה להתקלח` : ''}. אם לדוד יש שעון שמכבה אותו לבד, אפשר להתעלם. (מד דוד שמש)`),
+      'DESCRIPTION:' + text($t`עברו ${b.min} הדקות${forName ? $t` – ${forName} יכול/ה להתקלח` : ''}. אם לדוד יש שעון שמכבה אותו לבד, אפשר להתעלם. (דודוש)`),
       'BEGIN:VALARM', 'TRIGGER:PT0S', 'ACTION:DISPLAY', 'DESCRIPTION:' + text($t`🔌 לכבות את הדוד`), 'END:VALARM',
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
@@ -2211,7 +2211,7 @@
     } else if (b.id === 'shareLink') {
       const url = joinLink();
       const done = (t) => { $('shareMsg').textContent = t; };
-      if (navigator.share) navigator.share({ title: $t`מד דוד שמש`, text: $t`הצטרפות ליומן המקלחות של המשפחה`, url }).catch(() => {});
+      if (navigator.share) navigator.share({ title: $t`דודוש`, text: $t`הצטרפות ליומן המקלחות של המשפחה`, url }).catch(() => {});
       else navigator.clipboard.writeText(url).then(() => done($t`הקישור הועתק ✓ – שלחו אותו לבני המשפחה`), () => done(url));
     }
   });
