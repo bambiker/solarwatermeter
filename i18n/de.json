@@ -450,13 +450,13 @@
  "להקטין": "Verkleinern",
  "הדוד הערב ({0}) בערך {1} מעלות": "Speicher heute Abend ({0}): etwa {1} Grad",
  "<p class=\"note\">אחרי המקלחת, לפי מה שסימנתם: בדוד כ-{0}.</p>": "<p class=\"note\">Nach dem Duschen, laut eurer Antwort: etwa {0} im Speicher.</p>",
- "עברו {0} הדקות{1}. אם לדוד יש שעון שמכבה אותו לבד, אפשר להתעלם. (דודוש)": "Die {0} Minuten sind um{1}. Wenn euer Heizstab eine Zeitschaltuhr hat, könnt ihr das ignorieren. (Doodush)",
- "דודוש": "Doodush",
- "מתי להדליק את הדוד? מחשבון דוד שמש לפי מזג האוויר | דודוש": "Wann den Heizstab einschalten? Warmwasser-Prognose nach Wetter | Doodush",
- "דודוש בודק את תחזית השמש והעננים במקום שלכם (נתוני <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>), ומעריך כמה הדוד מתחמם היום ולכמה מקלחות חמות הוא יספיק הערב – בלי להדליק את הדוד החשמלי.": "Doodush prüft die Sonnen- und Wolkenprognose bei euch (Daten von <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>) und schätzt, wie stark sich der Speicher heute aufheizt und für wie viele warme Duschen er heute Abend reicht – ohne den Heizstab einzuschalten.",
- "שאלות ותשובות על דוד שמש: כמה זמן להדליק דוד ומתי להתקלח | דודוש": "Fragen & Antworten zur Solaranlage für Warmwasser: wie lange den Heizstab einschalten und wann duschen | Doodush",
- "→ חזרה לדודוש": "← Zurück zu Doodush",
- "<a href=\"./\">→ חזרה לדודוש</a> · לא מצאתם תשובה? <a href=\"contact.html\">✉️ צרו קשר</a>": "<a href=\"./\">← Zurück zu Doodush</a> · Keine Antwort gefunden? <a href=\"contact.html\">✉️ Kontakt</a>",
- "צרו קשר | דודוש": "Kontakt | Doodush",
- "<a href=\"./\">→ חזרה לדודוש</a> · <a href=\"faq.html\">שאלות ותשובות</a>": "<a href=\"./\">← Zurück zu Doodush</a> · <a href=\"faq.html\">Fragen & Antworten</a>"
+ "עברו {0} הדקות{1}. אם לדוד יש שעון שמכבה אותו לבד, אפשר להתעלם. (דּוּדוּשׁ)": "Die {0} Minuten sind um{1}. Wenn euer Heizstab eine Zeitschaltuhr hat, könnt ihr das ignorieren. (Doodush)",
+ "דּוּדוּשׁ": "Doodush",
+ "מתי להדליק את הדוד? מחשבון דוד שמש לפי מזג האוויר | דּוּדוּשׁ": "Wann den Heizstab einschalten? Warmwasser-Prognose nach Wetter | Doodush",
+ "דּוּדוּשׁ בודק את תחזית השמש והעננים במקום שלכם (נתוני <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>), ומעריך כמה הדוד מתחמם היום ולכמה מקלחות חמות הוא יספיק הערב – בלי להדליק את הדוד החשמלי.": "Doodush prüft die Sonnen- und Wolkenprognose bei euch (Daten von <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>) und schätzt, wie stark sich der Speicher heute aufheizt und für wie viele warme Duschen er heute Abend reicht – ohne den Heizstab einzuschalten.",
+ "שאלות ותשובות על דוד שמש: כמה זמן להדליק דוד ומתי להתקלח | דּוּדוּשׁ": "Fragen & Antworten zur Solaranlage für Warmwasser: wie lange den Heizstab einschalten und wann duschen | Doodush",
+ "→ חזרה לְדוּדוּשׁ": "← Zurück zu Doodush",
+ "<a href=\"./\">→ חזרה לְדוּדוּשׁ</a> · לא מצאתם תשובה? <a href=\"contact.html\">✉️ צרו קשר</a>": "<a href=\"./\">← Zurück zu Doodush</a> · Keine Antwort gefunden? <a href=\"contact.html\">✉️ Kontakt</a>",
+ "צרו קשר | דּוּדוּשׁ": "Kontakt | Doodush",
+ "<a href=\"./\">→ חזרה לְדוּדוּשׁ</a> · <a href=\"faq.html\">שאלות ותשובות</a>": "<a href=\"./\">← Zurück zu Doodush</a> · <a href=\"faq.html\">Fragen & Antworten</a>"
 }
