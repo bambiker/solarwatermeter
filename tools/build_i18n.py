@@ -30,7 +30,7 @@ RTL = {'he', 'ar'}
 HTML_LANG = {'zh': 'zh-Hans', 'pt': 'pt-BR'}
 INLINE = {'a', 'b', 'strong', 'i', 'em', 'span', 'br', 'small', 'code', 'sup', 'sub', 'img', 'abbr', 'kbd', 'mark', 'u', 's', 'wbr', 'time', 'bdi', 'bdo'}
 ATTRS = ['alt', 'title', 'aria-label', 'placeholder', 'content', 'label']
-VERSION = '20261208b'
+VERSION = '20261213a'
 
 
 def soup(path):
@@ -166,6 +166,8 @@ def build_page(name, lang, D, missing):
         el['href'] = f'{SITE}{lang}/{path}'
     for el in s.find_all('meta', property='og:url'):
         el['content'] = f'{SITE}{lang}/{path}'
+    for el in s.find_all('meta', property='og:image'):  # the share picture in English (the Hebrew one at the root)
+        el['content'] = el['content'].replace('og-image.png', 'og-image-en.png')
     for el in s.find_all('meta', property='og:locale'):
         el['content'] = {'en': 'en_GB', 'zh': 'zh_CN', 'pt': 'pt_BR', 'hi': 'hi_IN', 'ar': 'ar_AR', 'el': 'el_GR'}.get(lang, f'{lang}_{lang.upper()}')
     # the dictionary before the runtime that uses it
