@@ -73,19 +73,24 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', picker); else picker();
 
-  // First visit to the Hebrew pages from a browser in another language: go to that language's pages
-  // (once; a choice made in the picker is kept). Search engines stay where they are.
-  if (lang === 'he') {
-    try {
-      const chosen = JSON.parse(localStorage.getItem('hwm.lang') || 'null');
-      const known = localStorage.getItem('hwm.family') || localStorage.getItem('hwm.loc');
-      if (!chosen && !known && !/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)) {
-        const prefs = (navigator.languages || [navigator.language || '']).map(l => l.slice(0, 2).toLowerCase());
-        const want = prefs.find(l => LANGS[l]);
-        if (want && want !== 'he') { localStorage.setItem('hwm.lang', JSON.stringify(want)); location.replace(urlFor(want)); }
-      } else if (chosen && chosen !== 'he' && LANGS[chosen] && !location.search.includes('lang=he')) location.replace(urlFor(chosen));
-    } catch {}
-  } else {
-    try { if (!localStorage.getItem('hwm.lang')) localStorage.setItem('hwm.lang', JSON.stringify(lang)); } catch {}
-  }
+  // The language is the one last used, on this device. Opening the site or the installed app (from outside the
+  // site: home screen, a link, a search) goes back to it; moving around the site, or choosing in the picker,
+  // makes the current one the last used. A first visit with nothing remembered follows the browser's languages.
+  // Search engines stay where they are.
+  try {
+    const chosen = JSON.parse(localStorage.getItem('hwm.lang') || 'null');
+    const bot = /bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent);
+    const fromSite = !!document.referrer && document.referrer.startsWith(location.origin);
+    const forced = /[?&]lang=/.test(location.search);
+    let want = null;
+    if (chosen && LANGS[chosen]) {
+      if (chosen !== lang && !fromSite && !forced) want = chosen;
+    } else if (lang === 'he' && !localStorage.getItem('hwm.family') && !localStorage.getItem('hwm.loc')) {
+      const prefs = (navigator.languages || [navigator.language || '']).map(l => l.slice(0, 2).toLowerCase());
+      const first = prefs.find(l => LANGS[l]);
+      if (first && first !== 'he') want = first;
+    }
+    if (want && !bot) { localStorage.setItem('hwm.lang', JSON.stringify(want)); location.replace(urlFor(want)); }
+    else localStorage.setItem('hwm.lang', JSON.stringify(lang));
+  } catch {}
 })();
