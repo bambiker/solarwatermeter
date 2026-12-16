@@ -27,7 +27,6 @@
  "אתמול": "Dün",
  "<p class=\"advice ok\">✅ אפשר לכבות את הדוד – יספיק לכולם</p>": "<p class=\"advice ok\">✅ Rezistansı kapatabilirsiniz – herkese yetecek</p>",
  "<p class=\"advice warn\">🔥 גם אם הדוד יישאר דלוק, ברצף יספיק רק ל-{0} מתוך {1} – הטרמוסטט עוצר אותו. לשאר כדאי להדליק שוב אחרי.{2}</p>": "<p class=\"advice warn\">🔥 Rezistans açık kalsa bile arka arkaya sadece {1} kişiden {0} kişiye yeter – termostat onu durdurur. Diğerleri için sonra tekrar açın.{2}</p>",
- "<p class=\"advice warn\">🔥 להשאיר דלוק עוד כ-{0} דקות – ואז יספיק לכולם ברצף.{1}</p>": "<p class=\"advice warn\">🔥 Yaklaşık {0} dakika daha açık bırakın – sonra arka arkaya herkese yeter.{1}</p>",
  "{0} מתוך {1}": "{1} kişiden {0}",
  "~{0} מקלחות": "~{0} duş",
  "יספיק לכולם": "herkese yeter",
@@ -108,7 +107,7 @@
  "מחר{0}: {1}": "Yarın{0}: {1}",
  "<div class=\"seg\" role=\"group\" aria-label=\"מתי\">\n        <button type=\"button\" data-hero-view=\"now\" aria-pressed=\"{0}\">עכשיו</button>\n        <button type=\"button\" data-hero-view=\"evening\" aria-pressed=\"{1}\">הערב ({2})</button></div>": "<div class=\"seg\" role=\"group\" aria-label=\"Ne zaman\">\n        <button type=\"button\" data-hero-view=\"now\" aria-pressed=\"{0}\">Şimdi</button>\n        <button type=\"button\" data-hero-view=\"evening\" aria-pressed=\"{1}\">Bu akşam ({2})</button></div>",
  "<p class=\"note\">☀️ הדוד עוד יתחמם מהשמש בכ-{0} עד הערב</p>": "<p class=\"note\">☀️ Depo akşama kadar güneşle yaklaşık {0} daha ısınacak</p>",
- " (עד {0})": " → {0}",
+ " (עד {0})": " (bitiş {0})",
  "את החלק העליון ": "üst kısmı ",
  ", והגיע לטרמוסטט ({0})": ", termostat sınırına ulaştı ({0})",
  "<p class=\"advice warn\">🔥 הדוד דלוק מאז {0}{1} – מחמם {2}בכ-{3} לשעה{4}.</p>": "<p class=\"advice warn\">🔥 Rezistans açık: {0}{1} – {2}saatte yaklaşık {3} ısıtıyor{4}.</p>",
@@ -458,5 +457,6 @@
  "→ חזרה לְדוּדוּשׁ": "← Doodush'a dön",
  "<a href=\"./\">→ חזרה לְדוּדוּשׁ</a> · לא מצאתם תשובה? <a href=\"contact.html\">✉️ צרו קשר</a>": "<a href=\"./\">← Doodush'a dön</a> · Cevap bulamadınız mı? <a href=\"contact.html\">✉️ Bize ulaşın</a>",
  "צרו קשר | דּוּדוּשׁ": "Bize ulaşın | Doodush",
- "<a href=\"./\">→ חזרה לְדוּדוּשׁ</a> · <a href=\"faq.html\">שאלות ותשובות</a>": "<a href=\"./\">← Doodush'a dön</a> · <a href=\"faq.html\">Sık Sorulan Sorular</a>"
+ "<a href=\"./\">→ חזרה לְדוּדוּשׁ</a> · <a href=\"faq.html\">שאלות ותשובות</a>": "<a href=\"./\">← Doodush'a dön</a> · <a href=\"faq.html\">Sık Sorulan Sorular</a>",
+ "<p class=\"advice warn\">🔥 להשאיר דלוק עוד כ-{0} דקות{1} – ואז יספיק לכולם ברצף.{2}</p>": "<p class=\"advice warn\">🔥 Yaklaşık {0} dakika daha açık bırakın{1} – sonra arka arkaya herkese yeter.{2}</p>"
 }

@@ -27,7 +27,6 @@
  "אתמול": "Ieri",
  "<p class=\"advice ok\">✅ אפשר לכבות את הדוד – יספיק לכולם</p>": "<p class=\"advice ok\">✅ Potete spegnere la resistenza – basterà per tutti</p>",
  "<p class=\"advice warn\">🔥 גם אם הדוד יישאר דלוק, ברצף יספיק רק ל-{0} מתוך {1} – הטרמוסטט עוצר אותו. לשאר כדאי להדליק שוב אחרי.{2}</p>": "<p class=\"advice warn\">🔥 Anche lasciando accesa la resistenza, di fila basterà solo per {0} su {1} – il termostato la ferma. Per gli altri conviene riaccenderla dopo.{2}</p>",
- "<p class=\"advice warn\">🔥 להשאיר דלוק עוד כ-{0} דקות – ואז יספיק לכולם ברצף.{1}</p>": "<p class=\"advice warn\">🔥 Lasciate accesa la resistenza ancora circa {0} minuti – poi basterà per tutti di fila.{1}</p>",
  "{0} מתוך {1}": "{0} su {1}",
  "~{0} מקלחות": "~{0} docce",
  "יספיק לכולם": "basterà per tutti",
@@ -458,5 +457,6 @@
  "→ חזרה לְדוּדוּשׁ": "← Torna a Doodush",
  "<a href=\"./\">→ חזרה לְדוּדוּשׁ</a> · לא מצאתם תשובה? <a href=\"contact.html\">✉️ צרו קשר</a>": "<a href=\"./\">← Torna a Doodush</a> · Non avete trovato la risposta? <a href=\"contact.html\">✉️ Contattateci</a>",
  "צרו קשר | דּוּדוּשׁ": "Contatti | Doodush",
- "<a href=\"./\">→ חזרה לְדוּדוּשׁ</a> · <a href=\"faq.html\">שאלות ותשובות</a>": "<a href=\"./\">← Torna a Doodush</a> · <a href=\"faq.html\">Domande e risposte</a>"
+ "<a href=\"./\">→ חזרה לְדוּדוּשׁ</a> · <a href=\"faq.html\">שאלות ותשובות</a>": "<a href=\"./\">← Torna a Doodush</a> · <a href=\"faq.html\">Domande e risposte</a>",
+ "<p class=\"advice warn\">🔥 להשאיר דלוק עוד כ-{0} דקות{1} – ואז יספיק לכולם ברצף.{2}</p>": "<p class=\"advice warn\">🔥 Lasciate accesa la resistenza ancora circa {0} minuti{1} – poi basterà per tutti di fila.{2}</p>"
 }
