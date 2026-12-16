@@ -1132,16 +1132,23 @@
   }
   const curSym = () => (window.HWM_CURSYM ? HWM_CURSYM(cfg.currency) : '₪');
   const shekels = (x) => `${fmt(x, x < 10 ? 1 : 0)} ${curSym()}`;
+  const GOALS = [10, 25, 50, 100, 200, 300, 500, 750, 1000, 1500, 2000, 3000, 5000, 10000];
+  const nextGoal = (x) => GOALS.find(g => g > x) || Math.ceil((x + 1) / 5000) * 5000;
+  const savedNow = (now) => { const days = savingDays(now); return days.length ? savings(days).money : 0; };
   function savingsHtml(now) {
     const days = savingDays(now);
     if (!days.length || fam.logs.length < 3) return '';
     const all = savings(days);
+    const g = nextGoal(all.money), prev = GOALS.filter(x => x < g).pop() || 0;
+    const goal = `<div class="goal"><div class="bar" role="img" aria-label="${Math.round(all.money)} / ${g}"><i style="width:${Math.max(3, Math.min(100, (all.money - prev) / (g - prev) * 100)).toFixed(0)}%"></i></div>
+      <span class="note">${$t`עוד ${ltr(shekels(g - all.money))} ליעד הבא: ${ltr(shekels(g))}`}</span></div>`;
     const since = days[0].day.split('-').reverse().slice(0, 2).join('.');
     return $t`<section class="card know money">
       <div class="know-h">💰 השמש חסכה לכם</div>
       <div class="money-row">
         <div><b>${shekels(all.money)}</b><span>מאז שהתחלתם להשתמש (${ltr(since)})</span></div>
       </div>
+      ${goal}
       <p class="note">לעומת דוד חשמלי בלבד: ${ltr(all.showers)} המקלחות שנרשמו צריכות כ-${ltr(fmt(all.needKwh, 0))} קוט״ש, ובפועל הדוד החשמלי עבד כ-${ltr(fmt(all.usedKwh, 0))} קוט״ש. לפי ${ltr(fmt(cfg.kwhPrice, 2))} ${curSym()} לקוט״ש. <a href="faq.html#savings">איך מחשבים?</a></p>
     </section>`;
   }
@@ -1172,12 +1179,27 @@
   // The tank, filled and coloured by its temperature
   // (S: with an accelerator, the two layers – the top coloured by its temperature, the bottom by its own)
   // The tank on the main card shows the time the card answers for: now, or this evening as the model expects it
-  function heroTank(now, sh, cur, curS) {
-    if (sh.isNow || sh.t <= now) return tankSvg(cur, curS);
+  function heroTank(now, sh, cur, curS, mood) {
+    if (sh.isNow || sh.t <= now) return tankSvg(cur, curS, mood);
     const ev = run(sh.t);
-    return tankSvg(ev.T, ev.S).replace(/aria-label="[^"]*"/, `aria-label="${esc($t`הדוד הערב (${hhmm(sh.t)}) בערך ${Math.round(ev.T)} מעלות`)}"`);
+    return tankSvg(ev.T, ev.S, mood).replace(/aria-label="[^"]*"/, `aria-label="${esc($t`הדוד הערב (${hhmm(sh.t)}) בערך ${Math.round(ev.T)} מעלות`)}"`);
   }
-  function tankSvg(T, S) {
+  // דּוּדוּשׁ himself: the tank with a face that says how the water is. hot: smiling, with steam; warm: so-so;
+  // cold: shivering; on: content, the element working; rest: nobody left to shower; happy: after a logged shower
+  function faceSvg(mood, T) {
+    const ink = 'fill="var(--ink)" stroke="var(--surface)" stroke-width="2" paint-order="stroke"';
+    const line = 'fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"';
+    const halo = 'fill="none" stroke="var(--surface)" stroke-width="6" stroke-linecap="round"';
+    const two = (d) => `<path d="${d}" ${halo}/><path d="${d}" ${line}/>`;
+    const eyes = mood === 'rest' ? two('M20 62h7M37 62h7') : mood === 'happy' || mood === 'on' ? two('M20 63q3.5-5 7 0M37 63q3.5-5 7 0')
+      : `<circle cx="24" cy="62" r="3.4" ${ink}/><circle cx="40" cy="62" r="3.4" ${ink}/>`;
+    const mouth = { hot: 'M24 72q8 8 16 0', happy: 'M24 71q8 10 16 0', on: 'M25 72q7 6 14 0', warm: 'M25 74h14', cold: 'M24 76q4-4 8 0t8 0', rest: 'M27 74q5 3 10 0' }[mood] || 'M25 74h14';
+    const steam = mood === 'hot' || mood === 'happy' || (mood === 'on' && T >= tsh() + 5)
+      ? '<path d="M20 -2c-4-5 4-7 0-12M32 -1c-4-5 4-7 0-12M44 -2c-4-5 4-7 0-12" fill="none" stroke="var(--sun)" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>' : '';
+    const shiver = mood === 'cold' ? '<path d="M3 46l-3-2M3 56h-3M61 46l3-2M61 56h3" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>' : '';
+    return `<g class="face" aria-hidden="true">${steam}${shiver}${eyes}${two(mouth)}</g>`;
+  }
+  function tankSvg(T, S, mood = null) {
     const f = Math.max(0.08, Math.min(1, (T - tin()) / (Math.max(cfg.heaterMax, 65) - tin())));
     const colOf = (x) => x < tsh() ? 'var(--accent)' : x < tsh() + 10 ? 'var(--mid)' : 'var(--hot)';
     const col = colOf(T), af = accF();
@@ -1186,11 +1208,12 @@
          <rect x="8" y="${(4 + 104 * af).toFixed(1)}" width="48" height="${(104 * (1 - af)).toFixed(1)}" fill="${colOf(S.b)}" opacity=".55" clip-path="url(#tankClip)"/>
          <text x="32" y="${Math.min(100, 4 + 104 * af + 24).toFixed(0)}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" stroke="var(--surface)" stroke-width="3" paint-order="stroke">${Math.round(S.b)}°</text>`
       : `<rect x="8" y="${(4 + 104 * (1 - f)).toFixed(1)}" width="48" height="${(104 * f).toFixed(1)}" fill="${col}" clip-path="url(#tankClip)"/>`;
-    return $t`<svg class="tank" viewBox="0 0 64 112" role="img" aria-label="הדוד עכשיו בערך ${Math.round(T)} מעלות${S && af < 1 ? $t`, בחלק התחתון ${Math.round(S.b)}` : ''}">
+    return $t`<svg class="tank" viewBox="0 -14 64 126" role="img" aria-label="הדוד עכשיו בערך ${Math.round(T)} מעלות${S && af < 1 ? $t`, בחלק התחתון ${Math.round(S.b)}` : ''}">
       <defs><clipPath id="tankClip"><rect x="8" y="4" width="48" height="104" rx="24"/></clipPath></defs>
       <rect x="8" y="4" width="48" height="104" rx="24" fill="var(--bg)"/>
       ${fill}
       <rect x="8" y="4" width="48" height="104" rx="24" fill="none" stroke="var(--line)" stroke-width="2"/>
+      ${mood ? faceSvg(mood, T) : ''}
       <text x="32" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)" stroke="var(--surface)" stroke-width="3" paint-order="stroke">${Math.round(T)}°</text>
     </svg>`;
   }
@@ -1290,6 +1313,13 @@
 
   // ---------- At a glance: the answer first, before the charts ----------
   // The tank now, and who tonight's showers are enough for – the one question people come with
+  // what דּוּדוּשׁ says on the main card, in one short line
+  function say(mood, sh) {
+    const t = { hot: sh.isNow ? $t`חם לי בבטן – השמש עשתה את שלה!` : $t`עד הערב אהיה חם, אל תדאגו.`,
+      warm: $t`יש לי מים חמים, אבל לא לכולם.`, cold: $t`ברררר, קר לי… תדליקו אותי?`,
+      on: $t`מתחמם… עוד קצת סבלנות.`, rest: $t`כולם התקלחו – אני נח עכשיו.` }[mood];
+    return t ? `<p class="say">${t}</p>` : '';
+  }
   function renderHero(now, cur, sh, sunToday, curS) {
     const box = $('summary');
     if (!sh.tonight) { box.innerHTML = ''; return; }
@@ -1298,11 +1328,15 @@
     // with the boiler on, the count already includes its heat – "without the boiler" would be wrong
     const on = activeRun(now);
     const cond = !on ? $t`בלי להדליק דוד` : sh.isNow ? $t`עם מה שהדוד כבר חימם` : $t`עם הדוד שדלוק עכשיו`;
-    let head, body = '';
+    let head, body = '', mood, go = '';
     if (tn.total != null) {
       const he = heatEach(sh.t, sh.away, sh.slot);
       const kept = on ? keepOn(he.p) : null; // with the boiler on: minutes more of this run, per person
       const all = tn.ok === tn.total;
+      mood = on ? 'on' : !tn.total ? 'rest' : all ? 'hot' : tn.ok ? 'warm' : 'cold';
+      // short of hot water and the heater is off: one tap starts it for everyone in a row, with the countdown
+      if (!on && tn.total && he.total && he.p.minutes > 0 && sh.isNow)
+        go = `<button type="button" class="hero-go" data-hero-boil="${he.p.minutes}" data-who2="${esc($t`כולם`)}">${$t`הדלקתי – תספור לי ${ltr(he.p.minutes)} דקות`}</button>`;
       if (!tn.total) {
         // nobody left to shower: say so, and what's still in the tank for anyone who wants one after all
         const n = anonShowers(he.p.S0), mins = minutesFor(he.p.S0, planNeed(null)).min;
@@ -1351,6 +1385,7 @@
         <p class="note">לחיצה על שם: לא מתקלח/ת ${sh.isNow ? $t`עכשיו` : $t`הערב`} (לא בבית, התקלח/ה בבריכה…) – והחישוב מתעדכן.</p>`;
     } else {
       const n = tn.n;
+      mood = on ? 'on' : n >= 3 ? 'hot' : n ? 'warm' : 'cold';
       head = `<div class="k">${when} (${ltr(hhmm(sh.t))}) ${cond} ${n ? $t`יספיק בערך ל־` : ''}</div>
         <div class="big">${n === 0 ? $t`אין מים חמים` : n === 1 ? $t`מקלחת אחת` : $t`${ltr(n)} מקלחות`}</div>
         <div class="icons">${Array(Math.min(n, 8)).fill(SHOWER).join('')}<span class="off">${SHOWER}</span></div>`;
@@ -1364,9 +1399,10 @@
     box.innerHTML = $t`<section class="card hero">
       ${seg}
       <div class="hero-top">
-        ${heroTank(now, sh, cur, curS)}
-        <div>${head}</div>
+        ${heroTank(now, sh, cur, curS, mood)}
+        <div>${say(mood, sh)}${head}</div>
       </div>
+      ${go}
       ${sunLeft >= 1 ? $t`<p class="note">☀️ הדוד עוד יתחמם מהשמש בכ-${ltr('+' + Math.round(sunLeft) + '°')} עד הערב</p>` : ''}
       ${(() => {
         const on = activeRun(now);
@@ -1421,9 +1457,13 @@
     render();
   });
 
+  // someone who has logged showers already knows what the site does: the main card, the tip and the savings are
+  // what they come for; the intro, the solar index and the charts wait under "details"
+  const veteran = () => learnableLogs().length >= 3;
   function renderTips(now) {
     const k = knowledge();
-    const showKnow = !welcome.open && (k.n || k.named);
+    document.body.classList.toggle('vet', veteran());
+    const showKnow = !welcome.open && (k.n || k.named) && !(veteran() && k.pct >= 80);
     const accelTip = cfg.accel === 'auto' && cfg.accelFound === true && !store.get('hwm.accelSeen', false)
       ? $t`<div class="tip-card"><span aria-hidden="true">🔍</span><p><b>זיהינו שכנראה יש בדוד שלכם מאיץ חימום</b> – הדוד החשמלי מחמם רק את החלק העליון, ואחרי שהוא חם עוד דקות כבר לא מוסיפות מקלחות. מעכשיו ההמלצות מתחשבות בזה. <a class="why" href="faq.html#accelerator">מה זה?</a> <button type="button" class="linkish" data-accel-ok>הבנתי</button></p></div>` : '';
     $('tips').innerHTML = accelTip + faultsHtml(now) + timingTipHtml(now) + savingsHtml(now) + (showKnow ? $t`<section class="card know">
@@ -1458,6 +1498,8 @@
       reorder = ro.dataset.reorder === 'on' || (ro.dataset.reorder === 'reset' && reorder);
       tipCache.key = ''; render();
     }
+    const hb = e.target.closest('[data-hero-boil]');
+    if (hb) { unlockAudio(); startBoiler(+hb.dataset.heroBoil, hb.dataset.who2 || null); return; }
     const hv = e.target.closest('[data-hero-view]');
     if (hv) { store.set('hwm.heroView', { d: localStr(Date.now()).slice(0, 10), v: hv.dataset.heroView }); tipCache.key = ''; render(); }
   });
@@ -1556,11 +1598,13 @@
     document.body.style.overflow = 'hidden';
   }
 
+  const withDudush = (d, html) => html.replace(/<div class="done-ic">[\s\S]*?<\/svg><\/div>/, `<div class="done-ic dudush">${tankSvg(d.T1 ?? d.T0, null, 'happy')}</div>`);
   function doneHtml(now) {
     const d = sheet.done;
     const same = d.lesson === SAME;
     // what's left for those who haven't showered yet (only when the shower was just now)
-    let left = d.T1 != null && Math.abs(d.T1 - d.T0) >= 3 ? $t`<p class="note">אחרי המקלחת, לפי מה שסימנתם: בדוד כ-${ltr(Math.round(d.T1) + '°')}.</p>` : '';
+    let left = (d.reached ? `<p class="goal-hit">${$t`🎉 השמש כבר חסכה לכם ${ltr(shekels(d.reached))}!`}</p>` : '')
+      + (d.T1 != null && Math.abs(d.T1 - d.T0) >= 3 ? $t`<p class="note">אחרי המקלחת, לפי מה שסימנתם: בדוד כ-${ltr(Math.round(d.T1) + '°')}.</p>` : '');
     if (now - d.t < 3 * HOUR) {
       const at = now + 60000;
       const away = new Set(fam.logs.filter(l => l.t <= at && at - l.t < 4 * HOUR).map(l => l.member));
@@ -1568,7 +1612,7 @@
       const ok = p.rows.filter(r => r.st === 'ok').length;
       left += $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד מים חמים</b> בלי להדליק דוד`}.</p>`;
     }
-    return $t`<div class="done-ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    return withDudush(d, $t`<div class="done-ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <div class="done-h"><h2>נרשם, תודה!</h2><p class="note">${esc(d.name)} · ${dayWord(d.t, now)} ${ltr(hhmm(d.t))} · ${OUT[d.outcome].t}</p></div>
       <div class="learned">
         <b>💡 ${same ? $t`זה תואם את מה שכבר למדנו` : $t`למדתי משהו חדש`}</b>
@@ -1578,7 +1622,7 @@
         <div class="bar" role="img" aria-label="${d.k1}%"><i style="width:${d.k1}%"></i></div>
       </div>
       ${left}
-      <button type="button" class="big-btn dark" data-sheet-close>סגירה</button>`;
+      <button type="button" class="big-btn dark" data-sheet-close>סגירה</button>`);
   }
 
   function logShower(outcome) {
@@ -1593,7 +1637,7 @@
       store.set('hwm.welcomeDone', true);
       welcome.open = false;
     }
-    const k0 = knowledge().pct;
+    const k0 = knowledge().pct, money0 = savedNow(Date.now());
     const l = { id: uid(), member: id, t, outcome };
     const T0 = run(l.t).T;
     const m = member(id);
@@ -1605,7 +1649,8 @@
     // the tank right after it, as corrected by the answer: "ran out" / "no hot water" / "hot tap only" put it at
     // about shower temperature however hot it was thought to be; only "added cold water" keeps the earlier heat
     const T1 = run(l.t + 60000).T;
-    sheet.done = { name: m.name, t, outcome, T0, T1, lesson: text, k0, k1: knowledge().pct };
+    const money1 = savedNow(Date.now()), reached = GOALS.filter(g => money0 < g && money1 >= g).pop() || null;
+    sheet.done = { name: m.name, t, outcome, T0, T1, lesson: text, k0, k1: knowledge().pct, reached };
     renderSheet();
   }
 

@@ -12,8 +12,8 @@
   gtag('config', 'G-C3D1WL4QBC');
 </script>
 <meta charset="utf-8"/>
-<script src="../i18n/pt.js?v=20261216b"></script>
-<script src="../i18n.js?v=20261216b"></script>
+<script src="../i18n/pt.js?v=20261216c"></script>
+<script src="../i18n.js?v=20261216c"></script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Quando ligar a resistência? Calculadora de aquecedor solar pelo clima | Doodush</title>
 <meta content="Quantos banhos quentes o aquecedor solar vai dar hoje à noite? Calculadora grátis pelo sol e pelas nuvens da sua cidade: quantos minutos ligar a resistência elétrica, qual a melhor hora para tomar banho – e aprende o seu boiler e a sua família." name="description"/>
@@ -92,7 +92,8 @@
   #locHome .loc:not(.asking):not(.editing) #locEdit { display: inline; }
   .loc .ask-only { display: none; }
   /* first visit: what this is, then just the town – no permission prompt unless they choose it */
-  .loc.asking { flex-direction: column; align-items: stretch; gap: 12px; padding: 24px 20px; border-radius: 22px; }
+  .loc.asking { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 12px; padding: 24px 20px; border-radius: 22px; }
+  .loc.asking > *, .loc-q input { min-width: 0; max-width: 100%; }
   .loc.asking .place:empty { display: none; }
   .loc.asking .ask-only { display: block; margin: 0; }
   .loc.asking .loc-q input { flex: 1; min-height: 50px; border-radius: 14px; font-size: 1.05rem; }
@@ -102,8 +103,10 @@
   .loc-ask { flex-basis: 100%; }
   .loc-ask h2 { font-size: 1.8rem; line-height: 1.15; font-weight: 800; margin: 0 0 8px; }
   .loc-ask p { margin: 0; color: var(--ink-2); font-size: 1.05rem; }
-  .how { list-style: none; counter-reset: how; margin: 14px 0 4px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .how li { counter-increment: how; display: flex; gap: 10px; align-items: center; }
+  .dudush-hi { display: block; width: 64px; height: auto; margin: 0 auto 10px; }
+  .loc-ask h2, .loc-ask > p { text-align: center; }
+  .how { list-style: none; counter-reset: how; margin: 16px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .how li { counter-increment: how; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; font-size: .88rem; line-height: 1.3; color: var(--ink-2); }
   .how li::before { content: counter(how); flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
     font-weight: 700; font-size: .9rem; color: var(--mid); background: color-mix(in srgb, var(--sun) 18%, var(--surface)); }
   .loc-ask label { display: block; margin-top: 14px; font-weight: 700; color: var(--ink); }
@@ -214,7 +217,16 @@
   /* ---------- The answer first: tonight's showers, the solar index, a tip, how well we know you ---------- */
   .hero { display: flex; flex-direction: column; gap: 14px; margin-bottom: 12px; border-radius: 22px; padding: 18px; }
   .hero-top { display: flex; gap: 16px; align-items: center; }
-  .hero .tank { flex: none; width: 64px; height: auto; }
+  .hero .tank { flex: none; width: 76px; height: auto; }
+  .hero .say { position: relative; margin: 0 0 6px; padding: 7px 12px; border-radius: 14px; font-size: .95rem; line-height: 1.35;
+    background: color-mix(in srgb, var(--sun) 16%, var(--surface)); color: var(--ink); display: inline-block; }
+  .hero-go { min-height: 52px; border: none; border-radius: 16px; background: var(--accent); color: #fff; font: inherit; font-weight: 800; font-size: 1.05rem; padding: 0 16px; cursor: pointer; }
+  body.vet .sub[data-pane="today"], body.vet #indexCard { display: none; }
+  .money .goal { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 4px; }
+  .money .goal .bar i { background: var(--good); }
+  .goal-hit { margin: 0; padding: 10px 14px; border-radius: 14px; font-weight: 700; background: color-mix(in srgb, var(--good) 14%, var(--surface)); }
+  .done-ic.dudush { width: 84px; height: auto; background: none; border-radius: 0; }
+  .done-ic.dudush .tank { width: 70px; height: auto; }
   .hero .k { color: var(--ink-2); font-size: .95rem; }
   .hero .big { font-size: 2.3rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .hero .icons { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; color: var(--hot); }
@@ -401,10 +413,17 @@
 <div class="lang-row"><select aria-label="Idioma · Language" class="lang-pick"></select></div>
 <h1><img alt="" class="logo" src="../logo.png"/>Doodush<button class="install" hidden="" id="install" type="button">📲 Instalar</button></h1>
 <div class="card install-help" hidden="" id="installHelp"></div>
-<p class="sub" data-pane="today">O site verifica quanto sol fez hoje e calcula para quantas pessoas o aquecedor solar vai dar.<br/>Quanto mais vocês usarem o site, mais ele conhece vocês e mais precisa fica a previsão.<br/><a href="faq.html">Perguntas e respostas ❓</a> · <a href="contact.html">Fale conosco ✉️</a></p>
+<p class="sub" data-pane="today">Sabe quanta água quente tem no seu aquecedor solar – e quando vale a pena ligar a resistência.<br/><a href="faq.html">Perguntas e respostas ❓</a> · <a href="contact.html">Fale conosco ✉️</a></p>
 <p class="note" data-pane="today" hidden="" id="famPlace"></p>
 <div data-pane="today" id="locHome"><div class="card loc" id="locCard">
 <div class="loc-ask" hidden="" id="locAsk">
+<svg aria-label="Doodush" class="dudush-hi" role="img" viewbox="0 -14 64 126">
+<path d="M20 -2c-4-5 4-7 0-12M32 -1c-4-5 4-7 0-12M44 -2c-4-5 4-7 0-12" fill="none" opacity=".8" stroke="var(--sun)" stroke-linecap="round" stroke-width="2.4"></path>
+<rect fill="var(--bg)" height="104" rx="24" stroke="var(--line)" stroke-width="2" width="48" x="8" y="4"></rect>
+<path d="M10 66h44v20a22 22 0 0 1-44 0z" fill="var(--hot)"></path>
+<circle cx="24" cy="44" fill="var(--ink)" r="3.4"></circle><circle cx="40" cy="44" fill="var(--ink)" r="3.4"></circle>
+<path d="M24 54q8 8 16 0" fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-width="3"></path>
+</svg>
 <h2>Vai ter água quente hoje à noite?</h2>
 <p>O site verifica quanto sol faz hoje aí e diz para quantos banhos quentes o aquecedor solar vai dar – e quando vale ligar a resistência.</p>
 <ol class="how">
@@ -906,7 +925,7 @@
   })();
 </script>
 <!-- ?v= changes with each release, so a phone never pairs a new page with an old cached script -->
-<script src="../config.js?v=20261216b"></script>
-<script src="../family.js?v=20261216b"></script>
+<script src="../config.js?v=20261216c"></script>
+<script src="../family.js?v=20261216c"></script>
 </body>
 </html>
