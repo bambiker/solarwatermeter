@@ -963,12 +963,14 @@
       return Object.assign({}, r, { min: Math.max(1, hi), capped: false });
     }));
   }
+  // the clock time N minutes from now – "18 more minutes" is easier as "until 18:42"
+  const untilAt = (min) => $t` (עד ${ltr(hhmm(Date.now() + min * 60000))})`;
   function keepOnAdvice(rows) {
     if (!rows.length) return '';
     const last = rows[rows.length - 1], hot = rows.filter(r => !r.capped).length;
     if (!last.min) return $t`<p class="advice ok">✅ אפשר לכבות את הדוד – יספיק לכולם</p>`;
     if (last.capped) return $t`<p class="advice warn">🔥 גם אם הדוד יישאר דלוק, ברצף יספיק רק ל-${ltr(hot)} מתוך ${ltr(rows.length)} – הטרמוסטט עוצר אותו. לשאר כדאי להדליק שוב אחרי.${why('heat-each-or-all')}</p>`;
-    return $t`<p class="advice warn">🔥 להשאיר דלוק עוד כ-${ltr(last.min)} דקות – ואז יספיק לכולם ברצף.${why('how-long')}</p>`;
+    return $t`<p class="advice warn">🔥 להשאיר דלוק עוד כ-${ltr(last.min)} דקות${untilAt(last.min)} – ואז יספיק לכולם ברצף.${why('how-long')}</p>`;
   }
 
   // The other way: switch the boiler on once before the first shower and leave it on until the last one.
@@ -1213,7 +1215,7 @@
   function adviceHtml(p, running) {
     return !p.rows.length ? $t`<p class="note">בערך ${ltr(anonShowers(p.S0))} מקלחות חמות ברצף</p>`
       : p.minutes === 0 ? `<p class="advice ok">✅ ${running ? $t`אפשר לכבות את הדוד` : $t`אין צורך להדליק דוד`}</p>`
-      : running && p.minutes >= 3 ? $t`<p class="advice warn">🔥 הדוד דלוק – צריך עוד כ-${ltr(p.minutes)} דקות${p.withHeater < p.total ? $t` (יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף)${why('heat-each-or-all')}` : why('how-long')}</p>`
+      : running && p.minutes >= 3 ? $t`<p class="advice warn">🔥 הדוד דלוק – צריך עוד כ-${ltr(p.minutes)} דקות${untilAt(p.minutes) + (p.withHeater < p.total ? $t` (יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף)${why('heat-each-or-all')}` : why('how-long'))}</p>`
       : p.minutes < 3 ? $t`<p class="advice warn">⚠️ הדוד כבר חם, אבל יספיק רק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף – כדאי לפזר את המקלחות${why('heat-each-or-all')}</p>`
       : $t`<p class="advice warn">🔌 להדליק דוד כ-${ltr(p.minutes)} דקות לפני${p.withHeater < p.total ? $t` – יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף${why('heat-each-or-all')}` : why('how-long')}</p>`;
   }
@@ -1323,7 +1325,7 @@
         // the icon says how their water is (a check mark looked like "selected" – tapping a name is about who showers)
         const ic = r.min ? '🔌' : on ? '♨️' : '☀️';
         seen.add(ic);
-        return `<li class="${r.min ? 'heat' : 'ok'}"><button type="button" data-away="${m.id}" aria-pressed="false"><span class="dot ic" aria-hidden="true">${ic}</span>${esc(m.name)}${isElastic(m) ? $t` <span aria-label="מתקלח/ת עד שהמים החמים נגמרים">⏳</span>` : ''}<span class="st">${st}</span></button></li>`;
+        return `<li class="${r.min ? 'heat' : 'ok'}"><button type="button" data-away="${m.id}" aria-pressed="false"><span class="dot ic" aria-hidden="true">${ic}</span>${esc(m.name)}${isElastic(m) ? $t` <span aria-label="מתקלח/ת עד שהמים החמים נגמרים">⏳</span>` : ''}<span class="st">${st}${on && r.min && r.own && !r.capped ? untilAt(r.min) : ''}</span></button></li>`;
       };
       // someone who uses up the hot water, with others still to shower after them: they'd better go last
       const order = (kept || he.rows).map(r => r.m);
@@ -1535,7 +1537,7 @@
       const eve = he.p, each = he.rows.filter(r => r.min), kept = on ? keepOn(eve) : [];
       html = on ? $t`<h2>🔥 הדוד דלוק מאז ${ltr(hhmm(on.t))}</h2>
           <p class="note">${on.min != null ? $t`ייכבה בערך ב-${ltr(hhmm(on.t + on.min * 60000))}` : $t`${ltr(mins)} דק׳ עד עכשיו`}</p>
-          ${kept.some(r => r.min) ? `<ul class="who">${kept.map(r => `<li>${!r.min ? $t`✅ ${esc(r.m.name)} – מספיק כבר` : r.after && !r.own ? (r.capped ? $t`⏳ ${esc(r.m.name)} – לא יספיק גם אם יישאר דלוק` : $t`✅ ${esc(r.m.name)} – בלי תוספת`) : r.after ? $t`⏳ ${esc(r.m.name)} – עוד ${ltr(r.own)} דק׳ אחרי הקודמים${r.capped ? $t` (גם אז לא עד הסוף)` : ''}` : $t`⏳ ${esc(r.m.name)} – עוד ${ltr(r.own)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`}</li>`).join('')}</ul>` : ''}
+          ${kept.some(r => r.min) ? `<ul class="who">${kept.map(r => `<li>${!r.min ? $t`✅ ${esc(r.m.name)} – מספיק כבר` : r.after && !r.own ? (r.capped ? $t`⏳ ${esc(r.m.name)} – לא יספיק גם אם יישאר דלוק` : $t`✅ ${esc(r.m.name)} – בלי תוספת`) : r.after ? $t`⏳ ${esc(r.m.name)} – עוד ${ltr(r.own)} דק׳ אחרי הקודמים${r.capped ? $t` (גם אז לא עד הסוף)` : ''}` : $t`⏳ ${esc(r.m.name)} – עוד ${ltr(r.own)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`}${r.min && r.own && !r.capped ? untilAt(r.min) : ''}</li>`).join('')}</ul>` : ''}
           ${eve.rows.length ? keepOnAdvice(kept) : adviceHtml(eve, true)}
           <button type="button" class="big-btn primary" data-sheet-boil-off>כיביתי את הדוד</button>`
         : $t`<h2>הדלקתם את הדוד? לכמה זמן?</h2>

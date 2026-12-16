@@ -108,6 +108,10 @@
   "ctx": "family.js: return d === 0 ? $t`היום` : d === 1 ? $t`מחר` : d === -1 ? $t`אתמול` : localStr(t).slice(5, 10);"
  },
  {
+  "key": " (עד {0})",
+  "ctx": "family.js: const untilAt = (min) => $t` (עד ${ltr(hhmm(Date.now() + min * 60000))})`;"
+ },
+ {
   "key": "<p class=\"advice ok\">✅ אפשר לכבות את הדוד – יספיק לכולם</p>",
   "ctx": "family.js: if (!last.min) return $t`<p class=\"advice ok\">✅ אפשר לכבות את הדוד – יספיק לכולם</p>`;"
  },
@@ -116,8 +120,8 @@
   "ctx": "family.js: if (last.capped) return $t`<p class=\"advice warn\">🔥 גם אם הדוד יישאר דלוק, ברצף יספיק רק ל-${ltr(hot)} מתוך ${ltr(rows.length)} – הטרמוסטט עוצר אותו. לשאר כדאי להדליק שוב אחרי.${why('heat-each-or-all"
  },
  {
-  "key": "<p class=\"advice warn\">🔥 להשאיר דלוק עוד כ-{0} דקות – ואז יספיק לכולם ברצף.{1}</p>",
-  "ctx": "family.js: return $t`<p class=\"advice warn\">🔥 להשאיר דלוק עוד כ-${ltr(last.min)} דקות – ואז יספיק לכולם ברצף.${why('how-long')}</p>`;"
+  "key": "<p class=\"advice warn\">🔥 להשאיר דלוק עוד כ-{0} דקות{1} – ואז יספיק לכולם ברצף.{2}</p>",
+  "ctx": "family.js: return $t`<p class=\"advice warn\">🔥 להשאיר דלוק עוד כ-${ltr(last.min)} דקות${untilAt(last.min)} – ואז יספיק לכולם ברצף.${why('how-long')}</p>`;"
  },
  {
   "key": "{0} מתוך {1}",
@@ -229,11 +233,11 @@
  },
  {
   "key": " (יספיק ל-{0} מתוך {1} ברצף){2}",
-  "ctx": "family.js: : running && p.minutes >= 3 ? $t`<p class=\"advice warn\">🔥 הדוד דלוק – צריך עוד כ-${ltr(p.minutes)} דקות${p.withHeater < p.total ? $t` (יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף)${why('he"
+  "ctx": "family.js: : running && p.minutes >= 3 ? $t`<p class=\"advice warn\">🔥 הדוד דלוק – צריך עוד כ-${ltr(p.minutes)} דקות${untilAt(p.minutes) + (p.withHeater < p.total ? $t` (יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p."
  },
  {
   "key": "<p class=\"advice warn\">🔥 הדוד דלוק – צריך עוד כ-{0} דקות{1}</p>",
-  "ctx": "family.js: : running && p.minutes >= 3 ? $t`<p class=\"advice warn\">🔥 הדוד דלוק – צריך עוד כ-${ltr(p.minutes)} דקות${p.withHeater < p.total ? $t` (יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף)${why('he"
+  "ctx": "family.js: : running && p.minutes >= 3 ? $t`<p class=\"advice warn\">🔥 הדוד דלוק – צריך עוד כ-${ltr(p.minutes)} דקות${untilAt(p.minutes) + (p.withHeater < p.total ? $t` (יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p."
  },
  {
   "key": "<p class=\"advice warn\">⚠️ הדוד כבר חם, אבל יספיק רק ל-{0} מתוך {1} ברצף – כדאי לפזר את המקלחות{2}</p>",
@@ -490,10 +494,6 @@
  {
   "key": "<p class=\"note\">☀️ הדוד עוד יתחמם מהשמש בכ-{0} עד הערב</p>",
   "ctx": "family.js: ${sunLeft >= 1 ? $t`<p class=\"note\">☀️ הדוד עוד יתחמם מהשמש בכ-${ltr('+' + Math.round(sunLeft) + '°')} עד הערב</p>` : ''}"
- },
- {
-  "key": " (עד {0})",
-  "ctx": "family.js: return $t`<p class=\"advice warn\">🔥 הדוד דלוק מאז ${ltr(hhmm(on.t))}${on.min != null ? $t` (עד ${ltr(hhmm(on.t + on.min * 60000))})` : ''} – מחמם ${accF() < 1 ? $t`את החלק העליון ` : ''}בכ-${ltr(fmt(p"
  },
  {
   "key": "את החלק העליון ",
