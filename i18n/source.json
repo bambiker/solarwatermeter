@@ -148,7 +148,11 @@
   "ctx": "family.js: return $t`<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – ${who}: ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך ${ltr"
  },
  {
-  "key": "<section class=\"card know money\">\n      <div class=\"know-h\">💰 השמש חסכה לכם</div>\n      <div class=\"money-row\">\n        <div><b>{0}</b><span>מאז שהתחלתם להשתמש ({1})</span></div>\n      </div>\n      <p class=\"note\">לעומת דוד חשמלי בלבד: {2} המקלחות שנרשמו צריכות כ-{3} קוט״ש, ובפועל הדוד החשמלי עבד כ-{4} קוט״ש. לפי {5} {6} לקוט״ש. <a href=\"faq.html#savings\">איך מחשבים?</a></p>\n    </section>",
+  "key": "עוד {0} ליעד הבא: {1}",
+  "ctx": "family.js: <span class=\"note\">${$t`עוד ${ltr(shekels(g - all.money))} ליעד הבא: ${ltr(shekels(g))}`}</span></div>`;"
+ },
+ {
+  "key": "<section class=\"card know money\">\n      <div class=\"know-h\">💰 השמש חסכה לכם</div>\n      <div class=\"money-row\">\n        <div><b>{0}</b><span>מאז שהתחלתם להשתמש ({1})</span></div>\n      </div>\n      {2}\n      <p class=\"note\">לעומת דוד חשמלי בלבד: {3} המקלחות שנרשמו צריכות כ-{4} קוט״ש, ובפועל הדוד החשמלי עבד כ-{5} קוט״ש. לפי {6} {7} לקוט״ש. <a href=\"faq.html#savings\">איך מחשבים?</a></p>\n    </section>",
   "ctx": "family.js: return $t`<section class=\"card know money\">"
  },
  {
@@ -169,15 +173,15 @@
  },
  {
   "key": "הדוד הערב ({0}) בערך {1} מעלות",
-  "ctx": "family.js: return tankSvg(ev.T, ev.S).replace(/aria-label=\"[^\"]*\"/, `aria-label=\"${esc($t`הדוד הערב (${hhmm(sh.t)}) בערך ${Math.round(ev.T)} מעלות`)}\"`);"
+  "ctx": "family.js: return tankSvg(ev.T, ev.S, mood).replace(/aria-label=\"[^\"]*\"/, `aria-label=\"${esc($t`הדוד הערב (${hhmm(sh.t)}) בערך ${Math.round(ev.T)} מעלות`)}\"`);"
  },
  {
   "key": ", בחלק התחתון {0}",
-  "ctx": "family.js: return $t`<svg class=\"tank\" viewBox=\"0 0 64 112\" role=\"img\" aria-label=\"הדוד עכשיו בערך ${Math.round(T)} מעלות${S && af < 1 ? $t`, בחלק התחתון ${Math.round(S.b)}` : ''}\">"
+  "ctx": "family.js: return $t`<svg class=\"tank\" viewBox=\"0 -14 64 126\" role=\"img\" aria-label=\"הדוד עכשיו בערך ${Math.round(T)} מעלות${S && af < 1 ? $t`, בחלק התחתון ${Math.round(S.b)}` : ''}\">"
  },
  {
-  "key": "<svg class=\"tank\" viewBox=\"0 0 64 112\" role=\"img\" aria-label=\"הדוד עכשיו בערך {0} מעלות{1}\">\n      <defs><clipPath id=\"tankClip\"><rect x=\"8\" y=\"4\" width=\"48\" height=\"104\" rx=\"24\"/></clipPath></defs>\n      <rect x=\"8\" y=\"4\" width=\"48\" height=\"104\" rx=\"24\" fill=\"var(--bg)\"/>\n      {2}\n      <rect x=\"8\" y=\"4\" width=\"48\" height=\"104\" rx=\"24\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"2\"/>\n      <text x=\"32\" y=\"38\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"3\" paint-order=\"stroke\">{3}°</text>\n    </svg>",
-  "ctx": "family.js: return $t`<svg class=\"tank\" viewBox=\"0 0 64 112\" role=\"img\" aria-label=\"הדוד עכשיו בערך ${Math.round(T)} מעלות${S && af < 1 ? $t`, בחלק התחתון ${Math.round(S.b)}` : ''}\">"
+  "key": "<svg class=\"tank\" viewBox=\"0 -14 64 126\" role=\"img\" aria-label=\"הדוד עכשיו בערך {0} מעלות{1}\">\n      <defs><clipPath id=\"tankClip\"><rect x=\"8\" y=\"4\" width=\"48\" height=\"104\" rx=\"24\"/></clipPath></defs>\n      <rect x=\"8\" y=\"4\" width=\"48\" height=\"104\" rx=\"24\" fill=\"var(--bg)\"/>\n      {2}\n      <rect x=\"8\" y=\"4\" width=\"48\" height=\"104\" rx=\"24\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"2\"/>\n      {3}\n      <text x=\"32\" y=\"38\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"var(--ink)\" stroke=\"var(--surface)\" stroke-width=\"3\" paint-order=\"stroke\">{4}°</text>\n    </svg>",
+  "ctx": "family.js: return $t`<svg class=\"tank\" viewBox=\"0 -14 64 126\" role=\"img\" aria-label=\"הדוד עכשיו בערך ${Math.round(T)} מעלות${S && af < 1 ? $t`, בחלק התחתון ${Math.round(S.b)}` : ''}\">"
  },
  {
   "key": "חם עד הסוף",
@@ -268,6 +272,30 @@
   "ctx": "family.js: welcome.done = $t`✅ בסדר – נרשום את כל המקלחות תחת \"מישהו מהבית\".`;"
  },
  {
+  "key": "חם לי בבטן – השמש עשתה את שלה!",
+  "ctx": "family.js: const t = { hot: sh.isNow ? $t`חם לי בבטן – השמש עשתה את שלה!` : $t`עד הערב אהיה חם, אל תדאגו.`,"
+ },
+ {
+  "key": "עד הערב אהיה חם, אל תדאגו.",
+  "ctx": "family.js: const t = { hot: sh.isNow ? $t`חם לי בבטן – השמש עשתה את שלה!` : $t`עד הערב אהיה חם, אל תדאגו.`,"
+ },
+ {
+  "key": "יש לי מים חמים, אבל לא לכולם.",
+  "ctx": "family.js: warm: $t`יש לי מים חמים, אבל לא לכולם.`, cold: $t`ברררר, קר לי… תדליקו אותי?`,"
+ },
+ {
+  "key": "ברררר, קר לי… תדליקו אותי?",
+  "ctx": "family.js: warm: $t`יש לי מים חמים, אבל לא לכולם.`, cold: $t`ברררר, קר לי… תדליקו אותי?`,"
+ },
+ {
+  "key": "מתחמם… עוד קצת סבלנות.",
+  "ctx": "family.js: on: $t`מתחמם… עוד קצת סבלנות.`, rest: $t`כולם התקלחו – אני נח עכשיו.` }[mood];"
+ },
+ {
+  "key": "כולם התקלחו – אני נח עכשיו.",
+  "ctx": "family.js: on: $t`מתחמם… עוד קצת סבלנות.`, rest: $t`כולם התקלחו – אני נח עכשיו.` }[mood];"
+ },
+ {
   "key": "עכשיו",
   "ctx": "family.js: const when = sh.isNow ? $t`עכשיו` : $t`הערב`;"
  },
@@ -286,6 +314,14 @@
  {
   "key": "עם הדוד שדלוק עכשיו",
   "ctx": "family.js: const cond = !on ? $t`בלי להדליק דוד` : sh.isNow ? $t`עם מה שהדוד כבר חימם` : $t`עם הדוד שדלוק עכשיו`;"
+ },
+ {
+  "key": "כולם",
+  "ctx": "family.js: go = `<button type=\"button\" class=\"hero-go\" data-hero-boil=\"${he.p.minutes}\" data-who2=\"${esc($t`כולם`)}\">${$t`הדלקתי – תספור לי ${ltr(he.p.minutes)} דקות`}</button>`;"
+ },
+ {
+  "key": "הדלקתי – תספור לי {0} דקות",
+  "ctx": "family.js: go = `<button type=\"button\" class=\"hero-go\" data-hero-boil=\"${he.p.minutes}\" data-who2=\"${esc($t`כולם`)}\">${$t`הדלקתי – תספור לי ${ltr(he.p.minutes)} דקות`}</button>`;"
  },
  {
   "key": "כולם כבר התקלחו",
@@ -512,7 +548,7 @@
   "ctx": "family.js: ${learnableLogs().length < 3 ? $t`<p class=\"note\">זו הערכה כללית וזהירה לדוד ממוצע – עוד לא מכירים את הבית שלכם, אז מניחים מקלחות קצת ארוכות.</p>` : ''}"
  },
  {
-  "key": "<section class=\"card hero\">\n      {0}\n      <div class=\"hero-top\">\n        {1}\n        <div>{2}</div>\n      </div>\n      {3}\n      {4}\n      {5}\n      {6}\n      <div class=\"hero-strip\"><span>{7}</span><a href=\"#moreBox\" data-more>פרטים וגרפים ‹</a></div>\n    </section>",
+  "key": "<section class=\"card hero\">\n      {0}\n      <div class=\"hero-top\">\n        {1}\n        <div>{2}{3}</div>\n      </div>\n      {4}\n      {5}\n      {6}\n      {7}\n      {8}\n      <div class=\"hero-strip\"><span>{9}</span><a href=\"#moreBox\" data-more>פרטים וגרפים ‹</a></div>\n    </section>",
   "ctx": "family.js: box.innerHTML = $t`<section class=\"card hero\">"
  },
  {
@@ -648,8 +684,12 @@
   "ctx": "family.js: w.innerHTML = $t`<div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"${sheet.kind === 'log' ? $t`רישום מקלחת` : $t`הדוד החשמלי`}\" tabindex=\"-1\">"
  },
  {
+  "key": "🎉 השמש כבר חסכה לכם {0}!",
+  "ctx": "family.js: let left = (d.reached ? `<p class=\"goal-hit\">${$t`🎉 השמש כבר חסכה לכם ${ltr(shekels(d.reached))}!`}</p>` : '')"
+ },
+ {
   "key": "<p class=\"note\">אחרי המקלחת, לפי מה שסימנתם: בדוד כ-{0}.</p>",
-  "ctx": "family.js: let left = d.T1 != null && Math.abs(d.T1 - d.T0) >= 3 ? $t`<p class=\"note\">אחרי המקלחת, לפי מה שסימנתם: בדוד כ-${ltr(Math.round(d.T1) + '°')}.</p>` : '';"
+  "ctx": "family.js: + (d.T1 != null && Math.abs(d.T1 - d.T0) >= 3 ? $t`<p class=\"note\">אחרי המקלחת, לפי מה שסימנתם: בדוד כ-${ltr(Math.round(d.T1) + '°')}.</p>` : '');"
  },
  {
   "key": "יספיק ל-<b>{0} מתוך {1}</b> שעוד לא התקלחו",
@@ -677,7 +717,7 @@
  },
  {
   "key": "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>נרשם, תודה!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>💡 {4}</b>\n        {5}\n        <p class=\"note\">לפי המודל היו בדוד כ-{6} לפני המקלחת.</p>\n        <div class=\"know-h\">האתר מכיר אתכם<span>{7}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{8}%\"><i style=\"width:{9}%\"></i></div>\n      </div>\n      {10}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>סגירה</button>",
-  "ctx": "family.js: return $t`<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><p"
+  "ctx": "family.js: return withDudush(d, $t`<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hi"
  },
  {
   "key": " שומר ולומד…",
@@ -1248,7 +1288,7 @@
   "ctx": "index.html: <button>"
  },
  {
-  "key": "האתר בודק כמה שמש הייתה היום, ומכך מסיק לכמה אנשים יספיק דוד השמש.<br/>ככל שתשתמשו באתר יותר, הוא יכיר אתכם יותר וידייק את התחזית שלו.<br/><a href=\"faq.html\">שאלות ותשובות ❓</a> · <a href=\"contact.html\">צרו קשר ✉️</a>",
+  "key": "יודע כמה מים חמים יש לכם בדוד השמש – ומתי כדאי להדליק אותו.<br/><a href=\"faq.html\">שאלות ותשובות ❓</a> · <a href=\"contact.html\">צרו קשר ✉️</a>",
   "ctx": "index.html: <p>"
  },
  {
