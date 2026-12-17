@@ -12,8 +12,8 @@
   gtag('config', 'G-C3D1WL4QBC');
 </script>
 <meta charset="utf-8"/>
-<script src="../i18n/ru.js?v=20261216c"></script>
-<script src="../i18n.js?v=20261216c"></script>
+<script src="../i18n/ru.js?v=20261217a"></script>
+<script src="../i18n.js?v=20261217a"></script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Когда включать бойлер? Калькулятор солнечного бойлера по погоде | Doodush</title>
 <meta content="Сколько горячих душей будет вечером в солнечном бойлере? Бесплатный калькулятор по солнцу и облакам у вас: на сколько минут включить бойлер, когда лучше мыться – и он изучает ваш бойлер и вашу семью." name="description"/>
@@ -910,14 +910,22 @@
     try { known = localStorage.getItem(KEY) === '1'; } catch {}
     if (known) return;
     if (navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(a => { if (a.length) { mark(); hide(); } }).catch(() => {});
-    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    // iPhone never offers a prompt, and some Android browsers don't either: show instructions there
-    if (ios || (/android|mobile/i.test(navigator.userAgent) && !('onbeforeinstallprompt' in window))) btn.hidden = false;
+    const ua = navigator.userAgent;
+    const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const mobile = ios || /android|mobile/i.test(ua);
+    const macSafari = !mobile && /Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua);
+    const firefoxDesktop = !mobile && /Firefox/.test(ua);
+    // Always offered until it's installed: Chrome doesn't always send its install prompt (not yet, or not
+    // for weeks after someone dismissed it once), and then the button explains how to do it by hand
+    btn.hidden = false;
     btn.addEventListener('click', async () => {
       if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; return; }
       help.innerHTML = (ios
         ? $t`<p><b>התקנה באייפון:</b> לוחצים על כפתור השיתוף <span dir="ltr">⬆️</span> בתחתית Safari ← "הוסף למסך הבית" ← "הוסף".</p>`
-        : $t`<p><b>התקנה:</b> בתפריט הדפדפן (⋮) בוחרים "התקנת אפליקציה" או "הוספה למסך הבית".</p>`)
+        : mobile ? $t`<p><b>התקנה:</b> בתפריט הדפדפן (⋮) בוחרים "התקנת אפליקציה" או "הוספה למסך הבית".</p>`
+        : macSafari ? $t`<p><b>התקנה ב-Mac:</b> בתפריט "קובץ" בוחרים "הוסף ל-Dock".</p>`
+        : firefoxDesktop ? $t`<p>הדפדפן הזה לא מתקין אתרים כאפליקציה. אפשר לפתוח את האתר ב-Chrome או ב-Edge ולהתקין משם – או לשמור אותו במועדפים.</p>`
+        : $t`<p><b>התקנה במחשב:</b> לוחצים על סמל ההתקנה בסוף שורת הכתובת, או בתפריט הדפדפן (⋮) ← "התקנה" / "שמירה והתקנה".</p>`)
         + $t`<p class="note">האתר יופיע במסך הבית עם הלוגו, ויפתח כמו אפליקציה. <button type="button" class="linkish" id="installDone">כבר התקנתי – להסתיר</button></p>`;
       help.hidden = !help.hidden;
     });
@@ -925,7 +933,7 @@
   })();
 </script>
 <!-- ?v= changes with each release, so a phone never pairs a new page with an old cached script -->
-<script src="../config.js?v=20261216c"></script>
-<script src="../family.js?v=20261216c"></script>
+<script src="../config.js?v=20261217a"></script>
+<script src="../family.js?v=20261217a"></script>
 </body>
 </html>
