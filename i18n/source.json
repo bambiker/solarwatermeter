@@ -52,44 +52,52 @@
   "ctx": "family.js: return $t`🔗 משותף עם המשפחה${sync.last ? $t` · עודכן ` + new Date(sync.last).toLocaleTimeString(window.HWM_LOCALE || 'he-IL', { hour: '2-digit', minute: '2-digit' }) : ''}${sync.outbox.length ? $t` ·"
  },
  {
-  "key": "{0} צורך/ת יותר ממה שחשבנו – עכשיו כ-{1}% מדוד חם למקלחת.",
-  "ctx": "family.js: if (r > 1.08) parts.push($t`${m.name} צורך/ת יותר ממה שחשבנו – עכשיו כ-${share(m)}% מדוד חם למקלחת.`);"
+  "key": "המקלחות בבית ארוכות ממה שחשבתי – כ-{0}% ממני כשאני חם.",
+  "ctx": "family.js: if (r > 1.08) parts.push(isGeneric(m) ? $t`המקלחות בבית ארוכות ממה שחשבתי – כ-${share(m)}% ממני כשאני חם.` : $t`המקלחות של ${m.name} ארוכות ממה שחשבתי – כ-${share(m)}% ממני כשאני חם.`);"
  },
  {
-  "key": "{0} צורך/ת פחות ממה שחשבנו – עכשיו כ-{1}% מדוד חם למקלחת.",
-  "ctx": "family.js: else if (r < 0.93) parts.push($t`${m.name} צורך/ת פחות ממה שחשבנו – עכשיו כ-${share(m)}% מדוד חם למקלחת.`);"
+  "key": "המקלחות של {0} ארוכות ממה שחשבתי – כ-{1}% ממני כשאני חם.",
+  "ctx": "family.js: if (r > 1.08) parts.push(isGeneric(m) ? $t`המקלחות בבית ארוכות ממה שחשבתי – כ-${share(m)}% ממני כשאני חם.` : $t`המקלחות של ${m.name} ארוכות ממה שחשבתי – כ-${share(m)}% ממני כשאני חם.`);"
  },
  {
-  "key": "הדוד מתחמם מהשמש מהר יותר ממה שחשבנו.",
-  "ctx": "family.js: if (se > 1.08) parts.push($t`הדוד מתחמם מהשמש מהר יותר ממה שחשבנו.`);"
+  "key": "המקלחות בבית קצרות ממה שחשבתי – כ-{0}% ממני כשאני חם.",
+  "ctx": "family.js: else if (r < 0.93) parts.push(isGeneric(m) ? $t`המקלחות בבית קצרות ממה שחשבתי – כ-${share(m)}% ממני כשאני חם.` : $t`המקלחות של ${m.name} קצרות ממה שחשבתי – כ-${share(m)}% ממני כשאני חם.`);"
  },
  {
-  "key": "הדוד מתחמם מהשמש לאט יותר ממה שחשבנו.",
-  "ctx": "family.js: else if (se < 0.93) parts.push($t`הדוד מתחמם מהשמש לאט יותר ממה שחשבנו.`);"
+  "key": "המקלחות של {0} קצרות ממה שחשבתי – כ-{1}% ממני כשאני חם.",
+  "ctx": "family.js: else if (r < 0.93) parts.push(isGeneric(m) ? $t`המקלחות בבית קצרות ממה שחשבתי – כ-${share(m)}% ממני כשאני חם.` : $t`המקלחות של ${m.name} קצרות ממה שחשבתי – כ-${share(m)}% ממני כשאני חם.`);"
  },
  {
-  "key": "הדוד שומר חום בלילה טוב יותר ממה שחשבנו.",
-  "ctx": "family.js: if (st > 1.1) parts.push($t`הדוד שומר חום בלילה טוב יותר ממה שחשבנו.`);"
+  "key": "אני מתחמם מהשמש מהר יותר ממה שחשבתי.",
+  "ctx": "family.js: if (se > 1.08) parts.push($t`אני מתחמם מהשמש מהר יותר ממה שחשבתי.`);"
  },
  {
-  "key": "הדוד מתקרר בלילה מהר יותר ממה שחשבנו.",
-  "ctx": "family.js: else if (st < 0.9) parts.push($t`הדוד מתקרר בלילה מהר יותר ממה שחשבנו.`);"
+  "key": "אני מתחמם מהשמש לאט יותר ממה שחשבתי.",
+  "ctx": "family.js: else if (se < 0.93) parts.push($t`אני מתחמם מהשמש לאט יותר ממה שחשבתי.`);"
  },
  {
-  "key": "הדוד החשמלי מחמם מהר יותר ממה שחשבנו.",
-  "ctx": "family.js: if (sh > 1.08) parts.push($t`הדוד החשמלי מחמם מהר יותר ממה שחשבנו.`);"
+  "key": "אני שומר חום בלילה טוב יותר ממה שחשבתי.",
+  "ctx": "family.js: if (st > 1.1) parts.push($t`אני שומר חום בלילה טוב יותר ממה שחשבתי.`);"
  },
  {
-  "key": "הדוד החשמלי מחמם לאט יותר ממה שחשבנו.",
-  "ctx": "family.js: else if (sh < 0.93) parts.push($t`הדוד החשמלי מחמם לאט יותר ממה שחשבנו.`);"
+  "key": "אני מתקרר בלילה מהר יותר ממה שחשבתי.",
+  "ctx": "family.js: else if (st < 0.9) parts.push($t`אני מתקרר בלילה מהר יותר ממה שחשבתי.`);"
  },
  {
-  "key": "כנראה הולכים יותר מים חמים מחוץ למקלחות (כלים, ידיים, אורחים) ממה שחשבנו.",
-  "ctx": "family.js: if (cfg.bg - (before.bg || 0) >= 8) parts.push($t`כנראה הולכים יותר מים חמים מחוץ למקלחות (כלים, ידיים, אורחים) ממה שחשבנו.`);"
+  "key": "החימום החשמלי שלי מהיר ממה שחשבתי.",
+  "ctx": "family.js: if (sh > 1.08) parts.push($t`החימום החשמלי שלי מהיר ממה שחשבתי.`);"
  },
  {
-  "key": "הולכים פחות מים חמים מחוץ למקלחות ממה שחשבנו.",
-  "ctx": "family.js: else if ((before.bg || 0) - cfg.bg >= 8) parts.push($t`הולכים פחות מים חמים מחוץ למקלחות ממה שחשבנו.`);"
+  "key": "החימום החשמלי שלי איטי ממה שחשבתי.",
+  "ctx": "family.js: else if (sh < 0.93) parts.push($t`החימום החשמלי שלי איטי ממה שחשבתי.`);"
+ },
+ {
+  "key": "כנראה הולכים ממני יותר מים חמים מחוץ למקלחות (כלים, ידיים, אורחים) ממה שחשבתי.",
+  "ctx": "family.js: if (cfg.bg - (before.bg || 0) >= 8) parts.push($t`כנראה הולכים ממני יותר מים חמים מחוץ למקלחות (כלים, ידיים, אורחים) ממה שחשבתי.`);"
+ },
+ {
+  "key": "הולכים ממני פחות מים חמים מחוץ למקלחות ממה שחשבתי.",
+  "ctx": "family.js: else if ((before.bg || 0) - cfg.bg >= 8) parts.push($t`הולכים ממני פחות מים חמים מחוץ למקלחות ממה שחשבתי.`);"
  },
  {
   "key": "תואם את מה שכבר למדנו.",
@@ -125,11 +133,15 @@
  },
  {
   "key": "{0} מתוך {1}",
-  "ctx": "family.js: const say = (x) => x.total != null ? $t`${ltr(x.ok)} מתוך ${ltr(x.total)}` : $t`~${ltr(x.n)} מקלחות`;"
+  "ctx": "family.js: const say = (x) => x.total != null ? $t`${ltr(x.ok)} מתוך ${ltr(x.total)}` : x.n ? $t`~${ltr(x.n)} מקלחות` : $t`אין מים חמים`;"
  },
  {
   "key": "~{0} מקלחות",
-  "ctx": "family.js: const say = (x) => x.total != null ? $t`${ltr(x.ok)} מתוך ${ltr(x.total)}` : $t`~${ltr(x.n)} מקלחות`;"
+  "ctx": "family.js: const say = (x) => x.total != null ? $t`${ltr(x.ok)} מתוך ${ltr(x.total)}` : x.n ? $t`~${ltr(x.n)} מקלחות` : $t`אין מים חמים`;"
+ },
+ {
+  "key": "אין מים חמים",
+  "ctx": "family.js: const say = (x) => x.total != null ? $t`${ltr(x.ok)} מתוך ${ltr(x.total)}` : x.n ? $t`~${ltr(x.n)} מקלחות` : $t`אין מים חמים`;"
  },
  {
   "key": "{0} (עד {1})",
@@ -225,7 +237,11 @@
  },
  {
   "key": "<p class=\"note\">בערך {0} מקלחות חמות ברצף</p>",
-  "ctx": "family.js: return !p.rows.length ? $t`<p class=\"note\">בערך ${ltr(anonShowers(p.S0))} מקלחות חמות ברצף</p>`"
+  "ctx": "family.js: return !p.rows.length ? (anonShowers(p.S0) ? $t`<p class=\"note\">בערך ${ltr(anonShowers(p.S0))} מקלחות חמות ברצף</p>` : $t`<p class=\"advice warn\">🔌 אין מים חמים – צריך להדליק דוד</p>`)"
+ },
+ {
+  "key": "<p class=\"advice warn\">🔌 אין מים חמים – צריך להדליק דוד</p>",
+  "ctx": "family.js: return !p.rows.length ? (anonShowers(p.S0) ? $t`<p class=\"note\">בערך ${ltr(anonShowers(p.S0))} מקלחות חמות ברצף</p>` : $t`<p class=\"advice warn\">🔌 אין מים חמים – צריך להדליק דוד</p>`)"
  },
  {
   "key": "אפשר לכבות את הדוד",
@@ -245,15 +261,15 @@
  },
  {
   "key": "<p class=\"advice warn\">⚠️ הדוד כבר חם, אבל יספיק רק ל-{0} מתוך {1} ברצף – כדאי לפזר את המקלחות{2}</p>",
-  "ctx": "family.js: : p.minutes < 3 ? $t`<p class=\"advice warn\">⚠️ הדוד כבר חם, אבל יספיק רק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף – כדאי לפזר את המקלחות${why('heat-each-or-all')}</p>`"
+  "ctx": "family.js: : p.minutes < 3 && p.withHeater < p.total ? $t`<p class=\"advice warn\">⚠️ הדוד כבר חם, אבל יספיק רק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף – כדאי לפזר את המקלחות${why('heat-each-or-all')}</p>"
  },
  {
   "key": " – יספיק ל-{0} מתוך {1} ברצף{2}",
-  "ctx": "family.js: : $t`<p class=\"advice warn\">🔌 להדליק דוד כ-${ltr(p.minutes)} דקות לפני${p.withHeater < p.total ? $t` – יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף${why('heat-each-or-all')}` : why('how-lon"
+  "ctx": "family.js: : $t`<p class=\"advice warn\">🔌 להדליק דוד כ-${ltr(p.minutes)} דקות לפני המקלחת הראשונה${p.withHeater < p.total ? $t` – יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף${why('heat-each-or-all')}`"
  },
  {
-  "key": "<p class=\"advice warn\">🔌 להדליק דוד כ-{0} דקות לפני{1}</p>",
-  "ctx": "family.js: : $t`<p class=\"advice warn\">🔌 להדליק דוד כ-${ltr(p.minutes)} דקות לפני${p.withHeater < p.total ? $t` – יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף${why('heat-each-or-all')}` : why('how-lon"
+  "key": "<p class=\"advice warn\">🔌 להדליק דוד כ-{0} דקות לפני המקלחת הראשונה{1}</p>",
+  "ctx": "family.js: : $t`<p class=\"advice warn\">🔌 להדליק דוד כ-${ltr(p.minutes)} דקות לפני המקלחת הראשונה${p.withHeater < p.total ? $t` – יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף${why('heat-each-or-all')}`"
  },
  {
   "key": "<section class=\"card welcome\"><p>{0}</p>\n        <p class=\"note\">אחרי כל מקלחת לוחצים על \"התקלחתי\" בתחתית המסך, ומסמנים איך היו המים. <button type=\"button\" class=\"linkish\" id=\"wGo\">לנסות עכשיו</button></p></section>",
@@ -272,12 +288,20 @@
   "ctx": "family.js: welcome.done = $t`✅ בסדר – נרשום את כל המקלחות תחת \"מישהו מהבית\".`;"
  },
  {
+  "key": "חם לי בבטן – תודה על ההדלקה!",
+  "ctx": "family.js: const hotNow = cause === 'heater' ? $t`חם לי בבטן – תודה על ההדלקה!` : cause === 'sun' ? $t`חם לי בבטן – השמש עשתה את שלה!` : $t`חם לי בבטן!`;"
+ },
+ {
   "key": "חם לי בבטן – השמש עשתה את שלה!",
-  "ctx": "family.js: const t = { hot: sh.isNow ? $t`חם לי בבטן – השמש עשתה את שלה!` : $t`עד הערב אהיה חם, אל תדאגו.`,"
+  "ctx": "family.js: const hotNow = cause === 'heater' ? $t`חם לי בבטן – תודה על ההדלקה!` : cause === 'sun' ? $t`חם לי בבטן – השמש עשתה את שלה!` : $t`חם לי בבטן!`;"
+ },
+ {
+  "key": "חם לי בבטן!",
+  "ctx": "family.js: const hotNow = cause === 'heater' ? $t`חם לי בבטן – תודה על ההדלקה!` : cause === 'sun' ? $t`חם לי בבטן – השמש עשתה את שלה!` : $t`חם לי בבטן!`;"
  },
  {
   "key": "עד הערב אהיה חם, אל תדאגו.",
-  "ctx": "family.js: const t = { hot: sh.isNow ? $t`חם לי בבטן – השמש עשתה את שלה!` : $t`עד הערב אהיה חם, אל תדאגו.`,"
+  "ctx": "family.js: const t = { hot: sh.isNow ? hotNow : $t`עד הערב אהיה חם, אל תדאגו.`,"
  },
  {
   "key": "יש לי מים חמים, אבל לא לכולם.",
@@ -344,28 +368,20 @@
   "ctx": "family.js: <p class=\"note\">${n === 1 ? $t`בדוד נשאר מספיק לעוד מקלחת אחת בלי דוד` : n ? $t`בדוד נשאר מספיק לעוד ~${ltr(n)} מקלחות בלי דוד` : $t`למקלחת נוספת צריך להדליק דוד כ-${ltr(mins)} דקות`}</p>`;"
  },
  {
-  "key": "מספיק",
-  "ctx": "family.js: <div class=\"big\">${all ? (tn.total === 1 ? $t`מספיק` : $t`לכולם`) : tn.ok ? $t`ל־${ltr(tn.ok)} מתוך ${ltr(tn.total)}` : $t`לאף אחד`}</div>`;"
+  "key": "יש מים חמים!",
+  "ctx": "family.js: <div class=\"big\">${all ? (tn.total === 1 ? $t`יש מים חמים!` : $t`מים חמים לכולם!`) : tn.ok ? $t`מים חמים ל־${ltr(tn.ok)} מתוך ${ltr(tn.total)}` : $t`אין מים חמים`}</div>`;"
  },
  {
-  "key": "לכולם",
-  "ctx": "family.js: <div class=\"big\">${all ? (tn.total === 1 ? $t`מספיק` : $t`לכולם`) : tn.ok ? $t`ל־${ltr(tn.ok)} מתוך ${ltr(tn.total)}` : $t`לאף אחד`}</div>`;"
+  "key": "מים חמים לכולם!",
+  "ctx": "family.js: <div class=\"big\">${all ? (tn.total === 1 ? $t`יש מים חמים!` : $t`מים חמים לכולם!`) : tn.ok ? $t`מים חמים ל־${ltr(tn.ok)} מתוך ${ltr(tn.total)}` : $t`אין מים חמים`}</div>`;"
  },
  {
-  "key": "ל־{0} מתוך {1}",
-  "ctx": "family.js: <div class=\"big\">${all ? (tn.total === 1 ? $t`מספיק` : $t`לכולם`) : tn.ok ? $t`ל־${ltr(tn.ok)} מתוך ${ltr(tn.total)}` : $t`לאף אחד`}</div>`;"
+  "key": "מים חמים ל־{0} מתוך {1}",
+  "ctx": "family.js: <div class=\"big\">${all ? (tn.total === 1 ? $t`יש מים חמים!` : $t`מים חמים לכולם!`) : tn.ok ? $t`מים חמים ל־${ltr(tn.ok)} מתוך ${ltr(tn.total)}` : $t`אין מים חמים`}</div>`;"
  },
  {
-  "key": "לאף אחד",
-  "ctx": "family.js: <div class=\"big\">${all ? (tn.total === 1 ? $t`מספיק` : $t`לכולם`) : tn.ok ? $t`ל־${ltr(tn.ok)} מתוך ${ltr(tn.total)}` : $t`לאף אחד`}</div>`;"
- },
- {
-  "key": "<div class=\"k\">{0} ({1}) {2} יספיק</div>\n        <div class=\"big\">{3}</div>",
-  "ctx": "family.js: } else head = $t`<div class=\"k\">${when} (${ltr(hhmm(sh.t))}) ${cond} יספיק</div>"
- },
- {
-  "key": "<li class=\"ok\"><button type=\"button\" data-away=\"{0}\" aria-pressed=\"false\" disabled><span class=\"dot\">{1}</span>{2}<span class=\"st\">כבר התקלח/ה</span></button></li>",
-  "ctx": "family.js: if (done.has(m.id)) return $t`<li class=\"ok\"><button type=\"button\" data-away=\"${m.id}\" aria-pressed=\"false\" disabled><span class=\"dot\">${CHECK}</span>${esc(m.name)}<span class=\"st\">כבר התקלח/ה</span><"
+  "key": "<li class=\"ok\"><button type=\"button\" data-away=\"{0}\" aria-pressed=\"false\" disabled><span class=\"dot\">{1}</span>{2}<span class=\"st\">אחרי מקלחת</span></button></li>",
+  "ctx": "family.js: if (done.has(m.id)) return $t`<li class=\"ok\"><button type=\"button\" data-away=\"${m.id}\" aria-pressed=\"false\" disabled><span class=\"dot\">${CHECK}</span>${esc(m.name)}<span class=\"st\">אחרי מקלחת</span></"
  },
  {
   "key": "לא עכשיו",
@@ -492,24 +508,20 @@
   "ctx": "family.js: ${on ? '' : (() => { const th = heatThrough(he); return th && he.total - th.lead >= 5 ? $t`<p class=\"note\">אפשר גם להדליק כ-${ltr(th.lead)} דקות לפני המקלחת הראשונה ולהשאיר דלוק עד שכולם מתקלחים ברצף:"
  },
  {
-  "key": "{0}\n        {1}\n        {2}\n        {3}\n        {4}\n        <p class=\"note\">לחיצה על שם: לא מתקלח/ת {5} (לא בבית, התקלח/ה בבריכה…) – והחישוב מתעדכן.</p>",
-  "ctx": "family.js: body = $t`${reorder ? `<ul class=\"people order\">${list.map(moveRow).join('')}</ul>` : `<ul class=\"people\">${list.map(item).join('')}</ul>`}"
+  "key": "מישהו לא מתקלח עכשיו? לוחצים על השם (לא בבית, כבר התקלח בבריכה…) – והחשבון מתעדכן.",
+  "ctx": "family.js: <p class=\"note\">${sh.isNow ? $t`מישהו לא מתקלח עכשיו? לוחצים על השם (לא בבית, כבר התקלח בבריכה…) – והחשבון מתעדכן.` : $t`מישהו לא מתקלח הערב? לוחצים על השם (לא בבית, כבר התקלח בבריכה…) – והחשבון מתעדכ"
  },
  {
-  "key": "יספיק בערך ל־",
-  "ctx": "family.js: head = `<div class=\"k\">${when} (${ltr(hhmm(sh.t))}) ${cond} ${n ? $t`יספיק בערך ל־` : ''}</div>"
+  "key": "מישהו לא מתקלח הערב? לוחצים על השם (לא בבית, כבר התקלח בבריכה…) – והחשבון מתעדכן.",
+  "ctx": "family.js: <p class=\"note\">${sh.isNow ? $t`מישהו לא מתקלח עכשיו? לוחצים על השם (לא בבית, כבר התקלח בבריכה…) – והחשבון מתעדכן.` : $t`מישהו לא מתקלח הערב? לוחצים על השם (לא בבית, כבר התקלח בבריכה…) – והחשבון מתעדכ"
  },
  {
-  "key": "אין מים חמים",
-  "ctx": "family.js: <div class=\"big\">${n === 0 ? $t`אין מים חמים` : n === 1 ? $t`מקלחת אחת` : $t`${ltr(n)} מקלחות`}</div>"
+  "key": "מקלחת חמה אחת",
+  "ctx": "family.js: <div class=\"big\">${n === 0 ? $t`אין מים חמים` : n === 1 ? $t`מקלחת חמה אחת` : $t`~${ltr(n)} מקלחות חמות`}</div>"
  },
  {
-  "key": "מקלחת אחת",
-  "ctx": "family.js: <div class=\"big\">${n === 0 ? $t`אין מים חמים` : n === 1 ? $t`מקלחת אחת` : $t`${ltr(n)} מקלחות`}</div>"
- },
- {
-  "key": "{0} מקלחות",
-  "ctx": "family.js: <div class=\"big\">${n === 0 ? $t`אין מים חמים` : n === 1 ? $t`מקלחת אחת` : $t`${ltr(n)} מקלחות`}</div>"
+  "key": "~{0} מקלחות חמות",
+  "ctx": "family.js: <div class=\"big\">${n === 0 ? $t`אין מים חמים` : n === 1 ? $t`מקלחת חמה אחת` : $t`~${ltr(n)} מקלחות חמות`}</div>"
  },
  {
   "key": " באותה שעה",
@@ -640,7 +652,7 @@
   "ctx": "family.js: ${kept.some(r => r.min) ? `<ul class=\"who\">${kept.map(r => `<li>${!r.min ? $t`✅ ${esc(r.m.name)} – מספיק כבר` : r.after && !r.own ? (r.capped ? $t`⏳ ${esc(r.m.name)} – לא יספיק גם אם יישאר דלוק` : $t`"
  },
  {
-  "key": "<h2>🔥 הדוד דלוק מאז {0}</h2>\n          <p class=\"note\">{1}</p>\n          {2}\n          {3}\n          <button type=\"button\" class=\"big-btn primary\" data-sheet-boil-off>כיביתי את הדוד</button>",
+  "key": "<h2>🔥 הדוד דלוק מאז {0}</h2>\n          <p class=\"note\">{1}</p>\n          {2}\n          {3}\n          <button type=\"button\" class=\"big-btn primary\" data-sheet-boil-off=\"0\">כיביתי את הדוד</button>\n          {4}",
   "ctx": "family.js: html = on ? $t`<h2>🔥 הדוד דלוק מאז ${ltr(hhmm(on.t))}</h2>"
  },
  {
@@ -660,8 +672,12 @@
   "ctx": "family.js: ${each.length ? $t`<p class=\"k\">להדליק לפני המקלחת של:</p><div class=\"outs\">${each.map(r => $t`<button type=\"button\" data-sheet-boil=\"${r.min}\" data-who2=\"${esc(r.m.name)}\"><span>🔌 ${esc(r.m.name)} –"
  },
  {
+  "key": "<p class=\"advice ok\">✅ עכשיו יש מים חמים לכולם בלי דוד</p>",
+  "ctx": "family.js: : eve.rows.length ? (sh.isNow ? $t`<p class=\"advice ok\">✅ עכשיו יש מים חמים לכולם בלי דוד</p>` : $t`<p class=\"advice ok\">✅ הערב יספיק לכולם בלי דוד</p>`) : ''}"
+ },
+ {
   "key": "<p class=\"advice ok\">✅ הערב יספיק לכולם בלי דוד</p>",
-  "ctx": "family.js: : eve.rows.length ? $t`<p class=\"advice ok\">✅ הערב יספיק לכולם בלי דוד</p>` : ''}"
+  "ctx": "family.js: : eve.rows.length ? (sh.isNow ? $t`<p class=\"advice ok\">✅ עכשיו יש מים חמים לכולם בלי דוד</p>` : $t`<p class=\"advice ok\">✅ הערב יספיק לכולם בלי דוד</p>`) : ''}"
  },
  {
   "key": "<button type=\"button\" data-sheet-boil=\"{0}\">{1} דק׳</button>",
@@ -684,6 +700,26 @@
   "ctx": "family.js: w.innerHTML = $t`<div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"${sheet.kind === 'log' ? $t`רישום מקלחת` : $t`הדוד החשמלי`}\" tabindex=\"-1\">"
  },
  {
+  "key": "תודה, {0}!",
+  "ctx": "family.js: return d.generic ? html : html.replace(/<h2>[^<]*<\\/h2>/, `<h2>${$t`תודה, ${esc(d.name)}!`}</h2>`);"
+ },
+ {
+  "key": "כיביתי קודם:",
+  "ctx": "family.js: return `<div class=\"off-earlier\"><span class=\"note\">${$t`כיביתי קודם:`}</span>"
+ },
+ {
+  "key": "לפני {0} דק׳",
+  "ctx": "family.js: ${ago.map(m => `<button type=\"button\" class=\"chip\" data-sheet-boil-off=\"${m}\">${$t`לפני ${ltr(m)} דק׳`}</button>`).join('')}"
+ },
+ {
+  "key": "בשעה",
+  "ctx": "family.js: <label class=\"note\">${$t`בשעה`} <input id=\"boilOffAt\" type=\"time\" value=\"${hhmm(now)}\"></label>"
+ },
+ {
+  "key": "עדכון",
+  "ctx": "family.js: <button type=\"button\" class=\"chip\" data-sheet-boil-off-at>${$t`עדכון`}</button></div>`;"
+ },
+ {
   "key": "🎉 השמש כבר חסכה לכם {0}!",
   "ctx": "family.js: let left = (d.reached ? `<p class=\"goal-hit\">${$t`🎉 השמש כבר חסכה לכם ${ltr(shekels(d.reached))}!`}</p>` : '')"
  },
@@ -692,20 +728,24 @@
   "ctx": "family.js: + (d.T1 != null && Math.abs(d.T1 - d.T0) >= 3 ? $t`<p class=\"note\">אחרי המקלחת, לפי מה שסימנתם: בדוד כ-${ltr(Math.round(d.T1) + '°')}.</p>` : '');"
  },
  {
+  "key": "<p>מה נשאר עכשיו: <b>אין מים חמים</b> למי שעוד לא התקלח – צריך להדליק דוד.</p>",
+  "ctx": "family.js: left += p.total && !ok ? $t`<p>מה נשאר עכשיו: <b>אין מים חמים</b> למי שעוד לא התקלח – צריך להדליק דוד.</p>` : $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא"
+ },
+ {
   "key": "יספיק ל-<b>{0} מתוך {1}</b> שעוד לא התקלחו",
-  "ctx": "family.js: left += $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד"
+  "ctx": "family.js: left += p.total && !ok ? $t`<p>מה נשאר עכשיו: <b>אין מים חמים</b> למי שעוד לא התקלח – צריך להדליק דוד.</p>` : $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא"
  },
  {
   "key": "יספיק לעוד <b>~{0} מקלחות</b>",
-  "ctx": "family.js: left += $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד"
+  "ctx": "family.js: left += p.total && !ok ? $t`<p>מה נשאר עכשיו: <b>אין מים חמים</b> למי שעוד לא התקלח – צריך להדליק דוד.</p>` : $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא"
  },
  {
   "key": "<b>אין עוד מים חמים</b> בלי להדליק דוד",
-  "ctx": "family.js: left += $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד"
+  "ctx": "family.js: left += p.total && !ok ? $t`<p>מה נשאר עכשיו: <b>אין מים חמים</b> למי שעוד לא התקלח – צריך להדליק דוד.</p>` : $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא"
  },
  {
   "key": "<p>מה נשאר עכשיו: {0}.</p>",
-  "ctx": "family.js: left += $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד"
+  "ctx": "family.js: left += p.total && !ok ? $t`<p>מה נשאר עכשיו: <b>אין מים חמים</b> למי שעוד לא התקלח – צריך להדליק דוד.</p>` : $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא"
  },
  {
   "key": "זה תואם את מה שכבר למדנו",
