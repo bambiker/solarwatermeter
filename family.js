@@ -749,20 +749,20 @@
     const parts = [];
     if (m && before.liters !== need(m)) {
       const r = need(m) / before.liters;
-      if (r > 1.08) parts.push($t`${m.name} צורך/ת יותר ממה שחשבנו – עכשיו כ-${share(m)}% מדוד חם למקלחת.`);
-      else if (r < 0.93) parts.push($t`${m.name} צורך/ת פחות ממה שחשבנו – עכשיו כ-${share(m)}% מדוד חם למקלחת.`);
+      if (r > 1.08) parts.push(isGeneric(m) ? $t`המקלחות בבית ארוכות ממה שחשבתי – כ-${share(m)}% ממני כשאני חם.` : $t`המקלחות של ${m.name} ארוכות ממה שחשבתי – כ-${share(m)}% ממני כשאני חם.`);
+      else if (r < 0.93) parts.push(isGeneric(m) ? $t`המקלחות בבית קצרות ממה שחשבתי – כ-${share(m)}% ממני כשאני חם.` : $t`המקלחות של ${m.name} קצרות ממה שחשבתי – כ-${share(m)}% ממני כשאני חם.`);
     }
     const se = cfg.eff / before.eff;
-    if (se > 1.08) parts.push($t`הדוד מתחמם מהשמש מהר יותר ממה שחשבנו.`);
-    else if (se < 0.93) parts.push($t`הדוד מתחמם מהשמש לאט יותר ממה שחשבנו.`);
+    if (se > 1.08) parts.push($t`אני מתחמם מהשמש מהר יותר ממה שחשבתי.`);
+    else if (se < 0.93) parts.push($t`אני מתחמם מהשמש לאט יותר ממה שחשבתי.`);
     const st = cfg.tau / before.tau;
-    if (st > 1.1) parts.push($t`הדוד שומר חום בלילה טוב יותר ממה שחשבנו.`);
-    else if (st < 0.9) parts.push($t`הדוד מתקרר בלילה מהר יותר ממה שחשבנו.`);
+    if (st > 1.1) parts.push($t`אני שומר חום בלילה טוב יותר ממה שחשבתי.`);
+    else if (st < 0.9) parts.push($t`אני מתקרר בלילה מהר יותר ממה שחשבתי.`);
     const sh = cfg.heaterEff / before.heaterEff;
-    if (sh > 1.08) parts.push($t`הדוד החשמלי מחמם מהר יותר ממה שחשבנו.`);
-    else if (sh < 0.93) parts.push($t`הדוד החשמלי מחמם לאט יותר ממה שחשבנו.`);
-    if (cfg.bg - (before.bg || 0) >= 8) parts.push($t`כנראה הולכים יותר מים חמים מחוץ למקלחות (כלים, ידיים, אורחים) ממה שחשבנו.`);
-    else if ((before.bg || 0) - cfg.bg >= 8) parts.push($t`הולכים פחות מים חמים מחוץ למקלחות ממה שחשבנו.`);
+    if (sh > 1.08) parts.push($t`החימום החשמלי שלי מהיר ממה שחשבתי.`);
+    else if (sh < 0.93) parts.push($t`החימום החשמלי שלי איטי ממה שחשבתי.`);
+    if (cfg.bg - (before.bg || 0) >= 8) parts.push($t`כנראה הולכים ממני יותר מים חמים מחוץ למקלחות (כלים, ידיים, אורחים) ממה שחשבתי.`);
+    else if ((before.bg || 0) - cfg.bg >= 8) parts.push($t`הולכים ממני פחות מים חמים מחוץ למקלחות ממה שחשבתי.`);
     return parts.length ? parts.join(' ') : SAME;
   }
   const SAME = $t`תואם את מה שכבר למדנו.`;
@@ -1010,7 +1010,7 @@
       return { n: anonShowers(p.S0) }; // nobody listed: showers of the default (or learned 'someone') size
     };
     const tonight = at(t, away), yday = at(t - DAY), tmrw = at(t + DAY);
-    const say = (x) => x.total != null ? $t`${ltr(x.ok)} מתוך ${ltr(x.total)}` : $t`~${ltr(x.n)} מקלחות`;
+    const say = (x) => x.total != null ? $t`${ltr(x.ok)} מתוך ${ltr(x.total)}` : x.n ? $t`~${ltr(x.n)} מקלחות` : $t`אין מים חמים`;
     return { tonight, yday, tmrw, t, say, isNow, slot, away, done };
   }
 
@@ -1236,11 +1236,11 @@
 
   // What to do about the boiler for a slot's plan (running: the boiler is on right now)
   function adviceHtml(p, running) {
-    return !p.rows.length ? $t`<p class="note">בערך ${ltr(anonShowers(p.S0))} מקלחות חמות ברצף</p>`
+    return !p.rows.length ? (anonShowers(p.S0) ? $t`<p class="note">בערך ${ltr(anonShowers(p.S0))} מקלחות חמות ברצף</p>` : $t`<p class="advice warn">🔌 אין מים חמים – צריך להדליק דוד</p>`)
       : p.minutes === 0 ? `<p class="advice ok">✅ ${running ? $t`אפשר לכבות את הדוד` : $t`אין צורך להדליק דוד`}</p>`
       : running && p.minutes >= 3 ? $t`<p class="advice warn">🔥 הדוד דלוק – צריך עוד כ-${ltr(p.minutes)} דקות${untilAt(p.minutes) + (p.withHeater < p.total ? $t` (יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף)${why('heat-each-or-all')}` : why('how-long'))}</p>`
-      : p.minutes < 3 ? $t`<p class="advice warn">⚠️ הדוד כבר חם, אבל יספיק רק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף – כדאי לפזר את המקלחות${why('heat-each-or-all')}</p>`
-      : $t`<p class="advice warn">🔌 להדליק דוד כ-${ltr(p.minutes)} דקות לפני${p.withHeater < p.total ? $t` – יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף${why('heat-each-or-all')}` : why('how-long')}</p>`;
+      : p.minutes < 3 && p.withHeater < p.total ? $t`<p class="advice warn">⚠️ הדוד כבר חם, אבל יספיק רק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף – כדאי לפזר את המקלחות${why('heat-each-or-all')}</p>`
+      : $t`<p class="advice warn">🔌 להדליק דוד כ-${ltr(p.minutes)} דקות לפני המקלחת הראשונה${p.withHeater < p.total ? $t` – יספיק ל-${ltr(p.withHeater)} מתוך ${ltr(p.total)} ברצף${why('heat-each-or-all')}` : why('how-long')}</p>`;
   }
 
   function slotCard(title, t, slot, now) {
@@ -1314,8 +1314,14 @@
   // ---------- At a glance: the answer first, before the charts ----------
   // The tank now, and who tonight's showers are enough for – the one question people come with
   // what דּוּדוּשׁ says on the main card, in one short line
-  function say(mood, sh) {
-    const t = { hot: sh.isNow ? $t`חם לי בבטן – השמש עשתה את שלה!` : $t`עד הערב אהיה חם, אל תדאגו.`,
+  // where the heat came from: a run of the heater in the last hours, else the sun today, else what's left over
+  function heatCause(now, sunToday) {
+    if (fam.boilers.some(b => b.t <= now && runEnd(b, now) - b.t >= 3 * 60000 && now - runEnd(b, now) < 6 * HOUR)) return 'heater';
+    return sunToday && sunToday.soFar >= 4 ? 'sun' : 'kept';
+  }
+  function say(mood, sh, cause) {
+    const hotNow = cause === 'heater' ? $t`חם לי בבטן – תודה על ההדלקה!` : cause === 'sun' ? $t`חם לי בבטן – השמש עשתה את שלה!` : $t`חם לי בבטן!`;
+    const t = { hot: sh.isNow ? hotNow : $t`עד הערב אהיה חם, אל תדאגו.`,
       warm: $t`יש לי מים חמים, אבל לא לכולם.`, cold: $t`ברררר, קר לי… תדליקו אותי?`,
       on: $t`מתחמם… עוד קצת סבלנות.`, rest: $t`כולם התקלחו – אני נח עכשיו.` }[mood];
     return t ? `<p class="say">${t}</p>` : '';
@@ -1340,17 +1346,17 @@
       if (!tn.total) {
         // nobody left to shower: say so, and what's still in the tank for anyone who wants one after all
         const n = anonShowers(he.p.S0), mins = minutesFor(he.p.S0, planNeed(null)).min;
-        head = `<div class="k">${when} (${ltr(hhmm(sh.t))})</div>
+        head = `<div class="k">${when} · ${ltr(hhmm(sh.t))}</div>
           <div class="big">${sh.done.size ? $t`כולם כבר התקלחו` : $t`אף אחד לא מתקלח`}</div>
           <p class="note">${n === 1 ? $t`בדוד נשאר מספיק לעוד מקלחת אחת בלי דוד` : n ? $t`בדוד נשאר מספיק לעוד ~${ltr(n)} מקלחות בלי דוד` : $t`למקלחת נוספת צריך להדליק דוד כ-${ltr(mins)} דקות`}</p>`;
-      } else head = $t`<div class="k">${when} (${ltr(hhmm(sh.t))}) ${cond} יספיק</div>
-        <div class="big">${all ? (tn.total === 1 ? $t`מספיק` : $t`לכולם`) : tn.ok ? $t`ל־${ltr(tn.ok)} מתוך ${ltr(tn.total)}` : $t`לאף אחד`}</div>`;
+      } else head = `<div class="k">${when} · ${ltr(hhmm(sh.t))} · ${cond}</div>
+        <div class="big">${all ? (tn.total === 1 ? $t`יש מים חמים!` : $t`מים חמים לכולם!`) : tn.ok ? $t`מים חמים ל־${ltr(tn.ok)} מתוך ${ltr(tn.total)}` : $t`אין מים חמים`}</div>`;
       const row = new Map((kept || he.rows).map(r => [r.m.id, r]));
       const done = sh.done;
       const seen = new Set();
       const item = (m) => {
         const r = row.get(m.id);
-        if (done.has(m.id)) return $t`<li class="ok"><button type="button" data-away="${m.id}" aria-pressed="false" disabled><span class="dot">${CHECK}</span>${esc(m.name)}<span class="st">כבר התקלח/ה</span></button></li>`;
+        if (done.has(m.id)) return $t`<li class="ok"><button type="button" data-away="${m.id}" aria-pressed="false" disabled><span class="dot">${CHECK}</span>${esc(m.name)}<span class="st">אחרי מקלחת</span></button></li>`;
         if (!r) return `<li class="away"><button type="button" data-away="${m.id}" aria-pressed="true"><span class="dot"></span>${esc(m.name)}<span class="st">${sh.isNow ? $t`לא עכשיו` : $t`לא הערב`}</span></button></li>`;
         // with the boiler on, each name shows only its own part (the advice under the list gives the total)
         const st = !r.min ? (on ? $t`מספיק כבר` : $t`בלי דוד`)
@@ -1382,12 +1388,12 @@
         ${on ? (tn.total ? keepOnAdvice(kept) : '')
           : he.total ? $t`<p class="advice warn">🔌 כל אחד מדליק את הדוד לפני המקלחת שלו, לפי הדקות שליד השם – סה״כ כ-${ltr(he.total)} דקות.${why('heat-each-or-all')}</p>` : ''}
         ${on ? '' : (() => { const th = heatThrough(he); return th && he.total - th.lead >= 5 ? $t`<p class="note">אפשר גם להדליק כ-${ltr(th.lead)} דקות לפני המקלחת הראשונה ולהשאיר דלוק עד שכולם מתקלחים ברצף: הדוד ממשיך לחמם בזמן המקלחות, אז כולם מסיימים כ-${ltr(he.total - th.lead)} דקות מוקדם יותר. החשמל כמעט זהה (כ-${ltr(th.total)} דקות דוד) – אבל מים חמים "שלא נגמרים" נוטים להאריך מקלחות.</p>` : ''; })()}
-        <p class="note">לחיצה על שם: לא מתקלח/ת ${sh.isNow ? $t`עכשיו` : $t`הערב`} (לא בבית, התקלח/ה בבריכה…) – והחישוב מתעדכן.</p>`;
+        <p class="note">${sh.isNow ? $t`מישהו לא מתקלח עכשיו? לוחצים על השם (לא בבית, כבר התקלח בבריכה…) – והחשבון מתעדכן.` : $t`מישהו לא מתקלח הערב? לוחצים על השם (לא בבית, כבר התקלח בבריכה…) – והחשבון מתעדכן.`}</p>`;
     } else {
       const n = tn.n;
       mood = on ? 'on' : n >= 3 ? 'hot' : n ? 'warm' : 'cold';
-      head = `<div class="k">${when} (${ltr(hhmm(sh.t))}) ${cond} ${n ? $t`יספיק בערך ל־` : ''}</div>
-        <div class="big">${n === 0 ? $t`אין מים חמים` : n === 1 ? $t`מקלחת אחת` : $t`${ltr(n)} מקלחות`}</div>
+      head = `<div class="k">${when} · ${ltr(hhmm(sh.t))} · ${cond}</div>
+        <div class="big">${n === 0 ? $t`אין מים חמים` : n === 1 ? $t`מקלחת חמה אחת` : $t`~${ltr(n)} מקלחות חמות`}</div>
         <div class="icons">${Array(Math.min(n, 8)).fill(SHOWER).join('')}<span class="off">${SHOWER}</span></div>`;
     }
     const sunLeft = sunToday && !sh.isNow ? sunToday.total - sunToday.soFar : 0;
@@ -1400,7 +1406,7 @@
       ${seg}
       <div class="hero-top">
         ${heroTank(now, sh, cur, curS, mood)}
-        <div>${say(mood, sh)}${head}</div>
+        <div>${say(mood, sh, heatCause(now, sunToday))}${head}</div>
       </div>
       ${go}
       ${sunLeft >= 1 ? $t`<p class="note">☀️ הדוד עוד יתחמם מהשמש בכ-${ltr('+' + Math.round(sunLeft) + '°')} עד הערב</p>` : ''}
@@ -1581,13 +1587,14 @@
           <p class="note">${on.min != null ? $t`ייכבה בערך ב-${ltr(hhmm(on.t + on.min * 60000))}` : $t`${ltr(mins)} דק׳ עד עכשיו`}</p>
           ${kept.some(r => r.min) ? `<ul class="who">${kept.map(r => `<li>${!r.min ? $t`✅ ${esc(r.m.name)} – מספיק כבר` : r.after && !r.own ? (r.capped ? $t`⏳ ${esc(r.m.name)} – לא יספיק גם אם יישאר דלוק` : $t`✅ ${esc(r.m.name)} – בלי תוספת`) : r.after ? $t`⏳ ${esc(r.m.name)} – עוד ${ltr(r.own)} דק׳ אחרי הקודמים${r.capped ? $t` (גם אז לא עד הסוף)` : ''}` : $t`⏳ ${esc(r.m.name)} – עוד ${ltr(r.own)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`}${r.min && r.own && !r.capped ? untilAt(r.min) : ''}</li>`).join('')}</ul>` : ''}
           ${eve.rows.length ? keepOnAdvice(kept) : adviceHtml(eve, true)}
-          <button type="button" class="big-btn primary" data-sheet-boil-off>כיביתי את הדוד</button>`
+          <button type="button" class="big-btn primary" data-sheet-boil-off="0">כיביתי את הדוד</button>
+          ${offEarlier(on, now)}`
         : $t`<h2>הדלקתם את הדוד? לכמה זמן?</h2>
           ${each.length ? $t`<p class="k">להדליק לפני המקלחת של:</p><div class="outs">${each.map(r => $t`<button type="button" data-sheet-boil="${r.min}" data-who2="${esc(r.m.name)}"><span>🔌 ${esc(r.m.name)} – ${ltr(r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}</span></button>`).join('')}${
             // once for everyone, then all shower one after another (the thermostat may stop it short of everyone)
             eve.rows.length > 1 && eve.minutes > 0 ? $t`<button type="button" data-sheet-boil="${eve.minutes}" data-who2="כולם"><span>🔌 לכולם ברצף – ${ltr(eve.minutes)} דק׳${eve.withHeater < eve.total ? $t` (יספיק ל-${ltr(eve.withHeater)} מתוך ${ltr(eve.total)})` : ''}</span></button>` : ''}</div>
             <p class="k">או לבחור זמן:</p>`
-            : eve.rows.length ? $t`<p class="advice ok">✅ הערב יספיק לכולם בלי דוד</p>` : ''}
+            : eve.rows.length ? (sh.isNow ? $t`<p class="advice ok">✅ עכשיו יש מים חמים לכולם בלי דוד</p>` : $t`<p class="advice ok">✅ הערב יספיק לכולם בלי דוד</p>`) : ''}
           <div class="boil-grid">${[10, 20, 30, 45, 60, 90].map(m => $t`<button type="button" data-sheet-boil="${m}">${ltr(m)} דק׳</button>`).join('')}
             <button type="button" class="wide" data-sheet-boil="open">עד שאכבה</button></div>
           <p class="note">⏰ בזמן שהדוד דולק תופיע ספירה לאחור, והאתר ישאיר את המסך דלוק – ובסוף יצפצף (כל עוד האתר פתוח; במצב שקט – בלי צליל). הדלקה מלפני כמה שעות? אפשר לרשום אותה בדיעבד בלשונית "יומן".</p>`;
@@ -1598,7 +1605,18 @@
     document.body.style.overflow = 'hidden';
   }
 
-  const withDudush = (d, html) => html.replace(/<div class="done-ic">[\s\S]*?<\/svg><\/div>/, `<div class="done-ic dudush">${tankSvg(d.T1 ?? d.T0, null, 'happy')}</div>`);
+  const withDudush = (d, html) => {
+    html = html.replace(/<div class="done-ic">[\s\S]*?<\/svg><\/div>/, `<div class="done-ic dudush">${tankSvg(d.T1 ?? d.T0, null, 'happy')}</div>`);
+    return d.generic ? html : html.replace(/<h2>[^<]*<\/h2>/, `<h2>${$t`תודה, ${esc(d.name)}!`}</h2>`);
+  };
+  // switched off a while ago and only logging it now: a few minutes back, or the time it went off
+  function offEarlier(run, now) {
+    const ran = (now - run.t) / 60000, ago = [5, 10, 15, 30].filter(m => m < ran - 1);
+    return `<div class="off-earlier"><span class="note">${$t`כיביתי קודם:`}</span>
+      ${ago.map(m => `<button type="button" class="chip" data-sheet-boil-off="${m}">${$t`לפני ${ltr(m)} דק׳`}</button>`).join('')}
+      <label class="note">${$t`בשעה`} <input id="boilOffAt" type="time" value="${hhmm(now)}"></label>
+      <button type="button" class="chip" data-sheet-boil-off-at>${$t`עדכון`}</button></div>`;
+  }
   function doneHtml(now) {
     const d = sheet.done;
     const same = d.lesson === SAME;
@@ -1610,7 +1628,7 @@
       const away = new Set(fam.logs.filter(l => l.t <= at && at - l.t < 4 * HOUR).map(l => l.member));
       const p = plan(at, 'evening', [], away);
       const ok = p.rows.filter(r => r.st === 'ok').length;
-      left += $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד מים חמים</b> בלי להדליק דוד`}.</p>`;
+      left += p.total && !ok ? $t`<p>מה נשאר עכשיו: <b>אין מים חמים</b> למי שעוד לא התקלח – צריך להדליק דוד.</p>` : $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד מים חמים</b> בלי להדליק דוד`}.</p>`;
     }
     return withDudush(d, $t`<div class="done-ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <div class="done-h"><h2>נרשם, תודה!</h2><p class="note">${esc(d.name)} · ${dayWord(d.t, now)} ${ltr(hhmm(d.t))} · ${OUT[d.outcome].t}</p></div>
@@ -1650,7 +1668,7 @@
     // about shower temperature however hot it was thought to be; only "added cold water" keeps the earlier heat
     const T1 = run(l.t + 60000).T;
     const money1 = savedNow(Date.now()), reached = GOALS.filter(g => money0 < g && money1 >= g).pop() || null;
-    sheet.done = { name: m.name, t, outcome, T0, T1, lesson: text, k0, k1: knowledge().pct, reached };
+    sheet.done = { name: m.name, generic: isGeneric(m), t, outcome, T0, T1, lesson: text, k0, k1: knowledge().pct, reached };
     renderSheet();
   }
 
@@ -1686,9 +1704,16 @@
     else if (d.sheetBoil) {
       startBoiler(d.sheetBoil === 'open' ? null : +d.sheetBoil, d.who2 || null);
       closeSheet();
-    } else if (d.sheetBoilOff != null) {
-      const r = activeRun(Date.now());
-      if (r) commit([{ op: 'boiler', b: { id: r.id, min: Math.floor((Date.now() - r.t) / 600) / 100 } }]); // rounded down so the run has ended by now
+    } else if (d.sheetBoilOff != null || d.sheetBoilOffAt != null) {
+      const now = Date.now(), r = activeRun(now);
+      let end = now - (+d.sheetBoilOff || 0) * 60000;
+      if (d.sheetBoilOffAt != null) { // a clock time today (or yesterday, if it's later than now)
+        const v = $('boilOffAt') && $('boilOffAt').value;
+        if (!v) return;
+        end = dayStart(now) + (+v.slice(0, 2)) * HOUR + (+v.slice(3, 5)) * 60000;
+        if (end > now) end -= DAY;
+      }
+      if (r && end > r.t) commit([{ op: 'boiler', b: { id: r.id, min: Math.floor((Math.min(end, now) - r.t) / 600) / 100 } }]); // rounded down so the run has ended by then
       closeSheet();
     }
   });
