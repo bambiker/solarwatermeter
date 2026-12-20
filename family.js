@@ -1733,6 +1733,44 @@
     }
   }
 
+  // ---------- Telling friends ----------
+  // The page in the language it's shown in, a line that says what it is, and the apps people share with
+  const shareUrl = () => { const c = document.querySelector('link[rel="canonical"]'); return c ? c.href : location.origin + location.pathname.replace(/index\.html$/, ''); };
+  const shareText = () => $t`דּוּדוּשׁ יודע כמה מים חמים יש לכם בדוד השמש – ומתי להדליק אותו. בחינם:`;
+  function shareCard() {
+    const u = encodeURIComponent(shareUrl()), t = encodeURIComponent(shareText()), both = encodeURIComponent(shareText() + ' ' + shareUrl());
+    const apps = [['WhatsApp', `https://wa.me/?text=${both}`, '#128c4a'], ['Telegram', `https://t.me/share/url?url=${u}&text=${t}`, '#1c7fb5'],
+      ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`, '#1466d4'], ['X', `https://x.com/intent/post?text=${t}&url=${u}`, 'var(--ink)'],
+      [$t`מייל`, `mailto:?subject=${encodeURIComponent($t`דּוּדוּשׁ`)}&body=${both}`, 'var(--ink-2)']];
+    return `<div class="card share-card" id="shareCard" data-pane="settings">
+      <b>${$t`📤 שתפו את דּוּדוּשׁ`}</b>
+      <p class="note">${$t`יש לכם חברים עם דוד שמש? שלחו להם – זה בחינם.`}</p>
+      <div class="share-row">
+        ${navigator.share ? `<button type="button" class="share-btn native" data-share-native>${$t`שיתוף…`}</button>` : ''}
+        ${apps.map(([n, href, c]) => `<a class="share-btn" style="--c:${c}" href="${href}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}
+        <button type="button" class="share-btn" data-share-copy>${$t`העתקת קישור`}</button>
+      </div>
+    </div>`;
+  }
+  async function shareNative() {
+    try { await navigator.share({ title: $t`דּוּדוּשׁ`, text: shareText(), url: shareUrl() }); return true; } catch (e) { return e && e.name === 'AbortError'; }
+  }
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-share-native], [data-share-copy], [data-share]');
+    if (!b) return;
+    e.preventDefault();
+    if (b.hasAttribute('data-share-copy')) {
+      try { await navigator.clipboard.writeText(shareUrl()); showToast($t`הקישור הועתק`, null, 2500); } catch { prompt($t`העתקת קישור`, shareUrl()); }
+      return;
+    }
+    // the footer's "share": the phone's own share menu, else the card with the apps
+    if (b.hasAttribute('data-share') && navigator.share && await shareNative()) return;
+    if (b.hasAttribute('data-share-native')) { await shareNative(); return; }
+    const tab = document.querySelector('#tabs [data-tab="settings"]');
+    if (tab) tab.click();
+    setTimeout(() => { const c = $('shareCard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50);
+  });
+
   function renderSection() {
     const root = $('family');
     $('locHome').appendChild($('locCard')); // take it out before the section is rebuilt
@@ -1922,6 +1960,7 @@
       <p class="note">שאלה, רעיון לשיפור, או משהו שלא עובד? נשמח לשמוע.</p>
       <a class="btn" href="contact.html">לשליחת הודעה</a> <a href="faq.html">או לשאלות ותשובות</a>
     </div>`;
+    root.querySelector('.contact-card').insertAdjacentHTML('beforebegin', shareCard());
 
     drawTankChart($('tankChart'), now);
     placeHome();

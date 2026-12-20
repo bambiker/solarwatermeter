@@ -772,6 +772,38 @@
   "ctx": "family.js: $('family').innerHTML = $t`<p class=\"card fam err\">שגיאה בהצגת מצב הדוד: ${esc(err.message)}</p>`;"
  },
  {
+  "key": "דּוּדוּשׁ יודע כמה מים חמים יש לכם בדוד השמש – ומתי להדליק אותו. בחינם:",
+  "ctx": "family.js: const shareText = () => $t`דּוּדוּשׁ יודע כמה מים חמים יש לכם בדוד השמש – ומתי להדליק אותו. בחינם:`;"
+ },
+ {
+  "key": "מייל",
+  "ctx": "family.js: [$t`מייל`, `mailto:?subject=${encodeURIComponent($t`דּוּדוּשׁ`)}&body=${both}`, 'var(--ink-2)']];"
+ },
+ {
+  "key": "דּוּדוּשׁ",
+  "ctx": "family.js: [$t`מייל`, `mailto:?subject=${encodeURIComponent($t`דּוּדוּשׁ`)}&body=${both}`, 'var(--ink-2)']];"
+ },
+ {
+  "key": "📤 שתפו את דּוּדוּשׁ",
+  "ctx": "family.js: <b>${$t`📤 שתפו את דּוּדוּשׁ`}</b>"
+ },
+ {
+  "key": "יש לכם חברים עם דוד שמש? שלחו להם – זה בחינם.",
+  "ctx": "family.js: <p class=\"note\">${$t`יש לכם חברים עם דוד שמש? שלחו להם – זה בחינם.`}</p>"
+ },
+ {
+  "key": "שיתוף…",
+  "ctx": "family.js: ${navigator.share ? `<button type=\"button\" class=\"share-btn native\" data-share-native>${$t`שיתוף…`}</button>` : ''}"
+ },
+ {
+  "key": "העתקת קישור",
+  "ctx": "family.js: <button type=\"button\" class=\"share-btn\" data-share-copy>${$t`העתקת קישור`}</button>"
+ },
+ {
+  "key": "הקישור הועתק",
+  "ctx": "family.js: try { await navigator.clipboard.writeText(shareUrl()); showToast($t`הקישור הועתק`, null, 2500); } catch { prompt($t`העתקת קישור`, shareUrl()); }"
+ },
+ {
   "key": "בוקר",
   "ctx": "family.js: const slots = [[$t`עכשיו`, now, 'now'], [$t`בוקר`, morning, 'morning'], [$t`ערב`, evening, 'evening']]"
  },
@@ -1136,10 +1168,6 @@
   "ctx": "family.js: if (!confirm($t`לנתק את המכשיר הזה מהיומן המשותף? הנתונים יישארו בגיליון ובשאר הטלפונים.`)) return;"
  },
  {
-  "key": "דּוּדוּשׁ",
-  "ctx": "family.js: if (navigator.share) navigator.share({ title: $t`דּוּדוּשׁ`, text: $t`הצטרפות ליומן המקלחות של המשפחה`, url }).catch(() => {});"
- },
- {
   "key": "הצטרפות ליומן המקלחות של המשפחה",
   "ctx": "family.js: if (navigator.share) navigator.share({ title: $t`דּוּדוּשׁ`, text: $t`הצטרפות ליומן המקלחות של המשפחה`, url }).catch(() => {});"
  },
@@ -1416,7 +1444,7 @@
   "ctx": "index.html: <p>"
  },
  {
-  "key": "<a href=\"faq.html\">❓ שאלות ותשובות על דוד שמש</a> · <a href=\"contact.html\">✉️ צרו קשר</a> ·\n    נתונים: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a> – קרינה על קולט מוטה, עננות וטמפ׳ אוויר.\n    המדד מחושב לקולט סטנדרטי (45° לדרום, מים ל-50°), ה\"יום הבהיר\" לפי מודל Haurwitz. שעות שעוד לא עברו הן תחזית.\n    טמפ׳ הדוד היא סימולציה שלומדת מהמקלחות שנרשמות.",
+  "key": "<a href=\"faq.html\">❓ שאלות ותשובות על דוד שמש</a> · <a href=\"contact.html\">✉️ צרו קשר</a> · <a data-share=\"\" href=\"#shareCard\">📤 שתפו</a> ·\n    נתונים: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a> – קרינה על קולט מוטה, עננות וטמפ׳ אוויר.\n    המדד מחושב לקולט סטנדרטי (45° לדרום, מים ל-50°), ה\"יום הבהיר\" לפי מודל Haurwitz. שעות שעוד לא עברו הן תחזית.\n    טמפ׳ הדוד היא סימולציה שלומדת מהמקלחות שנרשמות.",
   "ctx": "index.html: <footer>"
  },
  {

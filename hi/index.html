@@ -12,8 +12,8 @@
   gtag('config', 'G-C3D1WL4QBC');
 </script>
 <meta charset="utf-8"/>
-<script src="../i18n/hi.js?v=20261220b"></script>
-<script src="../i18n.js?v=20261220b"></script>
+<script src="../i18n/hi.js?v=20261221a"></script>
+<script src="../i18n.js?v=20261221a"></script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>गीज़र कब चालू करें? मौसम के हिसाब से सोलर वॉटर हीटर कैलकुलेटर | Doodush</title>
 <meta content="आज शाम सोलर वॉटर हीटर में कितने लोगों के लिए गरम पानी होगा? आपके यहाँ की धूप और बादलों के हिसाब से मुफ़्त कैलकुलेटर: गीज़र कितने मिनट चालू करें, कब नहाना सबसे अच्छा है – और यह आपकी टंकी और परिवार के बारे में सीखता है।" name="description"/>
@@ -359,6 +359,12 @@
   .countdown.mini .linkish, .countdown.mini .x { display: none; }
   .countdown.mini b { font-size: 1rem; }
 
+  .share-card { display: flex; flex-direction: column; gap: 8px; }
+  .share-card .note { margin: 0; }
+  .share-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .share-btn { --c: var(--accent); display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--c);
+    background: var(--surface); color: var(--c); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .share-btn.native { background: var(--accent); border-color: var(--accent); color: #fff; }
   .contact-card { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
   .contact-card .note { margin: 0; }
   .contact-card a.btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; }
@@ -475,7 +481,7 @@
 </ul>
 <p>आम सवाल: <a href="faq.html#how-long">गीज़र कितनी देर चालू करें?</a> · <a href="faq.html#heat-each-or-all">हर एक से पहले चालू करें या सबके लिए एक साथ?</a> · <a href="faq.html#best-time">नहाने का सबसे अच्छा समय कौन-सा है?</a> · <a href="faq.html">सोलर वॉटर हीटर पर और सवाल</a></p>
 </section>
-<footer><a href="faq.html">❓ सोलर वॉटर हीटर पर सवाल-जवाब</a> · <a href="contact.html">✉️ संपर्क करें</a> ·
+<footer><a href="faq.html">❓ सोलर वॉटर हीटर पर सवाल-जवाब</a> · <a href="contact.html">✉️ संपर्क करें</a> · <a data-share="" href="#shareCard">📤 शेयर करें</a> ·
     डेटा: <a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo</a> – झुके हुए पैनल पर धूप, बादल और हवा का तापमान।
     इंडेक्स एक स्टैंडर्ड पैनल के लिए निकाला जाता है (45° दक्षिण की ओर, पानी 50° तक), "साफ़ धूप वाला दिन" Haurwitz मॉडल से। जो घंटे अभी बीते नहीं, वे अनुमान हैं।
     टंकी का तापमान एक सिमुलेशन है जो दर्ज किए गए नहाने से सीखता है।</footer>
@@ -933,7 +939,7 @@
   })();
 </script>
 <!-- ?v= changes with each release, so a phone never pairs a new page with an old cached script -->
-<script src="../config.js?v=20261220b"></script>
-<script src="../family.js?v=20261220b"></script>
+<script src="../config.js?v=20261221a"></script>
+<script src="../family.js?v=20261221a"></script>
 </body>
 </html>

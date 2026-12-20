@@ -12,8 +12,8 @@
   gtag('config', 'G-C3D1WL4QBC');
 </script>
 <meta charset="utf-8"/>
-<script src="../i18n/ru.js?v=20261220b"></script>
-<script src="../i18n.js?v=20261220b"></script>
+<script src="../i18n/ru.js?v=20261221a"></script>
+<script src="../i18n.js?v=20261221a"></script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Когда включать бойлер? Калькулятор солнечного бойлера по погоде | Doodush</title>
 <meta content="Сколько горячих душей будет вечером в солнечном бойлере? Бесплатный калькулятор по солнцу и облакам у вас: на сколько минут включить бойлер, когда лучше мыться – и он изучает ваш бойлер и вашу семью." name="description"/>
@@ -359,6 +359,12 @@
   .countdown.mini .linkish, .countdown.mini .x { display: none; }
   .countdown.mini b { font-size: 1rem; }
 
+  .share-card { display: flex; flex-direction: column; gap: 8px; }
+  .share-card .note { margin: 0; }
+  .share-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .share-btn { --c: var(--accent); display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--c);
+    background: var(--surface); color: var(--c); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .share-btn.native { background: var(--accent); border-color: var(--accent); color: #fff; }
   .contact-card { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
   .contact-card .note { margin: 0; }
   .contact-card a.btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; }
@@ -475,7 +481,7 @@
 </ul>
 <p>Частые вопросы: <a href="faq.html#how-long">На сколько включать бойлер?</a> · <a href="faq.html#heat-each-or-all">Включать перед каждым или один раз для всех?</a> · <a href="faq.html#best-time">В какое время лучше мыться?</a> · <a href="faq.html">Ещё вопросы о солнечном бойлере</a></p>
 </section>
-<footer><a href="faq.html">❓ Вопросы и ответы о солнечном бойлере</a> · <a href="contact.html">✉️ Связаться с нами</a> ·
+<footer><a href="faq.html">❓ Вопросы и ответы о солнечном бойлере</a> · <a href="contact.html">✉️ Связаться с нами</a> · <a data-share="" href="#shareCard">📤 Поделиться</a> ·
     Данные: <a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo</a> – излучение на наклонный коллектор, облачность и темп. воздуха.
     Индекс считается для стандартного коллектора (45° на юг, вода до 50°), «ясный день» – по модели Haurwitz. Часы, которые ещё не прошли, – прогноз.
     Темп. бойлера – это симуляция, которая учится на записанных душах.</footer>
@@ -933,7 +939,7 @@
   })();
 </script>
 <!-- ?v= changes with each release, so a phone never pairs a new page with an old cached script -->
-<script src="../config.js?v=20261220b"></script>
-<script src="../family.js?v=20261220b"></script>
+<script src="../config.js?v=20261221a"></script>
+<script src="../family.js?v=20261221a"></script>
 </body>
 </html>
