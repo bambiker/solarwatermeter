@@ -1874,7 +1874,7 @@
             <span class="note">${got ? $t`נלמד מהמקלחות שנרשמו` : auto ? $t`עוד אין מספיק מקלחות ללמוד – בינתיים לפי השעה כאן` : ''}</span></label>`;
         }).join('')}
         <label>מטבע<select data-cfg="currency">${(window.HWM_CURRENCIES || ['ILS']).map(c => `<option value="${c}"${c === cfg.currency ? ' selected' : ''}>${c} ${window.HWM_CURSYM ? HWM_CURSYM(c) : ''}</option>`).join('')}</select></label>
-        <label>מחיר חשמל (${curSym()} לקוט״ש, כולל מע״מ)<input data-cfg="kwhPrice" type="number" min="0.01" max="50" step="0.01" value="${cfg.kwhPrice}"></label>
+        <label>מחיר חשמל (${curSym()} לקוט״ש, כולל מע״מ)<input data-cfg="kwhPrice" type="number" min="0.01" max="100000" step="any" value="${cfg.kwhPrice}"></label>
         <label>מאיץ חימום (הדוד החשמלי מחמם רק את החלק העליון)<select data-cfg="accel">${[['auto', $t`לא יודע – האתר יזהה לבד`], ['yes', $t`יש`], ['no', $t`אין`]]
           .map(([v, t]) => `<option value="${v}" ${(cfg.accel === true ? 'yes' : cfg.accel === false ? 'no' : 'auto') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
       </div>
