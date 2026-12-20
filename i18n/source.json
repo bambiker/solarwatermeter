@@ -1384,7 +1384,7 @@
   "ctx": "index.html: <button>"
  },
  {
-  "key": "יודע כמה מים חמים יש לכם בדוד השמש – ומתי כדאי להדליק אותו.<br/><a href=\"faq.html\">שאלות ותשובות ❓</a> · <a href=\"contact.html\">צרו קשר ✉️</a>",
+  "key": "<span class=\"t-sun\">יודע כמה מים חמים יש לכם בדוד השמש – ומתי כדאי להדליק אותו.</span><span class=\"t-elec\">יודע כמה מים חמים יש לכם בדוד – ומתי כדאי להדליק אותו.</span><br/><a href=\"faq.html\">שאלות ותשובות ❓</a> · <a href=\"contact.html\">צרו קשר ✉️</a>",
   "ctx": "index.html: <p>"
  },
  {
