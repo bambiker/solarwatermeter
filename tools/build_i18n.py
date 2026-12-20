@@ -30,7 +30,7 @@ RTL = {'he', 'ar'}
 HTML_LANG = {'zh': 'zh-Hans', 'pt': 'pt-BR'}
 INLINE = {'a', 'b', 'strong', 'i', 'em', 'span', 'br', 'small', 'code', 'sup', 'sub', 'img', 'abbr', 'kbd', 'mark', 'u', 's', 'wbr', 'time', 'bdi', 'bdo'}
 ATTRS = ['alt', 'title', 'aria-label', 'placeholder', 'content', 'label']
-VERSION = '20261220a'
+VERSION = '20261220b'
 
 
 def soup(path):
@@ -120,10 +120,17 @@ def local(url):
     return '../' + url
 
 
+# Google matches hreflang to the searcher's language (and region, when the tag has one): Portuguese and Chinese
+# get a plain tag too, so Mozambique, Portugal or Taiwan don't fall through to the default page
+EXTRA_HREFLANG = {'pt': ['pt'], 'zh': ['zh']}
+
+
 def alternates(name):
     path = '' if name == 'index.html' else name
-    links = [f'<link rel="alternate" hreflang="{HTML_LANG.get(l, l)}" href="{SITE}{"" if l == "he" else l + "/"}{path}">' for l in LANGS]
-    links.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}{path}">')
+    url = lambda l: f'{SITE}{"" if l == "he" else l + "/"}{path}'
+    links = [f'<link rel="alternate" hreflang="{tag}" href="{url(l)}">' for l in LANGS for tag in [HTML_LANG.get(l, l)] + EXTRA_HREFLANG.get(l, [])]
+    # a search in a language the site doesn't have gets English
+    links.append(f'<link rel="alternate" hreflang="x-default" href="{url("en")}">')
     return '\n'.join(links)
 
 

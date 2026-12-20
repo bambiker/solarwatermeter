@@ -38,9 +38,19 @@
 
   // Electricity: a currency and a typical home price per kWh (incl. tax) – the browser's country first,
   // else the page's language; the family can change both in the settings
-  const PRICE = { ILS: 0.64, EUR: 0.28, USD: 0.17, GBP: 0.25, TRY: 2.6, CNY: 0.55, INR: 7, BRL: 0.85, AUD: 0.33, ZAR: 3.2, MXN: 1.5, RUB: 6.5, CHF: 0.3, CAD: 0.18, AED: 0.38, SAR: 0.2, EGP: 2, MAD: 1.3, JOD: 0.12, CYP: 0.3 };
-  const BY_REGION = { IL: 'ILS', US: 'USD', GB: 'GBP', AU: 'AUD', ZA: 'ZAR', MX: 'MXN', BR: 'BRL', TR: 'TRY', CN: 'CNY', TW: 'TWD', IN: 'INR', RU: 'RUB', CH: 'CHF', CA: 'CAD', AE: 'AED', SA: 'SAR', EG: 'EGP', MA: 'MAD', JO: 'JOD',
-    DE: 'EUR', AT: 'EUR', GR: 'EUR', CY: 'EUR', ES: 'EUR', PT: 'EUR', FR: 'EUR', IT: 'EUR', NL: 'EUR', BE: 'EUR', IE: 'EUR', MT: 'EUR' };
+  // typical home prices per kWh incl. tax, late 2026 – a starting point; each family sets its own in the settings
+  const PRICE = { ILS: 0.64, EUR: 0.28, USD: 0.17, GBP: 0.25, CHF: 0.3, CAD: 0.18, AUD: 0.33, NZD: 0.35,
+    TRY: 2.6, RUB: 6.5, UAH: 4.3, KZT: 25, BYN: 0.25, CNY: 0.55, TWD: 3, HKD: 1.5, SGD: 0.3, INR: 7,
+    BRL: 0.85, MXN: 1.5, COP: 800, ARS: 120, CLP: 200, PEN: 0.8, UYU: 8, BOB: 0.9, PYG: 400, CRC: 100, GTQ: 1.8, DOP: 10,
+    ZAR: 3.2, NGN: 200, KES: 25, MZN: 9, AOA: 15, XOF: 110, AED: 0.38, SAR: 0.2, EGP: 2, MAD: 1.3, TND: 0.3, DZD: 5, JOD: 0.12 };
+  const BY_REGION = { IL: 'ILS', US: 'USD', GB: 'GBP', CH: 'CHF', CA: 'CAD', AU: 'AUD', NZ: 'NZD',
+    TR: 'TRY', RU: 'RUB', UA: 'UAH', KZ: 'KZT', BY: 'BYN', CN: 'CNY', TW: 'TWD', HK: 'HKD', SG: 'SGD', IN: 'INR',
+    BR: 'BRL', MX: 'MXN', CO: 'COP', AR: 'ARS', CL: 'CLP', PE: 'PEN', UY: 'UYU', BO: 'BOB', PY: 'PYG', CR: 'CRC', GT: 'GTQ', DO: 'DOP',
+    EC: 'USD', PA: 'USD', SV: 'USD', PR: 'USD',
+    ZA: 'ZAR', NG: 'NGN', KE: 'KES', MZ: 'MZN', AO: 'AOA', SN: 'XOF', CI: 'XOF', ML: 'XOF', BF: 'XOF',
+    AE: 'AED', SA: 'SAR', EG: 'EGP', MA: 'MAD', TN: 'TND', DZ: 'DZD', JO: 'JOD',
+    DE: 'EUR', AT: 'EUR', GR: 'EUR', CY: 'EUR', ES: 'EUR', PT: 'EUR', FR: 'EUR', IT: 'EUR', NL: 'EUR', BE: 'EUR', IE: 'EUR', MT: 'EUR',
+    LU: 'EUR', FI: 'EUR', SK: 'EUR', SI: 'EUR', HR: 'EUR', EE: 'EUR', LV: 'EUR', LT: 'EUR' };
   const BY_LANG = { he: 'ILS', en: 'USD', ar: 'USD', ru: 'RUB', el: 'EUR', tr: 'TRY', de: 'EUR', es: 'EUR', pt: 'BRL', fr: 'EUR', it: 'EUR', zh: 'CNY', hi: 'INR' };
   let cur = BY_LANG[lang];
   if (lang !== 'he') {
@@ -49,7 +59,7 @@
       if (BY_REGION[region] && PRICE[BY_REGION[region]]) { cur = BY_REGION[region]; break; }
     }
   }
-  window.HWM_CURRENCIES = Object.keys(PRICE).filter(c => c !== 'CYP');
+  window.HWM_CURRENCIES = Object.keys(PRICE);
   window.HWM_CURRENCY = { code: cur, price: PRICE[cur] };
   window.HWM_CURSYM = (code) => {
     try { return new Intl.NumberFormat(LOCALE, { style: 'currency', currency: code, currencyDisplay: 'narrowSymbol' }).formatToParts(0).find(p => p.type === 'currency').value; }
