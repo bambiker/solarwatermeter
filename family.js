@@ -35,6 +35,7 @@
     autoTimes: true,
     kwhPrice: (window.HWM_CURRENCY || {}).price ?? 0.6352, // per kWh incl. VAT, in `currency` – for the savings card (Israel: July 2026 tariff)
     currency: (window.HWM_CURRENCY || {}).code || 'ILS',
+    heaterType: 'auto', // 'solar': a solar water heater; 'electric': only the electric element; 'auto': learned from the showers
     accel: 'auto',    // a heating accelerator (the element heats only the top part): true / false / 'auto' = detect
     accelFound: null, // what detection found: true / false / null = not enough data yet
     accelEvidence: 0, // long boiler runs followed by 2+ showers seen at the last check
@@ -555,7 +556,25 @@
   // Learned that the sun alone can't heat a shower here: a clear day of this season, with no heater and nobody
   // showering, still leaves the tank short of shower temperature. No solar heater, or collectors that don't heat –
   // the showers can't tell "a little sun" from none, and the answer is the same: the heater does the work.
-  const noSolar = () => learnableLogs().length >= 8 && clearDayPeak() < tsh();
+  const noSolar = () => !!wx && learnableLogs().length >= 8 && clearDayPeak() < tsh();
+  // Only the electric element heats: chosen by the family, or (if they didn't say) learned. No sun in the model or the words.
+  const electric = () => cfg.heaterType === 'electric' || (cfg.heaterType !== 'solar' && noSolar());
+  const NO_SUN_EFF = 0.002;
+  function setHeaterType(kind) {
+    const ops = { heaterType: kind };
+    if (kind === 'electric') Object.assign(ops, { eff: NO_SUN_EFF, effMonths: null });
+    else if (cfg.heaterType === 'electric') Object.assign(ops, { eff: DEFAULTS.eff, effMonths: null }); // learn the sun again
+    store.set('hwm.heaterChosen', true);
+    commit([{ op: 'cfg', cfg: ops }]);
+    syncKind();
+  }
+  // the welcome card's question: the answer chosen, and what דּוּדוּשׁ does for that kind of heater
+  function syncKind() {
+    document.body.classList.toggle('electric', electric());
+    const chosen = store.get('hwm.heaterChosen', false) ? cfg.heaterType : null;
+    document.querySelectorAll('[data-heater]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.heater === chosen)));
+    document.querySelectorAll('.kind-pitch').forEach(p => { p.hidden = p.dataset.for !== (chosen || 'solar'); });
+  }
   function clearDayPeak() {
     let S = tank(tin()), peak = S.t;
     const ta = airMean();
@@ -690,7 +709,7 @@
     const knob = (get, set, prior, lo, hi, group) => ({ get, set, prior, lo, hi, group });
     const monthly = (arr, prior, lo, hi, group) => arr.map((_, b) => knob(() => arr[b], v => { arr[b] = v; }, b ? null : prior, lo, hi, group));
     // the sun may come out at almost nothing: a home with no solar heater (or collectors that don't work)
-    const sun = monthly(drift.eff, DEFAULTS.eff, 0.002, 1.5, 'sun');
+    const sun = cfg.heaterType === 'electric' ? [] : monthly(drift.eff, DEFAULTS.eff, 0.002, 1.5, 'sun');
     // cooling per month too: a tank on a cold, windy roof loses heat faster in winter (tested on a summer →
     // autumn family: one value for the year learned 72 h where the truth was 23, and once promised a hot
     // shower that ran out; per month it learned 45 h and missed none)
@@ -1041,6 +1060,7 @@
   // isn't enough for everyone, try moving one or two people to a midday hour and keep the move
   // that gives the most hot showers overall; for equal results prefer the latest (most convenient) hour.
   function timingTip(now) {
+    if (electric()) return null; // moving a shower to midday only helps when the sun heats
     const tEve = nextAt(slotTime('evening'), now - 3 * HOUR);
     if (tEve - now > 12 * HOUR) return null;
     const away = awayTonight(now);
@@ -1155,10 +1175,35 @@
   const shekels = (x) => `${fmt(x, x < 10 ? 1 : 0)} ${curSym()}`;
   const GOALS = [10, 25, 50, 100, 200, 300, 500, 750, 1000, 1500, 2000, 3000, 5000, 10000];
   const nextGoal = (x) => GOALS.find(g => g > x) || Math.ceil((x + 1) / 5000) * 5000;
-  const savedNow = (now) => { const days = savingDays(now); return days.length ? savings(days).money : 0; };
+  const savedNow = (now) => { if (electric()) return timerSavings(now).money; const days = savingDays(now); return days.length ? savings(days).money : 0; };
+  // Electric only: what a common habit – the heater on a timer TIMER_H hours a day – would have used since the first
+  // logged shower, against the heater minutes actually logged
+  const TIMER_H = 2;
+  function timerSavings(now) {
+    const first = Math.min(...fam.logs.filter(l => !l.boiler && l.outcome !== 'planned').map(l => l.t));
+    if (!isFinite(first)) return { days: 0, money: 0 };
+    const days = Math.max(1, Math.round((now - first) / DAY));
+    const timerKwh = days * TIMER_H * cfg.heaterKw;
+    const usedKwh = fam.boilers.filter(b => b.t >= first - DAY && b.t <= now).reduce((s, b) => s + (runEnd(b, now) - b.t) / HOUR * cfg.heaterKw, 0);
+    return { days, first, timerKwh, usedKwh, money: Math.max(0, timerKwh - usedKwh) * cfg.kwhPrice };
+  }
+  function timerSavingsHtml(now) {
+    const sv = timerSavings(now);
+    if (sv.days < 3 || fam.logs.length < 3) return '';
+    const g = nextGoal(sv.money), prev = GOALS.filter(x => x < g).pop() || 0;
+    const since = localStr(sv.first).slice(0, 10).split('-').reverse().slice(0, 2).join('.');
+    return $t`<section class="card know money">
+      <div class="know-h">💰 חסכתם בזכות הדלקה חכמה</div>
+      <div class="money-row"><div><b>${shekels(sv.money)}</b><span>מאז שהתחלתם (${ltr(since)})</span></div></div>
+      <div class="goal"><div class="bar" role="img" aria-label="${Math.round(sv.money)} / ${g}"><i style="width:${Math.max(3, Math.min(100, (sv.money - prev) / (g - prev) * 100)).toFixed(0)}%"></i></div>
+      <span class="note">${$t`עוד ${ltr(shekels(g - sv.money))} ליעד הבא: ${ltr(shekels(g))}`}</span></div>
+      <p class="note">לעומת דוד בטיימר של שעתיים כל יום: ב-${ltr(sv.days)} ימים זה כ-${ltr(fmt(sv.timerKwh, 0))} קוט״ש, ובפועל הדוד עבד כ-${ltr(fmt(sv.usedKwh, 0))} קוט״ש.</p>
+    </section>`;
+  }
   function savingsHtml(now) {
     const days = savingDays(now);
-    if (!days.length || fam.logs.length < 3 || noSolar()) return '';
+    if (electric()) return timerSavingsHtml(now);
+    if (!days.length || fam.logs.length < 3) return '';
     const all = savings(days);
     const g = nextGoal(all.money), prev = GOALS.filter(x => x < g).pop() || 0;
     const goal = `<div class="goal"><div class="bar" role="img" aria-label="${Math.round(all.money)} / ${g}"><i style="width:${Math.max(3, Math.min(100, (all.money - prev) / (g - prev) * 100)).toFixed(0)}%"></i></div>
@@ -1338,7 +1383,7 @@
   // where the heat came from: a run of the heater in the last hours, else the sun today, else what's left over
   function heatCause(now, sunToday) {
     if (fam.boilers.some(b => b.t <= now && runEnd(b, now) - b.t >= 3 * 60000 && now - runEnd(b, now) < 6 * HOUR)) return 'heater';
-    return sunToday && sunToday.soFar >= 4 && !noSolar() ? 'sun' : 'kept';
+    return sunToday && sunToday.soFar >= 4 && !electric() ? 'sun' : 'kept';
   }
   function say(mood, sh, cause, anon) {
     const hotNow = cause === 'heater' ? $t`חם לי בבטן – תודה על ההדלקה!` : cause === 'sun' ? $t`חם לי בבטן – השמש עשתה את שלה!` : $t`חם לי בבטן!`;
@@ -1384,7 +1429,7 @@
           : on && r.after ? (r.own ? $t`+${ltr(r.own)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}` : r.capped ? $t`לא יספיק גם אם יישאר דלוק` : $t`בלי תוספת`)
           : $t`${on ? $t`עוד` : ''} ${ltr(on ? r.own : r.min)} דק׳${r.capped ? $t` (גם אז לא עד הסוף)` : ''}`;
         // the icon says how their water is (a check mark looked like "selected" – tapping a name is about who showers)
-        const ic = r.min ? '🔌' : on ? '♨️' : '☀️';
+        const ic = r.min ? '🔌' : on || electric() ? '♨️' : '☀️';
         seen.add(ic);
         return `<li class="${r.min ? 'heat' : 'ok'}"><button type="button" data-away="${m.id}" aria-pressed="false"><span class="dot ic" aria-hidden="true">${ic}</span>${esc(m.name)}${isElastic(m) ? $t` <span aria-label="מתקלח/ת עד שהמים החמים נגמרים">⏳</span>` : ''}<span class="st">${st}${on && r.min && r.own && !r.capped ? untilAt(r.min) : ''}</span></button></li>`;
       };
@@ -1439,7 +1484,7 @@
         return $t`<p class="advice warn">🔥 הדוד דלוק מאז ${ltr(hhmm(on.t))}${on.min != null ? $t` (עד ${ltr(hhmm(on.t + on.min * 60000))})` : ''} – מחמם ${accF() < 1 ? $t`את החלק העליון ` : ''}בכ-${ltr(fmt(perHour, 0) + '°')} לשעה${cur >= stat - 0.5 ? $t`, והגיע לטרמוסטט (${ltr(stat + '°')})` : ''}.</p>`;
       })()}
       ${body}
-      ${learnableLogs().length < 3 ? $t`<p class="note">הערכה כללית: אני עוד לא מכיר אתכם, אז אני מניח דוד ממוצע (כ-150 ליטר, קולטים רגילים) ומקלחות קצת ארוכות. כמה מקלחות רשומות – ואדייק.</p>` : ''}
+      ${learnableLogs().length < 3 ? electric() ? $t`<p class="note">הערכה כללית: אני עוד לא מכיר אתכם, אז אני מניח דוד ממוצע (כ-150 ליטר, גוף חימום של 2.5 קילוואט) ומקלחות קצת ארוכות. כמה מקלחות רשומות – ואדייק.</p>` : $t`<p class="note">הערכה כללית: אני עוד לא מכיר אתכם, אז אני מניח דוד ממוצע (כ-150 ליטר, קולטים רגילים) ומקלחות קצת ארוכות. כמה מקלחות רשומות – ואדייק.</p>` : ''}
       <div class="hero-strip"><span>${strip}</span><a href="#moreBox" data-more>פרטים וגרפים ‹</a></div>
     </section>`;
   }
@@ -1463,7 +1508,7 @@
       const ratio = months[0] / typical;
       return ratio < FAULT_DROP ? { kind, drop: Math.round((1 - ratio) * 100) } : null;
     };
-    return [check('sun', cfg.effMonths, showers, 8), check('elec', cfg.heatMonths, runs, 3)].filter(Boolean)
+    return [electric() ? null : check('sun', cfg.effMonths, showers, 8), check('elec', cfg.heatMonths, runs, 3)].filter(Boolean)
       .filter(f => (store.get('hwm.faultSeen.' + f.kind, 0) || 0) < now - 14 * DAY);
   }
   function faultsHtml(now) {
@@ -1490,6 +1535,7 @@
   function renderTips(now) {
     const k = knowledge();
     document.body.classList.toggle('vet', veteran());
+    syncKind();
     const showKnow = !welcome.open && (k.n || k.named) && !(veteran() && k.pct >= 80);
     const accelTip = cfg.accel === 'auto' && cfg.accelFound === true && !store.get('hwm.accelSeen', false)
       ? $t`<div class="tip-card"><span aria-hidden="true">🔍</span><p><b>זיהינו שכנראה יש בדוד שלכם מאיץ חימום</b> – הדוד החשמלי מחמם רק את החלק העליון, ואחרי שהוא חם עוד דקות כבר לא מוסיפות מקלחות. מעכשיו ההמלצות מתחשבות בזה. <a class="why" href="faq.html#accelerator">מה זה?</a> <button type="button" class="linkish" data-accel-ok>הבנתי</button></p></div>` : '';
@@ -1525,6 +1571,8 @@
       reorder = ro.dataset.reorder === 'on' || (ro.dataset.reorder === 'reset' && reorder);
       tipCache.key = ''; render();
     }
+    const hk = e.target.closest('[data-heater]');
+    if (hk) { setHeaterType(hk.dataset.heater); return; }
     const hb = e.target.closest('[data-hero-boil]');
     if (hb) { unlockAudio(); startBoiler(+hb.dataset.heroBoil, hb.dataset.who2 || null); return; }
     const hv = e.target.closest('[data-hero-view]');
@@ -1982,6 +2030,9 @@
       <a class="btn" href="contact.html">לשליחת הודעה</a> <a href="faq.html">או לשאלות ותשובות</a>
     </div>`;
     root.querySelector('.contact-card').insertAdjacentHTML('beforebegin', shareCard());
+    const grid = root.querySelector('#cfgBox .grid-inputs');
+    if (grid) grid.insertAdjacentHTML('afterbegin', `<label>${$t`סוג הדוד`}<select data-cfg="heaterType">${[['auto', $t`לגלות לבד`], ['solar', $t`דוד שמש`], ['electric', $t`רק דוד חשמלי`]]
+      .map(([v, t]) => `<option value="${v}"${v === cfg.heaterType ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`);
 
     drawTankChart($('tankChart'), now);
     placeHome();
@@ -2026,7 +2077,7 @@
       <p class="note">כמה מהר הדוד שלכם מתחמם בכל חודש, ביחס לדוד ממוצע (<span dir="ltr">100%</span>). ירידה יכולה לרמז על קולטים מאובקים או אבנית בגוף החימום; עלייה – למשל אחרי גשם שניקה את הקולטים. כשבחודש האחרון החימום יורד בחמישית (20%) או יותר לעומת החודשים הקודמים, מופיעה התראה בלשונית "היום". <a href="faq.html#faults">איך זה עובד?</a></p>
       <table class="months"><thead><tr><th>תקופה</th><th>מהשמש</th>${elec ? $t`<th>מהדוד החשמלי</th>` : ''}<th>שומר חום</th></tr></thead><tbody>${rows}</tbody></table>
       <p class="note">${accelNote()}</p>
-      <p class="note">${bgNote() + (noSolar() ? `</p><p class="note">${$t`☀️ נראה שהשמש לבד לא מחממת אצלכם מספיק למקלחת – אולי אין דוד שמש, או שהקולטים לא מחממים. אני מחשב בעיקר לפי הדוד החשמלי.`}` : '')}</p>
+      <p class="note">${bgNote() + (cfg.heaterType === 'electric' ? `</p><p class="note">${$t`🔌 דוד חשמלי בלבד: אני לא מחפש שמש, רק לומד כמה מהר הדוד שלכם מתחמם ומתקרר.`}` : '') + (cfg.heaterType !== 'electric' && noSolar() ? `</p><p class="note">${$t`☀️ נראה שהשמש לבד לא מחממת אצלכם מספיק למקלחת – אולי אין דוד שמש, או שהקולטים לא מחממים. אני מחשב בעיקר לפי הדוד החשמלי.`}` : '')}</p>
       <p class="note">"שומר חום": אחרי כמה שעות נשאר בדוד חצי מהחום שמעל טמפ׳ האוויר – בחורף, על גג קר ובמקום עם רוח, זה פחות. כמה כל אחד צורך – בלשונית "משפחה".${cfg.effMonths ? '' : $t` (הפירוט לפי חודשים יופיע אחרי הלמידה הבאה.)`}</p>
     </div>`;
   }
@@ -2360,6 +2411,7 @@
       const k = el.dataset.cfg;
       let v = null;
       if (el.type === 'checkbox') { commit([{ op: 'cfg', cfg: { [k]: el.checked } }]); return; }
+      if (k === 'heaterType') { setHeaterType(el.value); return; }
       if (k === 'currency') { commit([{ op: 'cfg', cfg: { currency: el.value } }]); return; }
       if (k === 'accel') { commit([{ op: 'cfg', cfg: { accel: el.value === 'yes' ? true : el.value === 'no' ? false : 'auto' } }]); return; }
       if (k === 'morning' || k === 'evening') { if (el.value) v = el.value; }
