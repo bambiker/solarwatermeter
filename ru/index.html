@@ -12,8 +12,8 @@
   gtag('config', 'G-C3D1WL4QBC');
 </script>
 <meta charset="utf-8"/>
-<script src="../i18n/ru.js?v=20261222a"></script>
-<script src="../i18n.js?v=20261222a"></script>
+<script src="../i18n/ru.js?v=20261223a"></script>
+<script src="../i18n.js?v=20261223a"></script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Когда включать бойлер? Калькулятор солнечного бойлера по погоде | Doodush</title>
 <meta content="Сколько горячих душей будет вечером в солнечном бойлере? Бесплатный калькулятор по солнцу и облакам у вас: на сколько минут включить бойлер, когда лучше мыться – и он изучает ваш бойлер и вашу семью." name="description"/>
@@ -105,6 +105,13 @@
   .loc-ask p { margin: 0; color: var(--ink-2); font-size: 1.05rem; }
   .dudush-hi { display: block; width: 64px; height: auto; margin: 0 auto 10px; }
   .loc-ask h2, .loc-ask > p { text-align: center; }
+  .kind { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+  .kind-q { margin: 0; font-weight: 800; font-size: 1.1rem; color: var(--ink) !important; }
+  .kind-opts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .kind-opts button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+  .kind-opts button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .kind-pitch { margin: 0; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--sun) 14%, var(--surface)); color: var(--ink) !important; font-size: .98rem !important; }
+  body.electric #indexCard, body.electric #days { display: none; }
   .how { list-style: none; counter-reset: how; margin: 16px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .how li { counter-increment: how; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; font-size: .88rem; line-height: 1.3; color: var(--ink-2); }
   .how li::before { content: counter(how); flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
@@ -438,7 +445,17 @@
 <path d="M24 54q8 8 16 0" fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-width="3"></path>
 </svg>
 <h2>Будет ли горячая вода вечером?</h2>
-<p>Сайт смотрит, сколько у вас сегодня солнца, и говорит, на сколько горячих душей хватит солнечного бойлера – и когда стоит включить бойлер.</p>
+<div class="kind">
+<p class="kind-q" id="kindQ">У вас есть солнечный бойлер?</p>
+<div aria-labelledby="kindQ" class="kind-opts" role="group">
+<button aria-pressed="false" data-heater="solar" type="button">☀️ Да</button>
+<button aria-pressed="false" data-heater="electric" type="button">🔌 Только электрический</button>
+<button aria-pressed="false" data-heater="auto" type="button">🤷 Не уверен</button>
+</div>
+<p class="kind-pitch" data-for="solar">Я смотрю, сколько солнца было у вас сегодня, и говорю каждому, будет ли у него горячая вода – или сколько именно минут греть. Никакого лишнего нагрева, и экономия электричества.</p>
+<p class="kind-pitch" data-for="electric" hidden="">Я говорю каждому, сколько именно минут греть перед душем, и изучаю ваш бойлер. Зимой дольше, летом намного меньше – без лишних двух часов на таймере.</p>
+<p class="kind-pitch" data-for="auto" hidden="">Не страшно – после нескольких душей я сам пойму, помогает ли мне солнце.</p>
+</div>
 <ol class="how">
 <li>Выберите город</li>
 <li>Смотрите, на сколько душей хватит вечером</li>
@@ -939,7 +956,7 @@
   })();
 </script>
 <!-- ?v= changes with each release, so a phone never pairs a new page with an old cached script -->
-<script src="../config.js?v=20261222a"></script>
-<script src="../family.js?v=20261222a"></script>
+<script src="../config.js?v=20261223a"></script>
+<script src="../family.js?v=20261223a"></script>
 </body>
 </html>

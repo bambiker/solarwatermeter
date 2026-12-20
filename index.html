@@ -11,7 +11,7 @@
   gtag('config', 'G-C3D1WL4QBC');
 </script>
 <meta charset="utf-8">
-<script src="i18n.js?v=20261222a"></script>
+<script src="i18n.js?v=20261223a"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מתי להדליק את הדוד? מחשבון דוד שמש לפי מזג האוויר | דּוּדוּשׁ</title>
 <meta name="description" content="כמה מקלחות חמות יהיו הערב בדוד השמש? מחשבון חינמי לפי השמש והעננים אצלכם: כמה דקות להדליק את הדוד החשמלי, מתי הכי כדאי להתקלח – ולומד את הדוד והמשפחה שלכם.">
@@ -103,6 +103,13 @@
   .loc-ask p { margin: 0; color: var(--ink-2); font-size: 1.05rem; }
   .dudush-hi { display: block; width: 64px; height: auto; margin: 0 auto 10px; }
   .loc-ask h2, .loc-ask > p { text-align: center; }
+  .kind { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+  .kind-q { margin: 0; font-weight: 800; font-size: 1.1rem; color: var(--ink) !important; }
+  .kind-opts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .kind-opts button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+  .kind-opts button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .kind-pitch { margin: 0; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--sun) 14%, var(--surface)); color: var(--ink) !important; font-size: .98rem !important; }
+  body.electric #indexCard, body.electric #days { display: none; }
   .how { list-style: none; counter-reset: how; margin: 16px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .how li { counter-increment: how; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; font-size: .88rem; line-height: 1.3; color: var(--ink-2); }
   .how li::before { content: counter(how); flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
@@ -422,7 +429,17 @@
         <path d="M24 54q8 8 16 0" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
       </svg>
       <h2>יהיו מים חמים הערב?</h2>
-      <p>האתר בודק כמה שמש יש היום אצלכם, ואומר לכמה מקלחות חמות יספיק דוד השמש – ומתי כדאי להדליק דוד.</p>
+      <div class="kind">
+        <p class="kind-q" id="kindQ">יש לכם דוד שמש?</p>
+        <div class="kind-opts" role="group" aria-labelledby="kindQ">
+          <button type="button" data-heater="solar" aria-pressed="false">☀️ כן</button>
+          <button type="button" data-heater="electric" aria-pressed="false">🔌 רק דוד חשמלי</button>
+          <button type="button" data-heater="auto" aria-pressed="false">🤷 לא בטוח</button>
+        </div>
+        <p class="kind-pitch" data-for="solar">אני בודק כמה שמש הייתה אצלכם היום, ואומר לכל אחד אם יהיו לו מים חמים – או כמה דקות בדיוק להדליק. לא מדליקים סתם, וחוסכים חשמל.</p>
+        <p class="kind-pitch" data-for="electric" hidden>אני אומר לכל אחד כמה דקות בדיוק להדליק לפני המקלחת, ולומד את הדוד שלכם. בחורף יותר, בקיץ הרבה פחות – בלי שעתיים בטיימר סתם.</p>
+        <p class="kind-pitch" data-for="auto" hidden>אין בעיה – אחרי כמה מקלחות אגלה לבד אם השמש עוזרת לי.</p>
+      </div>
       <ol class="how">
         <li>בוחרים יישוב</li>
         <li>רואים לכמה מקלחות יספיק הערב</li>
@@ -931,7 +948,7 @@
   })();
 </script>
 <!-- ?v= changes with each release, so a phone never pairs a new page with an old cached script -->
-<script src="config.js?v=20261222a"></script>
-<script src="family.js?v=20261222a"></script>
+<script src="config.js?v=20261223a"></script>
+<script src="family.js?v=20261223a"></script>
 </body>
 </html>

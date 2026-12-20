@@ -12,8 +12,8 @@
   gtag('config', 'G-C3D1WL4QBC');
 </script>
 <meta charset="utf-8"/>
-<script src="../i18n/fr.js?v=20261222a"></script>
-<script src="../i18n.js?v=20261222a"></script>
+<script src="../i18n/fr.js?v=20261223a"></script>
+<script src="../i18n.js?v=20261223a"></script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Quand allumer la résistance ? Calculateur de chauffe-eau solaire selon la météo | Doodush</title>
 <meta content="Combien de douches chaudes ce soir avec votre chauffe-eau solaire ? Un calculateur gratuit selon le soleil et les nuages chez vous : combien de minutes allumer la résistance électrique, quand se doucher de préférence – et il apprend votre chauffe-eau et votre famille." name="description"/>
@@ -105,6 +105,13 @@
   .loc-ask p { margin: 0; color: var(--ink-2); font-size: 1.05rem; }
   .dudush-hi { display: block; width: 64px; height: auto; margin: 0 auto 10px; }
   .loc-ask h2, .loc-ask > p { text-align: center; }
+  .kind { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+  .kind-q { margin: 0; font-weight: 800; font-size: 1.1rem; color: var(--ink) !important; }
+  .kind-opts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .kind-opts button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+  .kind-opts button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .kind-pitch { margin: 0; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--sun) 14%, var(--surface)); color: var(--ink) !important; font-size: .98rem !important; }
+  body.electric #indexCard, body.electric #days { display: none; }
   .how { list-style: none; counter-reset: how; margin: 16px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .how li { counter-increment: how; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; font-size: .88rem; line-height: 1.3; color: var(--ink-2); }
   .how li::before { content: counter(how); flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
@@ -438,7 +445,17 @@
 <path d="M24 54q8 8 16 0" fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-width="3"></path>
 </svg>
 <h2>De l'eau chaude ce soir ?</h2>
-<p>Le site regarde combien il y a de soleil chez vous aujourd'hui, et vous dit pour combien de douches chaudes le chauffe-eau solaire suffira – et quand allumer la résistance.</p>
+<div class="kind">
+<p class="kind-q" id="kindQ">Avez-vous un chauffe-eau solaire ?</p>
+<div aria-labelledby="kindQ" class="kind-opts" role="group">
+<button aria-pressed="false" data-heater="solar" type="button">☀️ Oui</button>
+<button aria-pressed="false" data-heater="electric" type="button">🔌 Électrique seulement</button>
+<button aria-pressed="false" data-heater="auto" type="button">🤷 Je ne sais pas</button>
+</div>
+<p class="kind-pitch" data-for="solar">Je regarde combien de soleil vous avez eu aujourd'hui et je dis à chacun s'il aura de l'eau chaude – ou combien de minutes exactement chauffer. Pas de chauffe pour rien, et des économies d'électricité.</p>
+<p class="kind-pitch" data-for="electric" hidden="">Je dis à chacun combien de minutes exactement chauffer avant sa douche, et j'apprends votre chauffe-eau. Plus en hiver, beaucoup moins en été – fini les deux heures de minuterie pour rien.</p>
+<p class="kind-pitch" data-for="auto" hidden="">Pas de souci – après quelques douches, je découvrirai seul si le soleil m'aide.</p>
+</div>
 <ol class="how">
 <li>Choisissez votre ville</li>
 <li>Voyez pour combien de douches il y en aura ce soir</li>
@@ -939,7 +956,7 @@
   })();
 </script>
 <!-- ?v= changes with each release, so a phone never pairs a new page with an old cached script -->
-<script src="../config.js?v=20261222a"></script>
-<script src="../family.js?v=20261222a"></script>
+<script src="../config.js?v=20261223a"></script>
+<script src="../family.js?v=20261223a"></script>
 </body>
 </html>
