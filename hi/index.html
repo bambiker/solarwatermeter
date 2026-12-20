@@ -12,8 +12,8 @@
   gtag('config', 'G-C3D1WL4QBC');
 </script>
 <meta charset="utf-8"/>
-<script src="../i18n/hi.js?v=20261223a"></script>
-<script src="../i18n.js?v=20261223a"></script>
+<script src="../i18n/hi.js?v=20261224a"></script>
+<script src="../i18n.js?v=20261224a"></script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>गीज़र कब चालू करें? मौसम के हिसाब से सोलर वॉटर हीटर कैलकुलेटर | Doodush</title>
 <meta content="आज शाम सोलर वॉटर हीटर में कितने लोगों के लिए गरम पानी होगा? आपके यहाँ की धूप और बादलों के हिसाब से मुफ़्त कैलकुलेटर: गीज़र कितने मिनट चालू करें, कब नहाना सबसे अच्छा है – और यह आपकी टंकी और परिवार के बारे में सीखता है।" name="description"/>
@@ -228,6 +228,8 @@
   .hero .say { position: relative; margin: 0 0 6px; padding: 7px 12px; border-radius: 14px; font-size: .95rem; line-height: 1.35;
     background: color-mix(in srgb, var(--sun) 16%, var(--surface)); color: var(--ink); display: inline-block; }
   .hero-go { min-height: 52px; border: none; border-radius: 16px; background: var(--accent); color: #fff; font: inherit; font-weight: 800; font-size: 1.05rem; padding: 0 16px; cursor: pointer; }
+  .t-elec, body.electric .t-sun { display: none; }
+  body.electric .t-elec { display: inline; }
   body.vet .sub[data-pane="today"], body.vet #indexCard { display: none; }
   .money .goal { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 4px; }
   .money .goal .bar i { background: var(--good); }
@@ -433,7 +435,7 @@
 <div class="lang-row"><select aria-label="भाषा · Language" class="lang-pick"></select></div>
 <h1><img alt="" class="logo" src="../logo.png"/>Doodush<button class="install" hidden="" id="install" type="button">📲 इंस्टॉल करें</button></h1>
 <div class="card install-help" hidden="" id="installHelp"></div>
-<p class="sub" data-pane="today">जानता है कि आपके सोलर वॉटर हीटर में कितना गरम पानी है – और गीज़र कब चालू करें।<br/><a href="faq.html">सवाल-जवाब ❓</a> · <a href="contact.html">संपर्क करें ✉️</a></p>
+<p class="sub" data-pane="today"><span class="t-sun">जानता है कि आपके सोलर वॉटर हीटर में कितना गरम पानी है – और गीज़र कब चालू करें।</span><span class="t-elec">जानता है कि आपके गीज़र में कितना गरम पानी है – और उसे कब चलाना ठीक रहेगा।</span><br/><a href="faq.html">सवाल-जवाब ❓</a> · <a href="contact.html">संपर्क करें ✉️</a></p>
 <p class="note" data-pane="today" hidden="" id="famPlace"></p>
 <div data-pane="today" id="locHome"><div class="card loc" id="locCard">
 <div class="loc-ask" hidden="" id="locAsk">
@@ -956,7 +958,7 @@
   })();
 </script>
 <!-- ?v= changes with each release, so a phone never pairs a new page with an old cached script -->
-<script src="../config.js?v=20261223a"></script>
-<script src="../family.js?v=20261223a"></script>
+<script src="../config.js?v=20261224a"></script>
+<script src="../family.js?v=20261224a"></script>
 </body>
 </html>
