@@ -12,8 +12,8 @@
   gtag('config', 'G-C3D1WL4QBC');
 </script>
 <meta charset="utf-8"/>
-<script src="../i18n/ar.js?v=20261220b"></script>
-<script src="../i18n.js?v=20261220b"></script>
+<script src="../i18n/ar.js?v=20261221a"></script>
+<script src="../i18n.js?v=20261221a"></script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>متى نشغّل السخان؟ حاسبة السخان الشمسي حسب الطقس | Doodush</title>
 <meta content="كم حمّامًا ساخنًا سيكفي السخان الشمسي هذا المساء؟ حاسبة مجانية حسب الشمس والغيوم عندكم: كم دقيقة تشغّلون السخان الكهربائي، ومتى أفضل وقت للاستحمام – وتتعلّم سخانكم وعائلتكم." name="description"/>
@@ -359,6 +359,12 @@
   .countdown.mini .linkish, .countdown.mini .x { display: none; }
   .countdown.mini b { font-size: 1rem; }
 
+  .share-card { display: flex; flex-direction: column; gap: 8px; }
+  .share-card .note { margin: 0; }
+  .share-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .share-btn { --c: var(--accent); display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--c);
+    background: var(--surface); color: var(--c); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .share-btn.native { background: var(--accent); border-color: var(--accent); color: #fff; }
   .contact-card { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
   .contact-card .note { margin: 0; }
   .contact-card a.btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; }
@@ -475,7 +481,7 @@
 </ul>
 <p>أسئلة شائعة: <a href="faq.html#how-long">كم من الوقت نشغّل السخان؟</a> · <a href="faq.html#heat-each-or-all">نشغّله قبل كل واحد أم للجميع معًا؟</a> · <a href="faq.html#best-time">ما أفضل ساعة للاستحمام؟</a> · <a href="faq.html">أسئلة أخرى عن السخان الشمسي</a></p>
 </section>
-<footer><a href="faq.html">❓ أسئلة وأجوبة عن السخان الشمسي</a> · <a href="contact.html">✉️ تواصلوا معنا</a> ·
+<footer><a href="faq.html">❓ أسئلة وأجوبة عن السخان الشمسي</a> · <a href="contact.html">✉️ تواصلوا معنا</a> · <a data-share="" href="#shareCard">📤 مشاركة</a> ·
     البيانات: <a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo</a> – الإشعاع على لوح مائل، الغيوم وحرارة الهواء.
     المؤشر محسوب للوح قياسي (45° نحو الجنوب، ماء حتى 50°)، و"اليوم الصافي" حسب نموذج Haurwitz. الساعات التي لم تمرّ بعد هي توقّع.
     حرارة الخزان محاكاة تتعلّم من الحمّامات المسجّلة.</footer>
@@ -933,7 +939,7 @@
   })();
 </script>
 <!-- ?v= changes with each release, so a phone never pairs a new page with an old cached script -->
-<script src="../config.js?v=20261220b"></script>
-<script src="../family.js?v=20261220b"></script>
+<script src="../config.js?v=20261221a"></script>
+<script src="../family.js?v=20261221a"></script>
 </body>
 </html>
