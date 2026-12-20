@@ -1216,6 +1216,26 @@
   "ctx": "family.js: }).catch(err => alert($t`ייבוא נכשל: ` + err.message));"
  },
  {
+  "key": "שמש מלאה",
+  "ctx": "index.html: if (f >= 0.85) return { ic: '☀️', t: $t`שמש מלאה` };"
+ },
+ {
+  "key": "הרבה שמש",
+  "ctx": "index.html: if (f >= 0.6) return { ic: '🌤️', t: $t`הרבה שמש` };"
+ },
+ {
+  "key": "חצי שמש",
+  "ctx": "index.html: if (f >= 0.35) return { ic: '⛅', t: $t`חצי שמש` };"
+ },
+ {
+  "key": "מעט שמש",
+  "ctx": "index.html: if (f >= 0.12) return { ic: '🌥️', t: $t`מעט שמש` };"
+ },
+ {
+  "key": "כמעט בלי שמש",
+  "ctx": "index.html: return { ic: '☁️', t: $t`כמעט בלי שמש` };"
+ },
+ {
   "key": "מחמם מצוין",
   "ctx": "index.html: if (score >= 55) return { t: $t`מחמם מצוין`, c: 'good' };"
  },
@@ -1253,14 +1273,14 @@
  },
  {
   "key": " · אתמול היה {0}",
-  "ctx": "index.html: <p class=\"note\">${r.t}${(y ? $t` · אתמול היה ${y.score}` : '') + (m ? $t` · מחר יהיה ${m.score}` : '')} · ביום בהיר כאן ${t.clearScore}${''}</p>"
+  "ctx": "index.html: <p class=\"note\">מדד חימום: ${t.score} מתוך 100${(y ? $t` · אתמול היה ${y.score}` : '') + (m ? $t` · מחר יהיה ${m.score}` : '')} · ביום בהיר כאן ${t.clearScore}</p>"
  },
  {
   "key": " · מחר יהיה {0}",
-  "ctx": "index.html: <p class=\"note\">${r.t}${(y ? $t` · אתמול היה ${y.score}` : '') + (m ? $t` · מחר יהיה ${m.score}` : '')} · ביום בהיר כאן ${t.clearScore}${''}</p>"
+  "ctx": "index.html: <p class=\"note\">מדד חימום: ${t.score} מתוך 100${(y ? $t` · אתמול היה ${y.score}` : '') + (m ? $t` · מחר יהיה ${m.score}` : '')} · ביום בהיר כאן ${t.clearScore}</p>"
  },
  {
-  "key": "<section class=\"card idx\">\n      <div class=\"idx-num\"><b>{0}</b><span>מתוך 100</span></div>\n      <div class=\"idx-main\">\n        <div class=\"idx-h\"><b>מדד חימום סולארי היום</b><a href=\"faq.html#index\">מה זה?</a></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{1} מתוך 100; ביום בהיר כאן {2}\"><i style=\"width:{3}%\"></i><b style=\"inset-inline-start:{4}%\"></b></div>\n        <p class=\"note\">{5}{6} · ביום בהיר כאן {7}{8}</p>\n      </div>\n    </section>",
+  "key": "<section class=\"card idx\">\n      <div class=\"idx-num\" aria-hidden=\"true\"><span class=\"idx-ic\">{0}</span></div>\n      <div class=\"idx-main\">\n        <div class=\"idx-h\"><b>השמש היום: {1}</b><a href=\"faq.html#index\">מה זה?</a></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{2} מתוך 100; ביום בהיר כאן {3}\"><i style=\"width:{4}%\"></i><b style=\"inset-inline-start:{5}%\"></b></div>\n        <p class=\"note\">מדד חימום: {6} מתוך 100{7} · ביום בהיר כאן {8}</p>\n      </div>\n    </section>",
   "ctx": "index.html: $('indexCard').innerHTML = $t`<section class=\"card idx\">"
  },
  {

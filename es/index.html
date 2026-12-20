@@ -12,8 +12,8 @@
   gtag('config', 'G-C3D1WL4QBC');
 </script>
 <meta charset="utf-8"/>
-<script src="../i18n/es.js?v=20261225a"></script>
-<script src="../i18n.js?v=20261225a"></script>
+<script src="../i18n/es.js?v=20261226a"></script>
+<script src="../i18n.js?v=20261226a"></script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>¿Cuándo encender la resistencia? Calculadora del calentador solar según el clima | Doodush</title>
 <meta content="¿Cuántas duchas calientes habrá esta noche con el calentador solar? Calculadora gratuita según el sol y las nubes de su zona: cuántos minutos encender la resistencia eléctrica, cuándo conviene ducharse – y aprende cómo son su calentador y su familia." name="description"/>
@@ -274,6 +274,7 @@
   .hero-strip a { margin-inline-start: auto; font-weight: 700; color: var(--accent); text-decoration: none; }
   .idx { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; padding: 12px 16px; border-radius: 18px; }
   .idx-num { display: flex; flex-direction: column; align-items: center; min-width: 56px; }
+  .idx-ic { font-size: 2.4rem; line-height: 1; }
   .idx-num b { font-size: 2rem; font-weight: 800; line-height: 1; color: var(--mid); font-variant-numeric: tabular-nums; }
   .idx-num span { font-size: .75rem; color: var(--ink-2); }
   .idx-main { flex: 1; display: flex; flex-direction: column; gap: 6px; }
@@ -579,6 +580,15 @@
   // In Israel clear days score about 45 (winter) to 68 (spring/autumn).
   const WORLD_BEST = 5.5;
   const indexOf = (kwh) => Math.min(100, Math.round(kwh / WORLD_BEST * 100));
+  // how much sun, in plain words: today against a clear day here in this season (so a clear winter day is full sun)
+  function sky(sun, clear) {
+    const f = clear > 0 ? sun / clear : 0;
+    if (f >= 0.85) return { ic: '☀️', t: $t`שמש מלאה` };
+    if (f >= 0.6) return { ic: '🌤️', t: $t`הרבה שמש` };
+    if (f >= 0.35) return { ic: '⛅', t: $t`חצי שמש` };
+    if (f >= 0.12) return { ic: '🌥️', t: $t`מעט שמש` };
+    return { ic: '☁️', t: $t`כמעט בלי שמש` };
+  }
   function rating(score) {
     if (score >= 55) return { t: $t`מחמם מצוין`, c: 'good' };
     if (score >= 40) return { t: $t`מחמם טוב`, c: 'good' };
@@ -671,7 +681,7 @@
       const cloudAvg = daylight.length ? sum(daylight, x => x.cloud ?? 0) / daylight.length : null;
       return {
         date, hours, label: date === today ? $t`היום` : date === tmrw ? $t`מחר` : $t`אתמול`,
-        actual, heat, heatSoFar, clearHeat,
+        actual, heat, heatSoFar, clearHeat, clearSun: sum(hours, x => x.clear) / 1000,
         score: indexOf(heat), scoreSoFar: indexOf(heatSoFar), clearScore: indexOf(clearHeat),
         cloudAvg
       };
@@ -708,13 +718,13 @@
   function renderIndex(days, m) {
     const t = days.find(d => d.label === $t`היום`), y = days.find(d => d.label === $t`אתמול`);
     if (!t) { $('indexCard').innerHTML = ''; return; }
-    const r = rating(t.score);
+    const k = sky(t.actual, t.clearSun);
     $('indexCard').innerHTML = $t`<section class="card idx">
-      <div class="idx-num"><b>${t.score}</b><span>מתוך 100</span></div>
+      <div class="idx-num" aria-hidden="true"><span class="idx-ic">${k.ic}</span></div>
       <div class="idx-main">
-        <div class="idx-h"><b>מדד חימום סולארי היום</b><a href="faq.html#index">מה זה?</a></div>
+        <div class="idx-h"><b>השמש היום: ${k.t}</b><a href="faq.html#index">מה זה?</a></div>
         <div class="bar" role="img" aria-label="${t.score} מתוך 100; ביום בהיר כאן ${t.clearScore}"><i style="width:${t.score}%"></i><b style="inset-inline-start:${Math.min(99, t.clearScore)}%"></b></div>
-        <p class="note">${r.t}${(y ? $t` · אתמול היה ${y.score}` : '') + (m ? $t` · מחר יהיה ${m.score}` : '')} · ביום בהיר כאן ${t.clearScore}${''}</p>
+        <p class="note">מדד חימום: ${t.score} מתוך 100${(y ? $t` · אתמול היה ${y.score}` : '') + (m ? $t` · מחר יהיה ${m.score}` : '')} · ביום בהיר כאן ${t.clearScore}</p>
       </div>
     </section>`;
   }
@@ -958,7 +968,7 @@
   })();
 </script>
 <!-- ?v= changes with each release, so a phone never pairs a new page with an old cached script -->
-<script src="../config.js?v=20261225a"></script>
-<script src="../family.js?v=20261225a"></script>
+<script src="../config.js?v=20261226a"></script>
+<script src="../family.js?v=20261226a"></script>
 </body>
 </html>
