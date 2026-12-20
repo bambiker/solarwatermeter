@@ -551,6 +551,21 @@
   // the model says the tank was barely enough counts as weaker evidence than when it was very hot.
   const SIGMA = 2.5;
   const PRIOR_WEIGHT = 1.5; // per (ln of the ratio to the default)²
+  const NO_SUN = 0.2;
+  // Learned that the sun alone can't heat a shower here: a clear day of this season, with no heater and nobody
+  // showering, still leaves the tank short of shower temperature. No solar heater, or collectors that don't heat –
+  // the showers can't tell "a little sun" from none, and the answer is the same: the heater does the work.
+  const noSolar = () => learnableLogs().length >= 8 && clearDayPeak() < tsh();
+  function clearDayPeak() {
+    let S = tank(tin()), peak = S.t;
+    const ta = airMean();
+    for (let h = 6; h < 19; h++) {
+      const x = (h + 0.5 - 6.5) / 11;
+      S = stepS(S, { gti: x > 0 && x < 1 ? 850 * Math.sin(x * Math.PI) : 0, ta }, 1, 0).S;
+      peak = Math.max(peak, S.t);
+    }
+    return peak;
+  }
   const sq = (x) => x * x;
   const cdf = (x) => 1 / (1 + Math.exp(-1.7 * x / SIGMA));
   // Outcomes, by what the tank had left at the end of the shower (x = end temperature − shower temp):
@@ -674,7 +689,8 @@
     const drift = { eff: start(cfg.effMonths, cfg.eff), heat: start(cfg.heatMonths, cfg.heaterEff), tau: start(cfg.tauMonths, cfg.tau) };
     const knob = (get, set, prior, lo, hi, group) => ({ get, set, prior, lo, hi, group });
     const monthly = (arr, prior, lo, hi, group) => arr.map((_, b) => knob(() => arr[b], v => { arr[b] = v; }, b ? null : prior, lo, hi, group));
-    const sun = monthly(drift.eff, DEFAULTS.eff, 0.15, 1.5, 'sun');
+    // the sun may come out at almost nothing: a home with no solar heater (or collectors that don't work)
+    const sun = monthly(drift.eff, DEFAULTS.eff, 0.002, 1.5, 'sun');
     // cooling per month too: a tank on a cold, windy roof loses heat faster in winter (tested on a summer →
     // autumn family: one value for the year learned 72 h where the truth was 23, and once promised a hot
     // shower that ran out; per month it learned 45 h and missed none)
@@ -698,12 +714,17 @@
     // together (every month's sun; sun + boiler heating; everyone's usage), or the search stalls where one compensates
     const moves = knobs.map(k => [k]);
     for (const ks of [sun, elec, [...sun, ...elec], knobs.filter(k => k.group === 'use'), cool.length > 1 ? cool : []]) if (ks.length > 1) moves.push(ks);
+    // less sun with a stronger element explains the same evenings: try trading one for the other too, or a home
+    // without a solar heater stays stuck at "some sun, a weak element"
+    const inverse = (k) => ({ get: () => 1 / k.get(), set: (v) => k.set(1 / v), lo: 1 / k.hi, hi: 1 / k.lo });
+    if (elec.length) moves.push([...sun, ...elec.map(inverse)]);
     // a bigger heated part with a stronger element warms the top at the same pace: try them together too
     if (acc.length) moves.push([...acc, ...elec]);
     // the prior pulls today's values (and tau, and each person) toward the defaults; neighbouring months toward each other
     const smooth = (arr) => arr.reduce((s, v, b) => s + (b ? sq(Math.log(v / arr[b - 1])) : 0), 0);
     const cost = () => negLogLik(P, now, drift)
-      + PRIOR_WEIGHT * knobs.reduce((s, k) => s + (k.prior ? sq(Math.log(k.get() / k.prior)) : 0), 0)
+      // below a fifth of an average collector the pull stops: there only the showers decide (no solar heater)
+      + PRIOR_WEIGHT * knobs.reduce((s, k) => s + (k.prior ? sq(Math.log(k.group === 'sun' ? Math.max(k.get() / k.prior, NO_SUN) : k.get() / k.prior)) : 0), 0)
       + DRIFT_WEIGHT * (smooth(drift.eff) + (elec.length ? smooth(drift.heat) : 0)) + TAU_DRIFT_WEIGHT * smooth(drift.tau)
       + BG_WEIGHT * sq(cfg.bg / cfg.perPerson);
     // Multiplicative coordinate search, coarse to fine
@@ -1137,7 +1158,7 @@
   const savedNow = (now) => { const days = savingDays(now); return days.length ? savings(days).money : 0; };
   function savingsHtml(now) {
     const days = savingDays(now);
-    if (!days.length || fam.logs.length < 3) return '';
+    if (!days.length || fam.logs.length < 3 || noSolar()) return '';
     const all = savings(days);
     const g = nextGoal(all.money), prev = GOALS.filter(x => x < g).pop() || 0;
     const goal = `<div class="goal"><div class="bar" role="img" aria-label="${Math.round(all.money)} / ${g}"><i style="width:${Math.max(3, Math.min(100, (all.money - prev) / (g - prev) * 100)).toFixed(0)}%"></i></div>
@@ -1317,7 +1338,7 @@
   // where the heat came from: a run of the heater in the last hours, else the sun today, else what's left over
   function heatCause(now, sunToday) {
     if (fam.boilers.some(b => b.t <= now && runEnd(b, now) - b.t >= 3 * 60000 && now - runEnd(b, now) < 6 * HOUR)) return 'heater';
-    return sunToday && sunToday.soFar >= 4 ? 'sun' : 'kept';
+    return sunToday && sunToday.soFar >= 4 && !noSolar() ? 'sun' : 'kept';
   }
   function say(mood, sh, cause, anon) {
     const hotNow = cause === 'heater' ? $t`חם לי בבטן – תודה על ההדלקה!` : cause === 'sun' ? $t`חם לי בבטן – השמש עשתה את שלה!` : $t`חם לי בבטן!`;
@@ -2005,7 +2026,7 @@
       <p class="note">כמה מהר הדוד שלכם מתחמם בכל חודש, ביחס לדוד ממוצע (<span dir="ltr">100%</span>). ירידה יכולה לרמז על קולטים מאובקים או אבנית בגוף החימום; עלייה – למשל אחרי גשם שניקה את הקולטים. כשבחודש האחרון החימום יורד בחמישית (20%) או יותר לעומת החודשים הקודמים, מופיעה התראה בלשונית "היום". <a href="faq.html#faults">איך זה עובד?</a></p>
       <table class="months"><thead><tr><th>תקופה</th><th>מהשמש</th>${elec ? $t`<th>מהדוד החשמלי</th>` : ''}<th>שומר חום</th></tr></thead><tbody>${rows}</tbody></table>
       <p class="note">${accelNote()}</p>
-      <p class="note">${bgNote()}</p>
+      <p class="note">${bgNote() + (noSolar() ? `</p><p class="note">${$t`☀️ נראה שהשמש לבד לא מחממת אצלכם מספיק למקלחת – אולי אין דוד שמש, או שהקולטים לא מחממים. אני מחשב בעיקר לפי הדוד החשמלי.`}` : '')}</p>
       <p class="note">"שומר חום": אחרי כמה שעות נשאר בדוד חצי מהחום שמעל טמפ׳ האוויר – בחורף, על גג קר ובמקום עם רוח, זה פחות. כמה כל אחד צורך – בלשונית "משפחה".${cfg.effMonths ? '' : $t` (הפירוט לפי חודשים יופיע אחרי הלמידה הבאה.)`}</p>
     </div>`;
   }
