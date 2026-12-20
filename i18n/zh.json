@@ -484,7 +484,6 @@
  "📤 שתפו את דּוּדוּשׁ": "📤 分享 Doodush",
  "<a href=\"faq.html\">❓ שאלות ותשובות על דוד שמש</a> · <a href=\"contact.html\">✉️ צרו קשר</a> · <a data-share=\"\" href=\"#shareCard\">📤 שתפו</a> ·\n    נתונים: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a> – קרינה על קולט מוטה, עננות וטמפ׳ אוויר.\n    המדד מחושב לקולט סטנדרטי (45° לדרום, מים ל-50°), ה\"יום הבהיר\" לפי מודל Haurwitz. שעות שעוד לא עברו הן תחזית.\n    טמפ׳ הדוד היא סימולציה שלומדת מהמקלחות שנרשמות.": "<a href=\"faq.html\">❓ 太阳能热水器常见问题</a> · <a href=\"contact.html\">✉️ 联系我们</a> · <a data-share=\"\" href=\"#shareCard\">📤 分享</a> ·\n    数据：<a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a> ——倾斜集热器上的辐射、云量和气温。\n    指数按标准集热器计算（朝南倾斜45°，水温50°），“晴天”采用 Haurwitz 模型。尚未过去的时段为预测值。\n    水箱温度是模拟值，会从记录的洗澡中学习。",
  "☀️ נראה שהשמש לבד לא מחממת אצלכם מספיק למקלחת – אולי אין דוד שמש, או שהקולטים לא מחממים. אני מחשב בעיקר לפי הדוד החשמלי.": "☀️ 看起来光靠太阳晒不出够洗澡的热水——可能没有太阳能热水器，或者集热器不工作。我主要按电加热来算。",
- "<section class=\"card know money\">\n      <div class=\"know-h\">💰 חסכתם בזכות הדלקה חכמה</div>\n      <div class=\"money-row\"><div><b>{0}</b><span>מאז שהתחלתם ({1})</span></div></div>\n      <div class=\"goal\"><div class=\"bar\" role=\"img\" aria-label=\"{2} / {3}\"><i style=\"width:{4}%\"></i></div>\n      <span class=\"note\">{5}</span></div>\n      <p class=\"note\">לעומת דוד בטיימר של שעתיים כל יום: ב-{6} ימים זה כ-{7} קוט״ש, ובפועל הדוד עבד כ-{8} קוט״ש.</p>\n    </section>": "<section class=\"card know money\">\n      <div class=\"know-h\">💰 智能加热为你们省下</div>\n      <div class=\"money-row\"><div><b>{0}</b><span>自开始以来（{1}）</span></div></div>\n      <div class=\"goal\"><div class=\"bar\" role=\"img\" aria-label=\"{2} / {3}\"><i style=\"width:{4}%\"></i></div>\n      <span class=\"note\">{5}</span></div>\n      <p class=\"note\">与每天定时加热 2 小时的热水器相比：{6} 天约需 {7} 度电，而你们的热水器实际只用了约 {8} 度电。</p>\n    </section>",
  "<p class=\"note\">הערכה כללית: אני עוד לא מכיר אתכם, אז אני מניח דוד ממוצע (כ-150 ליטר, גוף חימום של 2.5 קילוואט) ומקלחות קצת ארוכות. כמה מקלחות רשומות – ואדייק.</p>": "<p class=\"note\">初步估计：我还不了解你们，所以先假设一个普通水箱（约 150 升、2.5 千瓦加热棒）和稍长的淋浴时间。记录几次淋浴后我会更准确。</p>",
  "סוג הדוד": "热水器类型",
  "לגלות לבד": "自动判断",
@@ -505,5 +504,8 @@
  "מעט שמש": "阳光很少",
  "כמעט בלי שמש": "几乎没有阳光",
  "שמש מלאה": "阳光充沛",
- "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>השמש כמעט לא מחממת אצלכם את הדוד.</b> יש לכם דוד שמש?</p></div>": "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>阳光几乎没有加热你们的水箱。</b> 你们有太阳能热水器吗？</p></div>"
+ "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>השמש כמעט לא מחממת אצלכם את הדוד.</b> יש לכם דוד שמש?</p></div>": "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>阳光几乎没有加热你们的水箱。</b> 你们有太阳能热水器吗？</p></div>",
+ "<section class=\"card know money\">\n      <div class=\"know-h\">🔌 הדוד ב-30 הימים האחרונים</div>\n      <div class=\"money-row\"><div><b>{0} ש׳</b><span>{1}</span></div><div><b>{2}</b><span>כ-{3} קוט״ש</span></div></div>\n      <p class=\"note\">לפי ההדלקות שנרשמו ב\"הדלקתי דוד\" – הדלקה שלא נרשמה לא נספרת.</p>\n    </section>": "<section class=\"card know money\">\n      <div class=\"know-h\">🔌 过去 30 天的热水器</div>\n      <div class=\"money-row\"><div><b>{0} 小时</b><span>{1}</span></div><div><b>{2}</b><span>约 {3} 度电</span></div></div>\n      <p class=\"note\">根据在“我开了热水器”中记录的加热次数计算——未记录的不计入。</p>\n    </section>",
+ "הדלקה אחת": "1 次加热",
+ "{0} הדלקות": "{0} 次加热"
 }

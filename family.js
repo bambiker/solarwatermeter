@@ -1178,29 +1178,22 @@
   const shekels = (x) => `${fmt(x, x < 10 ? 1 : 0)} ${curSym()}`;
   const GOALS = [10, 25, 50, 100, 200, 300, 500, 750, 1000, 1500, 2000, 3000, 5000, 10000];
   const nextGoal = (x) => GOALS.find(g => g > x) || Math.ceil((x + 1) / 5000) * 5000;
-  const savedNow = (now) => { if (electric()) return timerSavings(now).money; const days = savingDays(now); return days.length ? savings(days).money : 0; };
-  // Electric only: what a common habit – the heater on a timer TIMER_H hours a day – would have used since the first
-  // logged shower, against the heater minutes actually logged
-  const TIMER_H = 2;
-  function timerSavings(now) {
-    const first = Math.min(...fam.logs.filter(l => !l.boiler && l.outcome !== 'planned').map(l => l.t));
-    if (!isFinite(first)) return { days: 0, money: 0 };
-    const days = Math.max(1, Math.round((now - first) / DAY));
-    const timerKwh = days * TIMER_H * cfg.heaterKw;
-    const usedKwh = fam.boilers.filter(b => b.t >= first - DAY && b.t <= now).reduce((s, b) => s + (runEnd(b, now) - b.t) / HOUR * cfg.heaterKw, 0);
-    return { days, first, timerKwh, usedKwh, money: Math.max(0, timerKwh - usedKwh) * cfg.kwhPrice };
+  const savedNow = (now) => { if (electric()) return 0; const days = savingDays(now); return days.length ? savings(days).money : 0; };
+  // Electric only: there is no fair "what you would have spent" to compare with, so just what the heater
+  // used in the last 30 days, from the runs that were logged
+  function heaterUse(now) {
+    const from = now - 30 * DAY;
+    const runs = fam.boilers.filter(b => runEnd(b, now) > from && b.t <= now);
+    const hours = runs.reduce((s, b) => s + (runEnd(b, now) - Math.max(b.t, from)) / HOUR, 0);
+    return { runs: runs.length, hours, kwh: hours * cfg.heaterKw, money: hours * cfg.heaterKw * cfg.kwhPrice };
   }
   function timerSavingsHtml(now) {
-    const sv = timerSavings(now);
-    if (sv.days < 3 || fam.logs.length < 3) return '';
-    const g = nextGoal(sv.money), prev = GOALS.filter(x => x < g).pop() || 0;
-    const since = localStr(sv.first).slice(0, 10).split('-').reverse().slice(0, 2).join('.');
+    const u = heaterUse(now);
+    if (!u.runs) return '';
     return $t`<section class="card know money">
-      <div class="know-h">💰 חסכתם בזכות הדלקה חכמה</div>
-      <div class="money-row"><div><b>${shekels(sv.money)}</b><span>מאז שהתחלתם (${ltr(since)})</span></div></div>
-      <div class="goal"><div class="bar" role="img" aria-label="${Math.round(sv.money)} / ${g}"><i style="width:${Math.max(3, Math.min(100, (sv.money - prev) / (g - prev) * 100)).toFixed(0)}%"></i></div>
-      <span class="note">${$t`עוד ${ltr(shekels(g - sv.money))} ליעד הבא: ${ltr(shekels(g))}`}</span></div>
-      <p class="note">לעומת דוד בטיימר של שעתיים כל יום: ב-${ltr(sv.days)} ימים זה כ-${ltr(fmt(sv.timerKwh, 0))} קוט״ש, ובפועל הדוד עבד כ-${ltr(fmt(sv.usedKwh, 0))} קוט״ש.</p>
+      <div class="know-h">🔌 הדוד ב-30 הימים האחרונים</div>
+      <div class="money-row"><div><b>${ltr(fmt(u.hours, 1))} ש׳</b><span>${u.runs === 1 ? $t`הדלקה אחת` : $t`${ltr(u.runs)} הדלקות`}</span></div><div><b>${shekels(u.money)}</b><span>כ-${ltr(fmt(u.kwh, 0))} קוט״ש</span></div></div>
+      <p class="note">לפי ההדלקות שנרשמו ב"הדלקתי דוד" – הדלקה שלא נרשמה לא נספרת.</p>
     </section>`;
   }
   function savingsHtml(now) {
