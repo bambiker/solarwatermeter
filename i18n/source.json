@@ -160,12 +160,20 @@
   "ctx": "family.js: return $t`<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – ${who}: ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך ${ltr"
  },
  {
-  "key": "עוד {0} ליעד הבא: {1}",
-  "ctx": "family.js: <span class=\"note\">${$t`עוד ${ltr(shekels(g - sv.money))} ליעד הבא: ${ltr(shekels(g))}`}</span></div>"
+  "key": "הדלקה אחת",
+  "ctx": "family.js: <div class=\"money-row\"><div><b>${ltr(fmt(u.hours, 1))} ש׳</b><span>${u.runs === 1 ? $t`הדלקה אחת` : $t`${ltr(u.runs)} הדלקות`}</span></div><div><b>${shekels(u.money)}</b><span>כ-${ltr(fmt(u.kwh, 0))} "
  },
  {
-  "key": "<section class=\"card know money\">\n      <div class=\"know-h\">💰 חסכתם בזכות הדלקה חכמה</div>\n      <div class=\"money-row\"><div><b>{0}</b><span>מאז שהתחלתם ({1})</span></div></div>\n      <div class=\"goal\"><div class=\"bar\" role=\"img\" aria-label=\"{2} / {3}\"><i style=\"width:{4}%\"></i></div>\n      <span class=\"note\">{5}</span></div>\n      <p class=\"note\">לעומת דוד בטיימר של שעתיים כל יום: ב-{6} ימים זה כ-{7} קוט״ש, ובפועל הדוד עבד כ-{8} קוט״ש.</p>\n    </section>",
+  "key": "{0} הדלקות",
+  "ctx": "family.js: <div class=\"money-row\"><div><b>${ltr(fmt(u.hours, 1))} ש׳</b><span>${u.runs === 1 ? $t`הדלקה אחת` : $t`${ltr(u.runs)} הדלקות`}</span></div><div><b>${shekels(u.money)}</b><span>כ-${ltr(fmt(u.kwh, 0))} "
+ },
+ {
+  "key": "<section class=\"card know money\">\n      <div class=\"know-h\">🔌 הדוד ב-30 הימים האחרונים</div>\n      <div class=\"money-row\"><div><b>{0} ש׳</b><span>{1}</span></div><div><b>{2}</b><span>כ-{3} קוט״ש</span></div></div>\n      <p class=\"note\">לפי ההדלקות שנרשמו ב\"הדלקתי דוד\" – הדלקה שלא נרשמה לא נספרת.</p>\n    </section>",
   "ctx": "family.js: return $t`<section class=\"card know money\">"
+ },
+ {
+  "key": "עוד {0} ליעד הבא: {1}",
+  "ctx": "family.js: <span class=\"note\">${$t`עוד ${ltr(shekels(g - all.money))} ליעד הבא: ${ltr(shekels(g))}`}</span></div>`;"
  },
  {
   "key": "<section class=\"card know money\">\n      <div class=\"know-h\">💰 השמש חסכה לכם</div>\n      <div class=\"money-row\">\n        <div><b>{0}</b><span>מאז שהתחלתם להשתמש ({1})</span></div>\n      </div>\n      {2}\n      <p class=\"note\">לעומת דוד חשמלי בלבד: {3} המקלחות שנרשמו צריכות כ-{4} קוט״ש, ובפועל הדוד החשמלי עבד כ-{5} קוט״ש. לפי {6} {7} לקוט״ש. <a href=\"faq.html#savings\">איך מחשבים?</a></p>\n    </section>",
@@ -592,8 +600,20 @@
   "ctx": "family.js: ? $t`<div class=\"tip-card\"><span aria-hidden=\"true\">🔍</span><p><b>זיהינו שכנראה יש בדוד שלכם מאיץ חימום</b> – הדוד החשמלי מחמם רק את החלק העליון, ואחרי שהוא חם עוד דקות כבר לא מוסיפות מקלחות. מעכשיו "
  },
  {
+  "key": "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>השמש כמעט לא מחממת אצלכם את הדוד.</b> יש לכם דוד שמש?</p></div>",
+  "ctx": "family.js: const sunQ = sunDoubt() ? $t`<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>השמש כמעט לא מחממת אצלכם את הדוד.</b> יש לכם דוד שמש?</p></div>`"
+ },
+ {
+  "key": "☀️ כן",
+  "ctx": "family.js: .replace('</p></div>', `</p><div class=\"kind-opts\"><button type=\"button\" data-heater=\"solar\">${$t`☀️ כן`}</button><button type=\"button\" data-heater=\"electric\">${$t`🔌 רק דוד חשמלי`}</button></div></di"
+ },
+ {
+  "key": "🔌 רק דוד חשמלי",
+  "ctx": "family.js: .replace('</p></div>', `</p><div class=\"kind-opts\"><button type=\"button\" data-heater=\"solar\">${$t`☀️ כן`}</button><button type=\"button\" data-heater=\"electric\">${$t`🔌 רק דוד חשמלי`}</button></div></di"
+ },
+ {
   "key": "<section class=\"card know\">\n      <div class=\"know-h\">האתר מכיר אתכם<span>{0}</span></div>\n      <div class=\"bar\" role=\"img\" aria-label=\"{1}%\"><i style=\"width:{2}%\"></i></div>\n      <p class=\"note\">{3}</p>\n    </section>",
-  "ctx": "family.js: $('tips').innerHTML = accelTip + faultsHtml(now) + timingTipHtml(now) + savingsHtml(now) + (showKnow ? $t`<section class=\"card know\">"
+  "ctx": "family.js: $('tips').innerHTML = sunQ + accelTip + faultsHtml(now) + timingTipHtml(now) + savingsHtml(now) + (showKnow ? $t`<section class=\"card know\">"
  },
  {
   "key": "🔥 הדוד דלוק",
@@ -1414,14 +1434,6 @@
  {
   "key": "יש לכם דוד שמש?",
   "ctx": "index.html: <p>"
- },
- {
-  "key": "☀️ כן",
-  "ctx": "index.html: <button>"
- },
- {
-  "key": "🔌 רק דוד חשמלי",
-  "ctx": "index.html: <button>"
  },
  {
   "key": "🤷 לא בטוח",

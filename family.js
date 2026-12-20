@@ -558,7 +558,10 @@
   // the showers can't tell "a little sun" from none, and the answer is the same: the heater does the work.
   const noSolar = () => !!wx && learnableLogs().length >= 8 && clearDayPeak() < tsh();
   // Only the electric element heats: chosen by the family, or (if they didn't say) learned. No sun in the model or the words.
-  const electric = () => cfg.heaterType === 'electric' || (cfg.heaterType !== 'solar' && noSolar());
+  // Only the family's own answer switches to electric mode: a weak winter sun on a real solar heater looks the same
+  // as no sun at all, so when the showers suggest it the site asks (sunQuestion) instead of deciding.
+  const electric = () => cfg.heaterType === 'electric';
+  const sunDoubt = () => cfg.heaterType === 'auto' && noSolar();
   const NO_SUN_EFF = 0.002;
   function setHeaterType(kind) {
     const ops = { heaterType: kind };
@@ -1175,29 +1178,22 @@
   const shekels = (x) => `${fmt(x, x < 10 ? 1 : 0)} ${curSym()}`;
   const GOALS = [10, 25, 50, 100, 200, 300, 500, 750, 1000, 1500, 2000, 3000, 5000, 10000];
   const nextGoal = (x) => GOALS.find(g => g > x) || Math.ceil((x + 1) / 5000) * 5000;
-  const savedNow = (now) => { if (electric()) return timerSavings(now).money; const days = savingDays(now); return days.length ? savings(days).money : 0; };
-  // Electric only: what a common habit – the heater on a timer TIMER_H hours a day – would have used since the first
-  // logged shower, against the heater minutes actually logged
-  const TIMER_H = 2;
-  function timerSavings(now) {
-    const first = Math.min(...fam.logs.filter(l => !l.boiler && l.outcome !== 'planned').map(l => l.t));
-    if (!isFinite(first)) return { days: 0, money: 0 };
-    const days = Math.max(1, Math.round((now - first) / DAY));
-    const timerKwh = days * TIMER_H * cfg.heaterKw;
-    const usedKwh = fam.boilers.filter(b => b.t >= first - DAY && b.t <= now).reduce((s, b) => s + (runEnd(b, now) - b.t) / HOUR * cfg.heaterKw, 0);
-    return { days, first, timerKwh, usedKwh, money: Math.max(0, timerKwh - usedKwh) * cfg.kwhPrice };
+  const savedNow = (now) => { if (electric()) return 0; const days = savingDays(now); return days.length ? savings(days).money : 0; };
+  // Electric only: there is no fair "what you would have spent" to compare with, so just what the heater
+  // used in the last 30 days, from the runs that were logged
+  function heaterUse(now) {
+    const from = now - 30 * DAY;
+    const runs = fam.boilers.filter(b => runEnd(b, now) > from && b.t <= now);
+    const hours = runs.reduce((s, b) => s + (runEnd(b, now) - Math.max(b.t, from)) / HOUR, 0);
+    return { runs: runs.length, hours, kwh: hours * cfg.heaterKw, money: hours * cfg.heaterKw * cfg.kwhPrice };
   }
   function timerSavingsHtml(now) {
-    const sv = timerSavings(now);
-    if (sv.days < 3 || fam.logs.length < 3) return '';
-    const g = nextGoal(sv.money), prev = GOALS.filter(x => x < g).pop() || 0;
-    const since = localStr(sv.first).slice(0, 10).split('-').reverse().slice(0, 2).join('.');
+    const u = heaterUse(now);
+    if (!u.runs) return '';
     return $t`<section class="card know money">
-      <div class="know-h">💰 חסכתם בזכות הדלקה חכמה</div>
-      <div class="money-row"><div><b>${shekels(sv.money)}</b><span>מאז שהתחלתם (${ltr(since)})</span></div></div>
-      <div class="goal"><div class="bar" role="img" aria-label="${Math.round(sv.money)} / ${g}"><i style="width:${Math.max(3, Math.min(100, (sv.money - prev) / (g - prev) * 100)).toFixed(0)}%"></i></div>
-      <span class="note">${$t`עוד ${ltr(shekels(g - sv.money))} ליעד הבא: ${ltr(shekels(g))}`}</span></div>
-      <p class="note">לעומת דוד בטיימר של שעתיים כל יום: ב-${ltr(sv.days)} ימים זה כ-${ltr(fmt(sv.timerKwh, 0))} קוט״ש, ובפועל הדוד עבד כ-${ltr(fmt(sv.usedKwh, 0))} קוט״ש.</p>
+      <div class="know-h">🔌 הדוד ב-30 הימים האחרונים</div>
+      <div class="money-row"><div><b>${ltr(fmt(u.hours, 1))} ש׳</b><span>${u.runs === 1 ? $t`הדלקה אחת` : $t`${ltr(u.runs)} הדלקות`}</span></div><div><b>${shekels(u.money)}</b><span>כ-${ltr(fmt(u.kwh, 0))} קוט״ש</span></div></div>
+      <p class="note">לפי ההדלקות שנרשמו ב"הדלקתי דוד" – הדלקה שלא נרשמה לא נספרת.</p>
     </section>`;
   }
   function savingsHtml(now) {
@@ -1383,7 +1379,7 @@
   // where the heat came from: a run of the heater in the last hours, else the sun today, else what's left over
   function heatCause(now, sunToday) {
     if (fam.boilers.some(b => b.t <= now && runEnd(b, now) - b.t >= 3 * 60000 && now - runEnd(b, now) < 6 * HOUR)) return 'heater';
-    return sunToday && sunToday.soFar >= 4 && !electric() ? 'sun' : 'kept';
+    return sunToday && sunToday.soFar >= 4 && !electric() && !sunDoubt() ? 'sun' : 'kept';
   }
   function say(mood, sh, cause, anon) {
     const hotNow = cause === 'heater' ? $t`חם לי בבטן – תודה על ההדלקה!` : cause === 'sun' ? $t`חם לי בבטן – השמש עשתה את שלה!` : $t`חם לי בבטן!`;
@@ -1539,7 +1535,9 @@
     const showKnow = !welcome.open && (k.n || k.named) && !(veteran() && k.pct >= 80);
     const accelTip = cfg.accel === 'auto' && cfg.accelFound === true && !store.get('hwm.accelSeen', false)
       ? $t`<div class="tip-card"><span aria-hidden="true">🔍</span><p><b>זיהינו שכנראה יש בדוד שלכם מאיץ חימום</b> – הדוד החשמלי מחמם רק את החלק העליון, ואחרי שהוא חם עוד דקות כבר לא מוסיפות מקלחות. מעכשיו ההמלצות מתחשבות בזה. <a class="why" href="faq.html#accelerator">מה זה?</a> <button type="button" class="linkish" data-accel-ok>הבנתי</button></p></div>` : '';
-    $('tips').innerHTML = accelTip + faultsHtml(now) + timingTipHtml(now) + savingsHtml(now) + (showKnow ? $t`<section class="card know">
+    const sunQ = sunDoubt() ? $t`<div class="tip-card ask"><span aria-hidden="true">🤔</span><p><b>השמש כמעט לא מחממת אצלכם את הדוד.</b> יש לכם דוד שמש?</p></div>`
+      .replace('</p></div>', `</p><div class="kind-opts"><button type="button" data-heater="solar">${$t`☀️ כן`}</button><button type="button" data-heater="electric">${$t`🔌 רק דוד חשמלי`}</button></div></div>`) : '';
+    $('tips').innerHTML = sunQ + accelTip + faultsHtml(now) + timingTipHtml(now) + savingsHtml(now) + (showKnow ? $t`<section class="card know">
       <div class="know-h">האתר מכיר אתכם<span>${ltr(k.pct + '%')}</span></div>
       <div class="bar" role="img" aria-label="${k.pct}%"><i style="width:${k.pct}%"></i></div>
       <p class="note">${k.hint}</p>
