@@ -1319,10 +1319,10 @@
     if (fam.boilers.some(b => b.t <= now && runEnd(b, now) - b.t >= 3 * 60000 && now - runEnd(b, now) < 6 * HOUR)) return 'heater';
     return sunToday && sunToday.soFar >= 4 ? 'sun' : 'kept';
   }
-  function say(mood, sh, cause) {
+  function say(mood, sh, cause, anon) {
     const hotNow = cause === 'heater' ? $t`חם לי בבטן – תודה על ההדלקה!` : cause === 'sun' ? $t`חם לי בבטן – השמש עשתה את שלה!` : $t`חם לי בבטן!`;
     const t = { hot: sh.isNow ? hotNow : $t`עד הערב אהיה חם, אל תדאגו.`,
-      warm: $t`יש לי מים חמים, אבל לא לכולם.`, cold: $t`ברררר, קר לי… תדליקו אותי?`,
+      warm: anon ? $t`יש לי מים חמים, אבל לא להרבה מקלחות.` : $t`יש לי מים חמים, אבל לא לכולם.`, cold: $t`ברררר, קר לי… תדליקו אותי?`,
       on: $t`מתחמם… עוד קצת סבלנות.`, rest: $t`כולם התקלחו – אני נח עכשיו.` }[mood];
     return t ? `<p class="say">${t}</p>` : '';
   }
@@ -1406,7 +1406,7 @@
       ${seg}
       <div class="hero-top">
         ${heroTank(now, sh, cur, curS, mood)}
-        <div>${say(mood, sh, heatCause(now, sunToday))}${head}</div>
+        <div>${say(mood, sh, heatCause(now, sunToday), tn.total == null)}${head}</div>
       </div>
       ${go}
       ${sunLeft >= 1 ? $t`<p class="note">☀️ הדוד עוד יתחמם מהשמש בכ-${ltr('+' + Math.round(sunLeft) + '°')} עד הערב</p>` : ''}
@@ -1418,7 +1418,7 @@
         return $t`<p class="advice warn">🔥 הדוד דלוק מאז ${ltr(hhmm(on.t))}${on.min != null ? $t` (עד ${ltr(hhmm(on.t + on.min * 60000))})` : ''} – מחמם ${accF() < 1 ? $t`את החלק העליון ` : ''}בכ-${ltr(fmt(perHour, 0) + '°')} לשעה${cur >= stat - 0.5 ? $t`, והגיע לטרמוסטט (${ltr(stat + '°')})` : ''}.</p>`;
       })()}
       ${body}
-      ${learnableLogs().length < 3 ? $t`<p class="note">זו הערכה כללית וזהירה לדוד ממוצע – עוד לא מכירים את הבית שלכם, אז מניחים מקלחות קצת ארוכות.</p>` : ''}
+      ${learnableLogs().length < 3 ? $t`<p class="note">הערכה כללית: אני עוד לא מכיר אתכם, אז אני מניח דוד ממוצע (כ-150 ליטר, קולטים רגילים) ומקלחות קצת ארוכות. כמה מקלחות רשומות – ואדייק.</p>` : ''}
       <div class="hero-strip"><span>${strip}</span><a href="#moreBox" data-more>פרטים וגרפים ‹</a></div>
     </section>`;
   }
