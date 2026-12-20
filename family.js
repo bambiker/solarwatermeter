@@ -1427,7 +1427,7 @@
         // the icon says how their water is (a check mark looked like "selected" – tapping a name is about who showers)
         const ic = r.min ? '🔌' : on || electric() ? '♨️' : '☀️';
         seen.add(ic);
-        return `<li class="${r.min ? 'heat' : 'ok'}"><button type="button" data-away="${m.id}" aria-pressed="false"><span class="dot ic" aria-hidden="true">${ic}</span>${esc(m.name)}${isElastic(m) ? $t` <span aria-label="מתקלח/ת עד שהמים החמים נגמרים">⏳</span>` : ''}<span class="st">${st}${on && r.min && r.own && !r.capped ? untilAt(r.min) : ''}</span></button></li>`;
+        return `<li class="${r.min ? 'heat' : 'ok'}"><button type="button" data-away="${m.id}" aria-pressed="false"><span class="dot ic" aria-hidden="true">${ic}</span><span class="nm">${esc(m.name)}</span>${isElastic(m) ? $t` <span aria-label="מתקלח/ת עד שהמים החמים נגמרים">⏳</span>` : ''}<span class="st">${st}${on && r.min && r.own && !r.capped ? `<span class="at">${untilAt(r.min)}</span>` : ''}</span></button></li>`;
       };
       // someone who uses up the hot water, with others still to shower after them: they'd better go last
       const order = (kept || he.rows).map(r => r.m);
