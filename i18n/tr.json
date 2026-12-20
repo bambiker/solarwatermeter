@@ -504,5 +504,6 @@
  "חצי שמש": "Yarı güneşli",
  "מעט שמש": "Az güneş",
  "כמעט בלי שמש": "Neredeyse hiç güneş yok",
- "שמש מלאה": "Tam güneş"
+ "שמש מלאה": "Tam güneş",
+ "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>השמש כמעט לא מחממת אצלכם את הדוד.</b> יש לכם דוד שמש?</p></div>": "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>Güneş deponuzu neredeyse hiç ısıtmıyor.</b> Güneş enerjili su ısıtıcınız var mı?</p></div>"
 }

@@ -504,5 +504,6 @@
  "חצי שמש": "Halb sonnig",
  "מעט שמש": "Wenig Sonne",
  "כמעט בלי שמש": "Kaum Sonne",
- "שמש מלאה": "Volle Sonne"
+ "שמש מלאה": "Volle Sonne",
+ "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>השמש כמעט לא מחממת אצלכם את הדוד.</b> יש לכם דוד שמש?</p></div>": "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>Die Sonne heizt euren Speicher kaum.</b> Habt ihr einen Solarboiler?</p></div>"
 }

@@ -558,7 +558,10 @@
   // the showers can't tell "a little sun" from none, and the answer is the same: the heater does the work.
   const noSolar = () => !!wx && learnableLogs().length >= 8 && clearDayPeak() < tsh();
   // Only the electric element heats: chosen by the family, or (if they didn't say) learned. No sun in the model or the words.
-  const electric = () => cfg.heaterType === 'electric' || (cfg.heaterType !== 'solar' && noSolar());
+  // Only the family's own answer switches to electric mode: a weak winter sun on a real solar heater looks the same
+  // as no sun at all, so when the showers suggest it the site asks (sunQuestion) instead of deciding.
+  const electric = () => cfg.heaterType === 'electric';
+  const sunDoubt = () => cfg.heaterType === 'auto' && noSolar();
   const NO_SUN_EFF = 0.002;
   function setHeaterType(kind) {
     const ops = { heaterType: kind };
@@ -1383,7 +1386,7 @@
   // where the heat came from: a run of the heater in the last hours, else the sun today, else what's left over
   function heatCause(now, sunToday) {
     if (fam.boilers.some(b => b.t <= now && runEnd(b, now) - b.t >= 3 * 60000 && now - runEnd(b, now) < 6 * HOUR)) return 'heater';
-    return sunToday && sunToday.soFar >= 4 && !electric() ? 'sun' : 'kept';
+    return sunToday && sunToday.soFar >= 4 && !electric() && !sunDoubt() ? 'sun' : 'kept';
   }
   function say(mood, sh, cause, anon) {
     const hotNow = cause === 'heater' ? $t`חם לי בבטן – תודה על ההדלקה!` : cause === 'sun' ? $t`חם לי בבטן – השמש עשתה את שלה!` : $t`חם לי בבטן!`;
@@ -1539,7 +1542,9 @@
     const showKnow = !welcome.open && (k.n || k.named) && !(veteran() && k.pct >= 80);
     const accelTip = cfg.accel === 'auto' && cfg.accelFound === true && !store.get('hwm.accelSeen', false)
       ? $t`<div class="tip-card"><span aria-hidden="true">🔍</span><p><b>זיהינו שכנראה יש בדוד שלכם מאיץ חימום</b> – הדוד החשמלי מחמם רק את החלק העליון, ואחרי שהוא חם עוד דקות כבר לא מוסיפות מקלחות. מעכשיו ההמלצות מתחשבות בזה. <a class="why" href="faq.html#accelerator">מה זה?</a> <button type="button" class="linkish" data-accel-ok>הבנתי</button></p></div>` : '';
-    $('tips').innerHTML = accelTip + faultsHtml(now) + timingTipHtml(now) + savingsHtml(now) + (showKnow ? $t`<section class="card know">
+    const sunQ = sunDoubt() ? $t`<div class="tip-card ask"><span aria-hidden="true">🤔</span><p><b>השמש כמעט לא מחממת אצלכם את הדוד.</b> יש לכם דוד שמש?</p></div>`
+      .replace('</p></div>', `</p><div class="kind-opts"><button type="button" data-heater="solar">${$t`☀️ כן`}</button><button type="button" data-heater="electric">${$t`🔌 רק דוד חשמלי`}</button></div></div>`) : '';
+    $('tips').innerHTML = sunQ + accelTip + faultsHtml(now) + timingTipHtml(now) + savingsHtml(now) + (showKnow ? $t`<section class="card know">
       <div class="know-h">האתר מכיר אתכם<span>${ltr(k.pct + '%')}</span></div>
       <div class="bar" role="img" aria-label="${k.pct}%"><i style="width:${k.pct}%"></i></div>
       <p class="note">${k.hint}</p>
