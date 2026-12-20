@@ -11,7 +11,7 @@
   gtag('config', 'G-C3D1WL4QBC');
 </script>
 <meta charset="utf-8">
-<script src="i18n.js?v=20261219a"></script>
+<script src="i18n.js?v=20261220a"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מתי להדליק את הדוד? מחשבון דוד שמש לפי מזג האוויר | דּוּדוּשׁ</title>
 <meta name="description" content="כמה מקלחות חמות יהיו הערב בדוד השמש? מחשבון חינמי לפי השמש והעננים אצלכם: כמה דקות להדליק את הדוד החשמלי, מתי הכי כדאי להתקלח – ולומד את הדוד והמשפחה שלכם.">
@@ -601,6 +601,7 @@
     // local "today" at the location; yesterday is the day before it
     const today = new Date(nowUtc + off).toISOString().slice(0, 10);
     const yday = new Date(Date.parse(today + 'T12:00:00Z') - 86400000).toISOString().slice(0, 10);
+    const tmrw = new Date(Date.parse(today + 'T12:00:00Z') + 86400000).toISOString().slice(0, 10);
     const monthAgo = new Date(Date.parse(today + 'T12:00:00Z') - 30 * 86400000).toISOString().slice(0, 10);
     // Typical air temperature for each hour of the day over the last month: the clear-day ceiling
     // uses it, so it reflects the season rather than whether today happened to be warm or cold
@@ -609,7 +610,7 @@
       return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 20;
     });
     h.time.forEach((t, i) => {
-      if (t.slice(0, 10) !== today && t.slice(0, 10) !== yday) return; // only the two days shown
+      if (t.slice(0, 10) !== today && t.slice(0, 10) !== yday && t.slice(0, 10) !== tmrw) return; // yesterday, today, tomorrow
       // t is local wall time "YYYY-MM-DDTHH:MM"; convert to a UTC instant
       const endUtc = h.unix ? h.unix[i] : Date.parse(t + ':00Z') - off;
       const date = t.slice(0, 10);
@@ -624,7 +625,7 @@
         future: endUtc > nowUtc
       });
     });
-    return [yday, today].filter(d => byDate.has(d)).map((date) => {
+    return [yday, today, tmrw].filter(d => byDate.has(d)).map((date) => {
       const hours = byDate.get(date);
       const sum = (arr, f) => arr.reduce((s, x) => s + f(x), 0);
       const actual = sum(hours, x => x.gti) / 1000;     // kWh/m² on the collector
@@ -634,7 +635,7 @@
       const daylight = hours.filter(x => x.clear > 20);
       const cloudAvg = daylight.length ? sum(daylight, x => x.cloud ?? 0) / daylight.length : null;
       return {
-        date, hours, label: date === today ? $t`היום` : $t`אתמול`,
+        date, hours, label: date === today ? $t`היום` : date === tmrw ? $t`מחר` : $t`אתמול`,
         actual, heat, heatSoFar, clearHeat,
         score: indexOf(heat), scoreSoFar: indexOf(heatSoFar), clearScore: indexOf(clearHeat),
         cloudAvg
@@ -658,18 +659,18 @@
   }
 
   function renderDays(data) {
-    const days = buildDays(data);
+    const all = buildDays(data), days = all.filter(d => d.label !== $t`מחר`), tomorrow = all.find(d => d.label === $t`מחר`);
     const yMax = Math.max(...days.flatMap(d => d.hours.map(x => Math.max(x.gti, x.clear))), 100);
     $('days').innerHTML = '';
     // today first: it's the one that matters (top on mobile, right side in RTL)
     [...days].reverse().forEach(d => $('days').appendChild(dayCard(d, yMax)));
-    renderCompare(days);
-    renderIndex(days);
+    $('compare').hidden = true; // today vs yesterday is in the index line and on the day cards
+    renderIndex(days, tomorrow);
     $('moreBox').hidden = false;
   }
 
   // The world-wide number, near the top for those who like a number to compare days and places
-  function renderIndex(days) {
+  function renderIndex(days, m) {
     const t = days.find(d => d.label === $t`היום`), y = days.find(d => d.label === $t`אתמול`);
     if (!t) { $('indexCard').innerHTML = ''; return; }
     const r = rating(t.score);
@@ -678,7 +679,7 @@
       <div class="idx-main">
         <div class="idx-h"><b>מדד חימום סולארי היום</b><a href="faq.html#index">מה זה?</a></div>
         <div class="bar" role="img" aria-label="${t.score} מתוך 100; ביום בהיר כאן ${t.clearScore}"><i style="width:${t.score}%"></i><b style="inset-inline-start:${Math.min(99, t.clearScore)}%"></b></div>
-        <p class="note">${r.t}${y ? $t` · אתמול ${y.score}` : ''} · ביום בהיר כאן ${t.clearScore}${sunAhead(t) ? $t` · כולל תחזית לשעות שנותרו` : ''}</p>
+        <p class="note">${r.t}${(y ? $t` · אתמול היה ${y.score}` : '') + (m ? $t` · מחר יהיה ${m.score}` : '')} · ביום בהיר כאן ${t.clearScore}${''}</p>
       </div>
     </section>`;
   }
@@ -771,15 +772,7 @@
     svg.addEventListener('pointerleave', leave);
   }
 
-  function renderCompare(days) {
-    if (days.length < 2) { $('compare').hidden = true; return; }
-    const [y, t] = days;
-    const diff = t.score - y.score;
-    const word = diff >= 3 ? $t`מחמם יותר` : diff <= -3 ? $t`מחמם פחות` : $t`דומה`;
-    $('compare').hidden = false;
-    $('compare').innerHTML = $t`<b>היום לעומת אתמול:</b> ${word} – <strong>${t.score}</strong> מול <strong>${y.score}</strong>
-      (${ltr((diff >= 0 ? '+' : '') + diff)} נק׳)${sunAhead(t) ? $t` <span class="note">(היום כולל תחזית לשעות השמש שנותרו)</span>` : ''}`;
-  }
+
 
   // ---------- Location ----------
   // fromFamily: the change came from the shared family settings, so don't echo it back
@@ -930,7 +923,7 @@
   })();
 </script>
 <!-- ?v= changes with each release, so a phone never pairs a new page with an old cached script -->
-<script src="config.js?v=20261219a"></script>
-<script src="family.js?v=20261219a"></script>
+<script src="config.js?v=20261220a"></script>
+<script src="family.js?v=20261220a"></script>
 </body>
 </html>

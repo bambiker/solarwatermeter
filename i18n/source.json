@@ -304,12 +304,16 @@
   "ctx": "family.js: const t = { hot: sh.isNow ? hotNow : $t`עד הערב אהיה חם, אל תדאגו.`,"
  },
  {
+  "key": "יש לי מים חמים, אבל לא להרבה מקלחות.",
+  "ctx": "family.js: warm: anon ? $t`יש לי מים חמים, אבל לא להרבה מקלחות.` : $t`יש לי מים חמים, אבל לא לכולם.`, cold: $t`ברררר, קר לי… תדליקו אותי?`,"
+ },
+ {
   "key": "יש לי מים חמים, אבל לא לכולם.",
-  "ctx": "family.js: warm: $t`יש לי מים חמים, אבל לא לכולם.`, cold: $t`ברררר, קר לי… תדליקו אותי?`,"
+  "ctx": "family.js: warm: anon ? $t`יש לי מים חמים, אבל לא להרבה מקלחות.` : $t`יש לי מים חמים, אבל לא לכולם.`, cold: $t`ברררר, קר לי… תדליקו אותי?`,"
  },
  {
   "key": "ברררר, קר לי… תדליקו אותי?",
-  "ctx": "family.js: warm: $t`יש לי מים חמים, אבל לא לכולם.`, cold: $t`ברררר, קר לי… תדליקו אותי?`,"
+  "ctx": "family.js: warm: anon ? $t`יש לי מים חמים, אבל לא להרבה מקלחות.` : $t`יש לי מים חמים, אבל לא לכולם.`, cold: $t`ברררר, קר לי… תדליקו אותי?`,"
  },
  {
   "key": "מתחמם… עוד קצת סבלנות.",
@@ -556,8 +560,8 @@
   "ctx": "family.js: return $t`<p class=\"advice warn\">🔥 הדוד דלוק מאז ${ltr(hhmm(on.t))}${on.min != null ? $t` (עד ${ltr(hhmm(on.t + on.min * 60000))})` : ''} – מחמם ${accF() < 1 ? $t`את החלק העליון ` : ''}בכ-${ltr(fmt(p"
  },
  {
-  "key": "<p class=\"note\">זו הערכה כללית וזהירה לדוד ממוצע – עוד לא מכירים את הבית שלכם, אז מניחים מקלחות קצת ארוכות.</p>",
-  "ctx": "family.js: ${learnableLogs().length < 3 ? $t`<p class=\"note\">זו הערכה כללית וזהירה לדוד ממוצע – עוד לא מכירים את הבית שלכם, אז מניחים מקלחות קצת ארוכות.</p>` : ''}"
+  "key": "<p class=\"note\">הערכה כללית: אני עוד לא מכיר אתכם, אז אני מניח דוד ממוצע (כ-150 ליטר, קולטים רגילים) ומקלחות קצת ארוכות. כמה מקלחות רשומות – ואדייק.</p>",
+  "ctx": "family.js: ${learnableLogs().length < 3 ? $t`<p class=\"note\">הערכה כללית: אני עוד לא מכיר אתכם, אז אני מניח דוד ממוצע (כ-150 ליטר, קולטים רגילים) ומקלחות קצת ארוכות. כמה מקלחות רשומות – ואדייק.</p>` : ''}"
  },
  {
   "key": "<section class=\"card hero\">\n      {0}\n      <div class=\"hero-top\">\n        {1}\n        <div>{2}{3}</div>\n      </div>\n      {4}\n      {5}\n      {6}\n      {7}\n      {8}\n      <div class=\"hero-strip\"><span>{9}</span><a href=\"#moreBox\" data-more>פרטים וגרפים ‹</a></div>\n    </section>",
@@ -1188,12 +1192,12 @@
   "ctx": "index.html: $('status').textContent = $t`שגיאה בטעינת הנתונים: ` + e.message;"
  },
  {
-  "key": " · אתמול {0}",
-  "ctx": "index.html: <p class=\"note\">${r.t}${y ? $t` · אתמול ${y.score}` : ''} · ביום בהיר כאן ${t.clearScore}${sunAhead(t) ? $t` · כולל תחזית לשעות שנותרו` : ''}</p>"
+  "key": " · אתמול היה {0}",
+  "ctx": "index.html: <p class=\"note\">${r.t}${(y ? $t` · אתמול היה ${y.score}` : '') + (m ? $t` · מחר יהיה ${m.score}` : '')} · ביום בהיר כאן ${t.clearScore}${''}</p>"
  },
  {
-  "key": " · כולל תחזית לשעות שנותרו",
-  "ctx": "index.html: <p class=\"note\">${r.t}${y ? $t` · אתמול ${y.score}` : ''} · ביום בהיר כאן ${t.clearScore}${sunAhead(t) ? $t` · כולל תחזית לשעות שנותרו` : ''}</p>"
+  "key": " · מחר יהיה {0}",
+  "ctx": "index.html: <p class=\"note\">${r.t}${(y ? $t` · אתמול היה ${y.score}` : '') + (m ? $t` · מחר יהיה ${m.score}` : '')} · ביום בהיר כאן ${t.clearScore}${''}</p>"
  },
  {
   "key": "<section class=\"card idx\">\n      <div class=\"idx-num\"><b>{0}</b><span>מתוך 100</span></div>\n      <div class=\"idx-main\">\n        <div class=\"idx-h\"><b>מדד חימום סולארי היום</b><a href=\"faq.html#index\">מה זה?</a></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{1} מתוך 100; ביום בהיר כאן {2}\"><i style=\"width:{3}%\"></i><b style=\"inset-inline-start:{4}%\"></b></div>\n        <p class=\"note\">{5}{6} · ביום בהיר כאן {7}{8}</p>\n      </div>\n    </section>",
@@ -1218,26 +1222,6 @@
  {
   "key": "<b>{0}</b>{1}<br>על הקולט: {2}<br>חום שימושי: {3} (אוויר {4})<br>יום בהיר: {5}<br>עננות: {6}%",
   "ctx": "index.html: tip.innerHTML = $t`<b>${ltr(startH + ':00–' + endH + ':00')}</b>${x.future ? $t` (תחזית)` : ''}<br>על הקולט: ${ltr(Math.round(x.gti) + ' W/m²')}<br>חום שימושי: ${ltr(Math.round(useful(x.gti, x.ta)) + "
- },
- {
-  "key": "מחמם יותר",
-  "ctx": "index.html: const word = diff >= 3 ? $t`מחמם יותר` : diff <= -3 ? $t`מחמם פחות` : $t`דומה`;"
- },
- {
-  "key": "מחמם פחות",
-  "ctx": "index.html: const word = diff >= 3 ? $t`מחמם יותר` : diff <= -3 ? $t`מחמם פחות` : $t`דומה`;"
- },
- {
-  "key": "דומה",
-  "ctx": "index.html: const word = diff >= 3 ? $t`מחמם יותר` : diff <= -3 ? $t`מחמם פחות` : $t`דומה`;"
- },
- {
-  "key": " <span class=\"note\">(היום כולל תחזית לשעות השמש שנותרו)</span>",
-  "ctx": "index.html: (${ltr((diff >= 0 ? '+' : '') + diff)} נק׳)${sunAhead(t) ? $t` <span class=\"note\">(היום כולל תחזית לשעות השמש שנותרו)</span>` : ''}`;"
- },
- {
-  "key": "<b>היום לעומת אתמול:</b> {0} – <strong>{1}</strong> מול <strong>{2}</strong>\n      ({3} נק׳){4}",
-  "ctx": "index.html: $('compare').innerHTML = $t`<b>היום לעומת אתמול:</b> ${word} – <strong>${t.score}</strong> מול <strong>${y.score}</strong>"
  },
  {
   "key": "הדפדפן לא תומך במיקום",
