@@ -507,5 +507,12 @@
  "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>השמש כמעט לא מחממת אצלכם את הדוד.</b> יש לכם דוד שמש?</p></div>": "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>El sol apenas calienta vuestro depósito.</b> ¿Tenéis calentador solar?</p></div>",
  "<section class=\"card know money\">\n      <div class=\"know-h\">🔌 הדוד ב-30 הימים האחרונים</div>\n      <div class=\"money-row\"><div><b>{0} ש׳</b><span>{1}</span></div><div><b>{2}</b><span>כ-{3} קוט״ש</span></div></div>\n      <p class=\"note\">לפי ההדלקות שנרשמו ב\"הדלקתי דוד\" – הדלקה שלא נרשמה לא נספרת.</p>\n    </section>": "<section class=\"card know money\">\n      <div class=\"know-h\">🔌 El termo en los últimos 30 días</div>\n      <div class=\"money-row\"><div><b>{0} h</b><span>{1}</span></div><div><b>{2}</b><span>unos {3} kWh</span></div></div>\n      <p class=\"note\">Según los encendidos registrados en «Encendí el termo» – un encendido sin registrar no cuenta.</p>\n    </section>",
  "הדלקה אחת": "un encendido",
- "{0} הדלקות": "{0} encendidos"
+ "{0} הדלקות": "{0} encendidos",
+ "לפני דּוּדוּשׁ, כמה זמן הדלקת דוד למקלחת של אדם אחד?": "Antes de Doodush, ¿cuánto tiempo se encendía el termo para la ducha de una persona?",
+ "{0} דק׳": "{0} min",
+ "אין לי מושג": "Ni idea",
+ "לשנות את התשובה": "Cambiar la respuesta",
+ "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות שנספרו: {1}.": "Comparado con {0} min por ducha, como antes de Doodush. Duchas contadas: {1}.",
+ "💰 חסכת בערך {0}": "💰 Ahorro de unos {0}",
+ "עדיין אין חיסכון לעומת ההרגל הקודם": "Todavía no hay ahorro respecto a la costumbre anterior"
 }

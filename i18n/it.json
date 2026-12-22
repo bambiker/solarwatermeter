@@ -507,5 +507,12 @@
  "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>השמש כמעט לא מחממת אצלכם את הדוד.</b> יש לכם דוד שמש?</p></div>": "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>Il sole scalda a malapena il vostro serbatoio.</b> Avete uno scaldabagno solare?</p></div>",
  "<section class=\"card know money\">\n      <div class=\"know-h\">🔌 הדוד ב-30 הימים האחרונים</div>\n      <div class=\"money-row\"><div><b>{0} ש׳</b><span>{1}</span></div><div><b>{2}</b><span>כ-{3} קוט״ש</span></div></div>\n      <p class=\"note\">לפי ההדלקות שנרשמו ב\"הדלקתי דוד\" – הדלקה שלא נרשמה לא נספרת.</p>\n    </section>": "<section class=\"card know money\">\n      <div class=\"know-h\">🔌 Lo scaldabagno negli ultimi 30 giorni</div>\n      <div class=\"money-row\"><div><b>{0} h</b><span>{1}</span></div><div><b>{2}</b><span>circa {3} kWh</span></div></div>\n      <p class=\"note\">In base alle accensioni registrate con «Ho acceso lo scaldabagno» – un'accensione non registrata non conta.</p>\n    </section>",
  "הדלקה אחת": "un'accensione",
- "{0} הדלקות": "{0} accensioni"
+ "{0} הדלקות": "{0} accensioni",
+ "לפני דּוּדוּשׁ, כמה זמן הדלקת דוד למקלחת של אדם אחד?": "Prima di Doodush, per quanto tempo si accendeva lo scaldabagno per la doccia di una persona?",
+ "{0} דק׳": "{0} min",
+ "אין לי מושג": "Nessuna idea",
+ "לשנות את התשובה": "Cambia la risposta",
+ "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות שנספרו: {1}.": "Rispetto a {0} min per doccia, come prima di Doodush. Docce contate: {1}.",
+ "💰 חסכת בערך {0}": "💰 Risparmio di circa {0}",
+ "עדיין אין חיסכון לעומת ההרגל הקודם": "Ancora nessun risparmio rispetto alla vecchia abitudine"
 }

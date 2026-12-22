@@ -507,5 +507,12 @@
  "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>השמש כמעט לא מחממת אצלכם את הדוד.</b> יש לכם דוד שמש?</p></div>": "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>O sol quase não aquece o seu reservatório.</b> Têm aquecedor solar?</p></div>",
  "<section class=\"card know money\">\n      <div class=\"know-h\">🔌 הדוד ב-30 הימים האחרונים</div>\n      <div class=\"money-row\"><div><b>{0} ש׳</b><span>{1}</span></div><div><b>{2}</b><span>כ-{3} קוט״ש</span></div></div>\n      <p class=\"note\">לפי ההדלקות שנרשמו ב\"הדלקתי דוד\" – הדלקה שלא נרשמה לא נספרת.</p>\n    </section>": "<section class=\"card know money\">\n      <div class=\"know-h\">🔌 O aquecedor nos últimos 30 dias</div>\n      <div class=\"money-row\"><div><b>{0} h</b><span>{1}</span></div><div><b>{2}</b><span>cerca de {3} kWh</span></div></div>\n      <p class=\"note\">Pelas vezes registadas em «Liguei o aquecedor» – uma vez não registada não conta.</p>\n    </section>",
  "הדלקה אחת": "uma vez",
- "{0} הדלקות": "{0} vezes"
+ "{0} הדלקות": "{0} vezes",
+ "לפני דּוּדוּשׁ, כמה זמן הדלקת דוד למקלחת של אדם אחד?": "Antes do Doodush, quanto tempo o aquecedor ficava ligado para o banho de uma pessoa?",
+ "{0} דק׳": "{0} min",
+ "אין לי מושג": "Não faço ideia",
+ "לשנות את התשובה": "Mudar a resposta",
+ "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות שנספרו: {1}.": "Em comparação com {0} min por banho, como antes do Doodush. Banhos contados: {1}.",
+ "💰 חסכת בערך {0}": "💰 Poupança de cerca de {0}",
+ "עדיין אין חיסכון לעומת ההרגל הקודם": "Ainda sem poupança em relação ao hábito anterior"
 }

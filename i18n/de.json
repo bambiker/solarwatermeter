@@ -507,5 +507,12 @@
  "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>השמש כמעט לא מחממת אצלכם את הדוד.</b> יש לכם דוד שמש?</p></div>": "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>Die Sonne heizt euren Speicher kaum.</b> Habt ihr einen Solarboiler?</p></div>",
  "<section class=\"card know money\">\n      <div class=\"know-h\">🔌 הדוד ב-30 הימים האחרונים</div>\n      <div class=\"money-row\"><div><b>{0} ש׳</b><span>{1}</span></div><div><b>{2}</b><span>כ-{3} קוט״ש</span></div></div>\n      <p class=\"note\">לפי ההדלקות שנרשמו ב\"הדלקתי דוד\" – הדלקה שלא נרשמה לא נספרת.</p>\n    </section>": "<section class=\"card know money\">\n      <div class=\"know-h\">🔌 Der Boiler in den letzten 30 Tagen</div>\n      <div class=\"money-row\"><div><b>{0} Std.</b><span>{1}</span></div><div><b>{2}</b><span>etwa {3} kWh</span></div></div>\n      <p class=\"note\">Nach den mit „Boiler eingeschaltet“ eingetragenen Läufen – was nicht eingetragen wurde, zählt nicht.</p>\n    </section>",
  "הדלקה אחת": "ein Lauf",
- "{0} הדלקות": "{0} Läufe"
+ "{0} הדלקות": "{0} Läufe",
+ "לפני דּוּדוּשׁ, כמה זמן הדלקת דוד למקלחת של אדם אחד?": "Vor Doodush: Wie lange lief der Boiler für die Dusche einer Person?",
+ "{0} דק׳": "{0} Min.",
+ "אין לי מושג": "Keine Ahnung",
+ "לשנות את התשובה": "Antwort ändern",
+ "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות שנספרו: {1}.": "Verglichen mit {0} Min. pro Dusche, wie vor Doodush. Gezählte Duschen: {1}.",
+ "💰 חסכת בערך {0}": "💰 Rund {0} gespart",
+ "עדיין אין חיסכון לעומת ההרגל הקודם": "Noch keine Ersparnis gegenüber der alten Gewohnheit"
 }
