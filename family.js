@@ -1376,7 +1376,6 @@
       </div>
       <p class="note">בלי שמות נניח שכל המקלחות הן של אדם אחד, ולא נלמד מי אוהב מקלחת ארוכה או חמה במיוחד. אפשר להוסיף שמות גם אחר כך, בלשונית "משפחה".</p>
     </section>`;
-    hwmFold(box.firstElementChild, 'welcome', box.querySelector('h2'));
   }
 
   document.addEventListener('click', (e) => {
