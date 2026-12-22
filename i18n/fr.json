@@ -482,7 +482,6 @@
  "מייל": "E-mail",
  "העתקת קישור": "Copier le lien",
  "📤 שתפו את דּוּדוּשׁ": "📤 Partagez Doodush",
- "<a href=\"faq.html\">❓ שאלות ותשובות על דוד שמש</a> · <a href=\"contact.html\">✉️ צרו קשר</a> · <a data-share=\"\" href=\"#shareCard\">📤 שתפו</a> ·\n    נתונים: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a> – קרינה על קולט מוטה, עננות וטמפ׳ אוויר.\n    המדד מחושב לקולט סטנדרטי (45° לדרום, מים ל-50°), ה\"יום הבהיר\" לפי מודל Haurwitz. שעות שעוד לא עברו הן תחזית.\n    טמפ׳ הדוד היא סימולציה שלומדת מהמקלחות שנרשמות.": "<a href=\"faq.html\">❓ Questions fréquentes sur le chauffe-eau solaire</a> · <a href=\"contact.html\">✉️ Nous contacter</a> · <a data-share=\"\" href=\"#shareCard\">📤 Partager</a> ·\n    Données : <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a> – rayonnement sur capteur incliné, nébulosité et température de l'air.\n    L'indice est calculé pour un capteur standard (45° plein sud, eau à 50°), la « journée claire » selon le modèle de Haurwitz. Les heures pas encore passées sont une prévision.\n    La température du ballon est une simulation qui apprend des douches enregistrées.",
  "☀️ נראה שהשמש לבד לא מחממת אצלכם מספיק למקלחת – אולי אין דוד שמש, או שהקולטים לא מחממים. אני מחשב בעיקר לפי הדוד החשמלי.": "☀️ On dirait que le soleil seul ne chauffe pas assez votre eau pour une douche – peut-être pas de chauffe-eau solaire, ou les capteurs ne chauffent pas. Je calcule surtout avec la résistance électrique.",
  "<p class=\"note\">הערכה כללית: אני עוד לא מכיר אתכם, אז אני מניח דוד ממוצע (כ-150 ליטר, גוף חימום של 2.5 קילוואט) ומקלחות קצת ארוכות. כמה מקלחות רשומות – ואדייק.</p>": "<p class=\"note\">Estimation générale : je ne vous connais pas encore, alors je suppose un ballon moyen (environ 150 litres, résistance de 2,5 kW) et des douches plutôt longues. Notez quelques douches et je serai plus précis.</p>",
  "סוג הדוד": "Type de chauffe-eau",
@@ -514,5 +513,12 @@
  "לשנות את התשובה": "Changer la réponse",
  "💰 חסכת בערך {0}": "💰 Environ {0} économisés",
  "עדיין אין חיסכון לעומת ההרגל הקודם": "Pas encore d'économie par rapport à l'ancienne habitude",
- "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות עם הדלקה באותו היום: {1}.": "Par rapport à {0} min par douche, comme avant Doodush. Douches avec chauffe le jour même : {1}."
+ "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות עם הדלקה באותו היום: {1}.": "Par rapport à {0} min par douche, comme avant Doodush. Douches avec chauffe le jour même : {1}.",
+ "<a href=\"faq.html\">❓ שאלות ותשובות על דוד שמש</a> · <a href=\"contact.html\">✉️ צרו קשר</a> · <a data-share=\"\" href=\"#shareCard\">📤 שתפו</a> ·\n    נתונים: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>": "<a href=\"faq.html\">❓ Questions fréquentes sur le chauffe-eau solaire</a> · <a href=\"contact.html\">✉️ Nous contacter</a> · <a data-share=\"\" href=\"#shareCard\">📤 Partager</a> ·\n    Données : <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>",
+ "קרינה על קולט מוטה, עננות וטמפ׳ אוויר.\n    המדד מחושב לקולט סטנדרטי (45° לדרום, מים ל-50°), ה\"יום הבהיר\" לפי מודל Haurwitz. שעות שעוד לא עברו הן תחזית.\n    טמפ׳ הדוד היא סימולציה שלומדת מהמקלחות שנרשמות.": "Rayonnement sur capteur incliné, nébulosité et température de l'air.\n    L'indice est calculé pour un capteur standard (45° plein sud, eau à 50°), la « journée claire » selon le modèle de Haurwitz. Les heures pas encore passées sont une prévision.\n    La température du ballon est une simulation qui apprend des douches enregistrées.",
+ "עוד פרטים": "Plus de détails",
+ "זו הערכה כללית – פרטים": "C'est une estimation générale – détails",
+ "טיפ: מקלחת ביום במקום בערב": "Astuce : douche en journée plutôt que le soir",
+ "איך זה עובד?": "Comment ça marche ?",
+ "איך זה מחושב?": "Comment est-ce calculé ?"
 }

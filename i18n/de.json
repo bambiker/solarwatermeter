@@ -482,7 +482,6 @@
  "מייל": "E-Mail",
  "העתקת קישור": "Link kopieren",
  "📤 שתפו את דּוּדוּשׁ": "📤 Doodush teilen",
- "<a href=\"faq.html\">❓ שאלות ותשובות על דוד שמש</a> · <a href=\"contact.html\">✉️ צרו קשר</a> · <a data-share=\"\" href=\"#shareCard\">📤 שתפו</a> ·\n    נתונים: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a> – קרינה על קולט מוטה, עננות וטמפ׳ אוויר.\n    המדד מחושב לקולט סטנדרטי (45° לדרום, מים ל-50°), ה\"יום הבהיר\" לפי מודל Haurwitz. שעות שעוד לא עברו הן תחזית.\n    טמפ׳ הדוד היא סימולציה שלומדת מהמקלחות שנרשמות.": "<a href=\"faq.html\">❓ Fragen & Antworten zur Solaranlage für Warmwasser</a> · <a href=\"contact.html\">✉️ Kontakt</a> · <a data-share=\"\" href=\"#shareCard\">📤 Teilen</a> ·\n    Daten: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a> – Strahlung auf einen geneigten Kollektor, Bewölkung und Lufttemperatur.\n    Der Index gilt für einen Standardkollektor (45° nach Süden, Wasser auf 50°), der „klare Tag“ nach dem Haurwitz-Modell. Noch nicht vergangene Stunden sind Prognose.\n    Die Speichertemperatur ist eine Simulation, die aus den eingetragenen Duschen lernt.",
  "☀️ נראה שהשמש לבד לא מחממת אצלכם מספיק למקלחת – אולי אין דוד שמש, או שהקולטים לא מחממים. אני מחשב בעיקר לפי הדוד החשמלי.": "☀️ Es sieht so aus, als würde die Sonne allein euer Wasser nicht genug zum Duschen erwärmen – vielleicht gibt es keine Solaranlage, oder die Kollektoren heizen nicht. Ich rechne vor allem mit dem Heizstab.",
  "<p class=\"note\">הערכה כללית: אני עוד לא מכיר אתכם, אז אני מניח דוד ממוצע (כ-150 ליטר, גוף חימום של 2.5 קילוואט) ומקלחות קצת ארוכות. כמה מקלחות רשומות – ואדייק.</p>": "<p class=\"note\">Grobe Schätzung: Ich kenne euch noch nicht, also nehme ich einen durchschnittlichen Speicher an (etwa 150 Liter, 2,5-kW-Heizstab) und eher lange Duschen. Tragt ein paar Duschen ein, dann werde ich genauer.</p>",
  "סוג הדוד": "Art des Boilers",
@@ -514,5 +513,12 @@
  "לשנות את התשובה": "Antwort ändern",
  "💰 חסכת בערך {0}": "💰 Rund {0} gespart",
  "עדיין אין חיסכון לעומת ההרגל הקודם": "Noch keine Ersparnis gegenüber der alten Gewohnheit",
- "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות עם הדלקה באותו היום: {1}.": "Verglichen mit {0} Min. pro Dusche, wie vor Doodush. Duschen mit Heizen am selben Tag: {1}."
+ "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות עם הדלקה באותו היום: {1}.": "Verglichen mit {0} Min. pro Dusche, wie vor Doodush. Duschen mit Heizen am selben Tag: {1}.",
+ "<a href=\"faq.html\">❓ שאלות ותשובות על דוד שמש</a> · <a href=\"contact.html\">✉️ צרו קשר</a> · <a data-share=\"\" href=\"#shareCard\">📤 שתפו</a> ·\n    נתונים: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>": "<a href=\"faq.html\">❓ Fragen & Antworten zur Solaranlage für Warmwasser</a> · <a href=\"contact.html\">✉️ Kontakt</a> · <a data-share=\"\" href=\"#shareCard\">📤 Teilen</a> ·\n    Daten: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>",
+ "קרינה על קולט מוטה, עננות וטמפ׳ אוויר.\n    המדד מחושב לקולט סטנדרטי (45° לדרום, מים ל-50°), ה\"יום הבהיר\" לפי מודל Haurwitz. שעות שעוד לא עברו הן תחזית.\n    טמפ׳ הדוד היא סימולציה שלומדת מהמקלחות שנרשמות.": "Strahlung auf einen geneigten Kollektor, Bewölkung und Lufttemperatur.\n    Der Index gilt für einen Standardkollektor (45° nach Süden, Wasser auf 50°), der „klare Tag“ nach dem Haurwitz-Modell. Noch nicht vergangene Stunden sind Prognose.\n    Die Speichertemperatur ist eine Simulation, die aus den eingetragenen Duschen lernt.",
+ "עוד פרטים": "Mehr Details",
+ "זו הערכה כללית – פרטים": "Das ist eine grobe Schätzung – Details",
+ "טיפ: מקלחת ביום במקום בערב": "Tipp: tagsüber statt abends duschen",
+ "איך זה עובד?": "Wie funktioniert das?",
+ "איך זה מחושב?": "Wie wird das berechnet?"
 }

@@ -1115,7 +1115,7 @@
     tip.moves.forEach(mv => { (byTime[mv.t] ||= []).push(esc(mv.m.name)); });
     // names alone, each with its hour: no verb to agree with them, so it reads right in every language
     const who = andJoin(Object.entries(byTime).map(([t, names]) => $t`${andJoin(names)} (עד ${ltr(hhmm(+t))})`));
-    return $t`<div class="tip-card"><span aria-hidden="true">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – ${who}: ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך ${ltr(tip.total)}`} בלי להדליק דוד (במקום ${ltr(tip.before)}). השמש תספיק לחמם את הדוד מחדש עד הערב.${why('best-time')}</p></div>`;
+    return $t`<div class="tip-card"><span aria-hidden="true">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – ${who}: ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך ${ltr(tip.total)}`} בלי להדליק דוד (במקום ${ltr(tip.before)}). השמש תספיק לחמם את הדוד מחדש עד הערב.${why('best-time')}</p></div>`.replace('tip-card', 'tip-card timing');
   }
 
   // ---------- How well we know this home (0–100%): grows with logged showers, and with each named person's ----------
@@ -1376,6 +1376,7 @@
       </div>
       <p class="note">בלי שמות נניח שכל המקלחות הן של אדם אחד, ולא נלמד מי אוהב מקלחת ארוכה או חמה במיוחד. אפשר להוסיף שמות גם אחר כך, בלשונית "משפחה".</p>
     </section>`;
+    hwmFold(box.firstElementChild, 'welcome', box.querySelector('h2'));
   }
 
   document.addEventListener('click', (e) => {
@@ -1516,6 +1517,11 @@
       ${learnableLogs().length < 3 ? electric() ? $t`<p class="note">הערכה כללית: אני עוד לא מכיר אתכם, אז אני מניח דוד ממוצע (כ-150 ליטר, גוף חימום של 2.5 קילוואט) ומקלחות קצת ארוכות. כמה מקלחות רשומות – ואדייק.</p>` : $t`<p class="note">הערכה כללית: אני עוד לא מכיר אתכם, אז אני מניח דוד ממוצע (כ-150 ליטר, קולטים רגילים) ומקלחות קצת ארוכות. כמה מקלחות רשומות – ואדייק.</p>` : ''}
       <div class="hero-strip"><span>${strip}</span><a href="#moreBox" data-more>פרטים וגרפים ‹</a></div>
     </section>`;
+    // what to do stays in sight; the explanations and the small print wait under one line
+    const hero = box.firstElementChild, title = document.createElement('span');
+    title.textContent = veteran() ? $t`עוד פרטים` : $t`זו הערכה כללית – פרטים`;
+    const small = [...hero.children].filter(x => x.matches('p.note, .hero-strip') || (x.matches('.order-ctl') && !reorder));
+    hwmFold(hero, 'hero', title, '', small);
   }
 
   // A tip for today, and how well the site knows this home by now
@@ -1575,6 +1581,12 @@
       <div class="bar" role="img" aria-label="${k.pct}%"><i style="width:${k.pct}%"></i></div>
       <p class="note">${k.hint}</p>
     </section>` : '');
+    $('tips').querySelectorAll('.know').forEach(c => { // savings: the sum beside the title
+      const sums = c.querySelectorAll('.money-row b');
+      hwmFold(c, sums.length ? 'money' : 'know', c.querySelector('.know-h'), sums.length ? sums[sums.length - 1].textContent : '');
+    });
+    const tip = $('tips').querySelector('.tip-card.timing p');
+    if (tip) { const h = document.createElement('b'); h.textContent = $t`טיפ: מקלחת ביום במקום בערב`; hwmFold(tip.parentNode, 'tip', h, '', [tip]); }
   }
 
   // The two things people do every day, always at hand
@@ -2067,11 +2079,13 @@
     if (grid) grid.insertAdjacentHTML('afterbegin', `<label>${$t`סוג הדוד`}<select data-cfg="heaterType">${[['auto', $t`לגלות לבד`], ['solar', $t`דוד שמש`], ['electric', $t`רק דוד חשמלי`]]
       .map(([v, t]) => `<option value="${v}"${v === cfg.heaterType ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`);
 
+    const lb = root.querySelector('.learned-box');
+    if (lb && lb.querySelector('h3')) hwmFold(lb, 'learned', lb.querySelector('h3'));
     drawTankChart($('tankChart'), now);
     placeHome();
     fitJournal();
     ['famBox', 'cfgBox', 'shareBox'].forEach(id => {
-      const el = $(id), key = 'hwm.open.' + id, v = store.get(key, null);
+      const el = $(id), key = 'hwm.open2.' + id, v = store.get(key, null);
       if (v != null) el.open = v;
       el.addEventListener('toggle', () => store.set(key, el.open));
     });

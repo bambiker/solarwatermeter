@@ -482,7 +482,6 @@
  "מייל": "Email",
  "העתקת קישור": "Copia link",
  "📤 שתפו את דּוּדוּשׁ": "📤 Condividete Doodush",
- "<a href=\"faq.html\">❓ שאלות ותשובות על דוד שמש</a> · <a href=\"contact.html\">✉️ צרו קשר</a> · <a data-share=\"\" href=\"#shareCard\">📤 שתפו</a> ·\n    נתונים: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a> – קרינה על קולט מוטה, עננות וטמפ׳ אוויר.\n    המדד מחושב לקולט סטנדרטי (45° לדרום, מים ל-50°), ה\"יום הבהיר\" לפי מודל Haurwitz. שעות שעוד לא עברו הן תחזית.\n    טמפ׳ הדוד היא סימולציה שלומדת מהמקלחות שנרשמות.": "<a href=\"faq.html\">❓ Domande e risposte sullo scaldabagno solare</a> · <a href=\"contact.html\">✉️ Contattateci</a> · <a data-share=\"\" href=\"#shareCard\">📤 Condividi</a> ·\n    Dati: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a> – radiazione su pannello inclinato, nuvolosità e temperatura dell’aria.\n    L’indice è calcolato per un pannello standard (45° verso sud, acqua a 50°), la \"giornata serena\" secondo il modello di Haurwitz. Le ore non ancora passate sono una previsione.\n    La temperatura del boiler è una simulazione che impara dalle docce registrate.",
  "☀️ נראה שהשמש לבד לא מחממת אצלכם מספיק למקלחת – אולי אין דוד שמש, או שהקולטים לא מחממים. אני מחשב בעיקר לפי הדוד החשמלי.": "☀️ Sembra che il sole da solo non scaldi abbastanza l’acqua per una doccia – forse non c’è uno scaldabagno solare, o i pannelli non scaldano. Calcolo soprattutto in base alla resistenza elettrica.",
  "<p class=\"note\">הערכה כללית: אני עוד לא מכיר אתכם, אז אני מניח דוד ממוצע (כ-150 ליטר, גוף חימום של 2.5 קילוואט) ומקלחות קצת ארוכות. כמה מקלחות רשומות – ואדייק.</p>": "<p class=\"note\">Stima generale: non vi conosco ancora, quindi suppongo un serbatoio medio (circa 150 litri, resistenza da 2,5 kW) e docce piuttosto lunghe. Registrate qualche doccia e diventerò preciso.</p>",
  "סוג הדוד": "Tipo di scaldabagno",
@@ -514,5 +513,12 @@
  "לשנות את התשובה": "Cambia la risposta",
  "💰 חסכת בערך {0}": "💰 Risparmio di circa {0}",
  "עדיין אין חיסכון לעומת ההרגל הקודם": "Ancora nessun risparmio rispetto alla vecchia abitudine",
- "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות עם הדלקה באותו היום: {1}.": "Rispetto a {0} min per doccia, come prima di Doodush. Docce con lo scaldabagno acceso lo stesso giorno: {1}."
+ "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות עם הדלקה באותו היום: {1}.": "Rispetto a {0} min per doccia, come prima di Doodush. Docce con lo scaldabagno acceso lo stesso giorno: {1}.",
+ "<a href=\"faq.html\">❓ שאלות ותשובות על דוד שמש</a> · <a href=\"contact.html\">✉️ צרו קשר</a> · <a data-share=\"\" href=\"#shareCard\">📤 שתפו</a> ·\n    נתונים: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>": "<a href=\"faq.html\">❓ Domande e risposte sullo scaldabagno solare</a> · <a href=\"contact.html\">✉️ Contattateci</a> · <a data-share=\"\" href=\"#shareCard\">📤 Condividi</a> ·\n    Dati: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>",
+ "קרינה על קולט מוטה, עננות וטמפ׳ אוויר.\n    המדד מחושב לקולט סטנדרטי (45° לדרום, מים ל-50°), ה\"יום הבהיר\" לפי מודל Haurwitz. שעות שעוד לא עברו הן תחזית.\n    טמפ׳ הדוד היא סימולציה שלומדת מהמקלחות שנרשמות.": "Radiazione su pannello inclinato, nuvolosità e temperatura dell’aria.\n    L’indice è calcolato per un pannello standard (45° verso sud, acqua a 50°), la \"giornata serena\" secondo il modello di Haurwitz. Le ore non ancora passate sono una previsione.\n    La temperatura del boiler è una simulazione che impara dalle docce registrate.",
+ "עוד פרטים": "Altri dettagli",
+ "זו הערכה כללית – פרטים": "È una stima generale – dettagli",
+ "טיפ: מקלחת ביום במקום בערב": "Consiglio: doccia di giorno invece che la sera",
+ "איך זה עובד?": "Come funziona?",
+ "איך זה מחושב?": "Come si calcola?"
 }
