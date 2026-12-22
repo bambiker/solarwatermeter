@@ -1728,21 +1728,24 @@
   // share of hot), which shared journals pass on as is. Learning doesn't use it: on simulated homes it didn't help.
   const TAP = [[100, () => $t`עד הסוף על חם`], [85, () => $t`כמעט הכול חם, עם טיפה קר`], [70, () => $t`יותר חם מקר`], [50, () => $t`חצי חם, חצי קר`], [35, () => $t`יותר קר מחם`]];
   const tapAngle = (i) => -64 + 32 * i; // degrees from straight up
-  const tapMix = (i) => `color-mix(in srgb, var(--hot) ${100 - 25 * i}%, var(--accent))`;
+  const tapMix = (i) => ['#e8622c', '#ec9460', '#c4ada8', '#86a5d3', '#3b78cf'][i];
   function tapHtml() {
-    const at = (i, r) => { const a = tapAngle(i) * Math.PI / 180; return [130 + r * Math.sin(a), 122 - r * Math.cos(a)].map(v => v.toFixed(1)); };
-    const i = sheet.tap ?? 2, [x0, y0] = at(0, 92), [x4, y4] = at(4, 92);
+    const at = (i, r) => { const a = tapAngle(i) * Math.PI / 180; return [150 + r * Math.sin(a), 160 - r * Math.cos(a)].map(v => v.toFixed(1)); };
+    const i = sheet.tap ?? 2, [x0, y0] = at(0, 84), [x4, y4] = at(4, 84), rim = 'stroke="#66717a" stroke-width="1.2"';
     return `<div class="tap${sheet.tap == null ? ' unset' : ''}" id="tap" role="slider" tabindex="0" aria-label="${$t`ידית הברז`}" aria-valuemin="0" aria-valuemax="4" aria-valuenow="${i}" aria-valuetext="${sheet.tap == null ? '' : TAP[i][1]()}">
-      <svg viewBox="0 20 260 180" aria-hidden="true">
-        <defs><linearGradient id="tapG"><stop offset="0" stop-color="var(--hot)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs>
-        <path d="M${x0} ${y0}A92 92 0 0 1 ${x4} ${y4}" fill="none" stroke="url(#tapG)" stroke-width="12" stroke-linecap="round"/>
-        ${TAP.map((_, k) => { const [x, y] = at(k, 92); return `<circle cx="${x}" cy="${y}" r="4" fill="var(--surface)"/>`; }).join('')}
-        <text x="24" y="122" text-anchor="middle" fill="var(--hot)">${$t`חם`}</text><text x="236" y="122" text-anchor="middle" fill="var(--accent)">${$t`קר`}</text>
-        <rect x="62" y="108" width="136" height="32" rx="16" class="metal"/>
-        <path d="M116 138h28v16a8 8 0 0 1-8 8h-12a8 8 0 0 1-8-8z" class="metal"/>
-        <g class="drops" style="fill:${tapMix(i)}"><path d="M122 172q-5 8 0 11q5-3 0-11zM138 172q-5 8 0 11q5-3 0-11zM130 186q-5 8 0 11q5-3 0-11z"/></g>
-        <g class="lever" style="transform:rotate(${tapAngle(i)}deg)"><rect x="121" y="44" width="18" height="80" rx="9" class="metal"/><circle cx="130" cy="54" r="5" style="fill:${tapMix(i)}"/></g>
-        <circle cx="130" cy="122" r="21" class="metal"/>
+      <svg viewBox="0 0 300 222" aria-hidden="true">
+        <defs><linearGradient id="tapG">${TAP.map((_, k) => `<stop offset="${k / 4}" stop-color="${tapMix(k)}"/>`).join('')}</linearGradient>
+          <linearGradient id="tapV" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fb"/><stop offset=".5" stop-color="#d5dbe0"/><stop offset="1" stop-color="#8d979f"/></linearGradient>
+          <linearGradient id="tapH"><stop offset="0" stop-color="#8d979f"/><stop offset=".25" stop-color="#e4e9ed"/><stop offset=".5" stop-color="#fff"/><stop offset=".78" stop-color="#aab3ba"/><stop offset="1" stop-color="#7d8890"/></linearGradient>
+          <radialGradient id="tapR" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#cfd6db"/><stop offset="1" stop-color="#7f8a92"/></radialGradient></defs>
+        <g ${rim}><path d="M143 0h14v16h-14z" fill="url(#tapH)"/><path d="M108 28q42-26 84 0z" fill="url(#tapR)"/><rect x="104" y="27" width="92" height="8" rx="4" fill="url(#tapV)"/></g>
+        <g class="drops" style="stroke:${tapMix(i)}">${[0, 1, 2, 3, 4, 5, 6].map(k => `<path d="M${114 + k * 12} 40l${((k - 3) * 1.6).toFixed(1)} 20"/>`).join('')}</g>
+        <path d="M${x0} ${y0}A84 84 0 0 1 ${x4} ${y4}" fill="none" stroke="url(#tapG)" stroke-width="11" stroke-linecap="round"/>
+        ${TAP.map((_, k) => { const [x, y] = at(k, 84); return `<circle cx="${x}" cy="${y}" r="3.5" fill="#fff"/>`; }).join('')}
+        <text x="42" y="150" text-anchor="middle" fill="var(--hot)">${$t`חם`}</text><text x="258" y="150" text-anchor="middle" fill="var(--accent)">${$t`קר`}</text>
+        <circle cx="150" cy="160" r="58" fill="url(#tapR)" ${rim}/><circle cx="150" cy="160" r="50" fill="none" stroke="#fff" opacity=".7"/>
+        <g class="lever" style="transform:rotate(${tapAngle(i)}deg)"><path d="M136 164L142 92q8-6 16 0L164 164q-14 12-28 0z" fill="url(#tapH)" ${rim}/><path class="mark" d="M146 104h8" style="stroke:${tapMix(i)}"/></g>
+        <circle cx="150" cy="160" r="17" fill="url(#tapR)" ${rim}/>
       </svg></div>
       <p class="tap-say" id="tapSay" aria-live="polite">${sheet.tap == null ? $t`מזיזים את הידית למקום שבו סיימתם` : TAP[i][1]()}</p>
       <button type="button" class="big-btn primary" id="tapOk" data-sheet-out="tap" ${sheet.tap == null ? 'disabled' : ''}>${$t`זה המצב – לרשום`}</button>`;
@@ -1755,13 +1758,13 @@
     el.classList.remove('unset');
     el.setAttribute('aria-valuenow', i); el.setAttribute('aria-valuetext', TAP[i][1]());
     el.querySelector('.lever').style.transform = `rotate(${tapAngle(i)}deg)`;
-    el.querySelectorAll('.drops, .lever circle').forEach(x => { x.style.fill = tapMix(i); });
+    el.querySelectorAll('.drops, .mark').forEach(x => { x.style.stroke = tapMix(i); });
     $('tapSay').textContent = TAP[i][1]();
     $('tapOk').disabled = false;
   }
   const tapFrom = (e) => { // the stop nearest to where the finger is, by its angle around the handle's axis
-    const r = $('tap').querySelector('svg').getBoundingClientRect(), k = r.width / 260;
-    const a = Math.atan2(e.clientX - r.left - 130 * k, Math.max(1, r.top + (122 - 20) * k - e.clientY)) * 180 / Math.PI;
+    const r = $('tap').querySelector('svg').getBoundingClientRect(), k = r.width / 300;
+    const a = Math.atan2(e.clientX - r.left - 150 * k, Math.max(1, r.top + 160 * k - e.clientY)) * 180 / Math.PI;
     setTap(Math.round((a + 64) / 32));
   };
   document.addEventListener('pointerdown', (e) => {
