@@ -832,6 +832,26 @@
   "ctx": "family.js: return withDudush(d, $t`<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hi"
  },
  {
+  "key": "היו מים חמים? הפתעתם אותי!",
+  "ctx": "family.js: return `<h2>${$t`היו מים חמים? הפתעתם אותי!`}</h2>"
+ },
+ {
+  "key": "לפי החישוב שלי, הדוד לא היה אמור להיות מספיק חם. הדלקתם אותו לפני המקלחת ושכחתם לרשום?",
+  "ctx": "family.js: <p>${$t`לפי החישוב שלי, הדוד לא היה אמור להיות מספיק חם. הדלקתם אותו לפני המקלחת ושכחתם לרשום?`}</p>"
+ },
+ {
+  "key": "כן, הוא דלק:",
+  "ctx": "family.js: <p class=\"k\">${$t`כן, הוא דלק:`}</p>"
+ },
+ {
+  "key": "לא הדלקנו",
+  "ctx": "family.js: <button type=\"button\" class=\"wide\" data-missed=\"0\">${$t`לא הדלקנו`}</button></div>"
+ },
+ {
+  "key": "המקלחת כבר נרשמה. התשובה רק עוזרת לי ללמוד נכון.",
+  "ctx": "family.js: <p class=\"note\">${$t`המקלחת כבר נרשמה. התשובה רק עוזרת לי ללמוד נכון.`}</p>`;"
+ },
+ {
   "key": " שומר ולומד…",
   "ctx": "family.js: b.lastChild.textContent = $t` שומר ולומד…`;"
  },

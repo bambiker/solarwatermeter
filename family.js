@@ -1633,7 +1633,7 @@
 
   // ---------- Quick sheets: "I showered" and "I turned the boiler on" ----------
   // who: the selected person ('gen' = someone at home, before anyone is listed); done: what the log taught us
-  const sheet = { kind: null, who: null, usual: null, editTime: false, timeVal: '', adding: false, done: null };
+  const sheet = { kind: null, who: null, usual: null, editTime: false, timeVal: '', adding: false, done: null, ask: null };
 
   // Who usually showers around this time (at least twice in the last month), not counting who just did
   function usualNow(now) {
@@ -1651,7 +1651,7 @@
 
   function openSheet(kind) {
     if (!wx) return;
-    Object.assign(sheet, { kind, editTime: false, timeVal: '', adding: false, done: null });
+    Object.assign(sheet, { kind, editTime: false, timeVal: '', adding: false, done: null, ask: null });
     if (kind === 'log') {
       const now = Date.now(), u = usualNow(now);
       const recent = new Set(fam.logs.filter(l => l.t <= now && now - l.t < 4 * HOUR).map(l => l.member));
@@ -1662,6 +1662,7 @@
     $('sheet').querySelector('.sheet').focus();
   }
   function closeSheet() {
+    if (sheet.ask) answerMissed(null);
     sheet.kind = null;
     renderSheet();
     $('actions').querySelector('.act-shower')?.focus();
@@ -1673,7 +1674,8 @@
     findElastic();
     const now = Date.now();
     let html;
-    if (sheet.done) html = doneHtml(now);
+    if (sheet.ask) html = askHtml();
+    else if (sheet.done) html = doneHtml(now);
     else if (sheet.kind === 'log') {
       const people = fam.members.length ? fam.members : [{ id: 'gen', name: $t`מישהו מהבית` }];
       const u = sheet.usual && sheet.who === sheet.usual && member(sheet.usual);
@@ -1770,10 +1772,46 @@
     }
     const k0 = knowledge().pct, money0 = savedNow(Date.now());
     const l = { id: uid(), member: id, t, outcome };
+    const ctx = { l, pre, k0, money0 };
+    if (missedRun(l)) { // ask before learning from it; the shower itself is kept already, whatever happens to the question
+      store.set('hwm.missedAsk', dayStart(Date.now()));
+      sheet.ask = ctx;
+      commit([...pre, { op: 'log', l }]);
+      ctx.pre = [];
+      renderSheet();
+    } else learnShower(ctx);
+  }
+  // Hot water where the model is sure there wasn't enough, and no run logged that day: most likely the heater was on
+  // and nobody logged it. Tested on simulated homes: at 10% it asked in vain about once in 500 days.
+  const MISSED_P = 0.1, MISSED_MIN_LOGS = 5;
+  function missedRun(l) {
+    if (l.outcome !== 'plenty' && l.outcome !== 'edge') return false;
+    if (learnableLogs().length < MISSED_MIN_LOGS || store.get('hwm.missedAsk', 0) === dayStart(Date.now())) return false;
+    const day = dayStart(l.t - 4 * HOUR); // until 4 in the morning it's still the evening before
+    if (fam.boilers.some(b => b.t <= l.t && dayStart(b.t - 4 * HOUR) === day)) return false;
+    const h = hourAt(l.t);
+    return !!h && probsAt({ S: run(l.t).S, air: h.air }, member(l.member)).full < MISSED_P;
+  }
+  function askHtml() {
+    return `<h2>${$t`היו מים חמים? הפתעתם אותי!`}</h2>
+      <p>${$t`לפי החישוב שלי, הדוד לא היה אמור להיות מספיק חם. הדלקתם אותו לפני המקלחת ושכחתם לרשום?`}</p>
+      <p class="k">${$t`כן, הוא דלק:`}</p>
+      <div class="boil-grid">${[15, 30, 45, 60, 90, 120].map(m => `<button type="button" data-missed="${m}">${$t`${ltr(m)} דק׳`}</button>`).join('')}
+        <button type="button" class="wide" data-missed="0">${$t`לא הדלקנו`}</button></div>
+      <p class="note">${$t`המקלחת כבר נרשמה. התשובה רק עוזרת לי ללמוד נכון.`}</p>`;
+  }
+  // min: how long the forgotten run was (0: there was none, null: closed without an answer)
+  function answerMissed(min) {
+    const ctx = sheet.ask;
+    sheet.ask = null;
+    if (min) commit([{ op: 'boiler', b: { id: uid(), t: ctx.l.t - (min + 1) * 60000, min } }]); // it ended as the shower began
+    learnShower(ctx);
+  }
+  function learnShower({ l, pre, k0, money0 }) {
+    const { t, outcome } = l, m = member(l.member);
     const T0 = run(l.t).T;
-    const m = member(id);
     const before = { liters: need(m), eff: cfg.eff, tau: cfg.tau, heaterEff: cfg.heaterEff, bg: cfg.bg };
-    fam.logs.push(l);
+    if (!fam.logs.some(x => x.id === l.id)) fam.logs.push(l);
     const ops = fit(); // adjusts cfg and members in place, and returns them as ops to share
     const text = lesson(before, l);
     commit([...pre, { op: 'log', l }, ...ops]);
@@ -1793,6 +1831,10 @@
     if (!b || !w.contains(b)) return;
     const d = b.dataset;
     if (d.sheetClose != null) closeSheet();
+    else if (d.missed != null) {
+      w.querySelectorAll('[data-missed]').forEach(x => { x.disabled = true; });
+      setTimeout(() => { if (sheet.ask) answerMissed(+d.missed); }, 30);
+    }
     else if (d.who) {
       sheet.who = d.who;
       w.querySelectorAll('[data-who]').forEach(x => x.setAttribute('aria-pressed', x.dataset.who === d.who));
