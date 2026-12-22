@@ -482,7 +482,6 @@
  "מייל": "Correo",
  "העתקת קישור": "Copiar enlace",
  "📤 שתפו את דּוּדוּשׁ": "📤 Compartan Doodush",
- "<a href=\"faq.html\">❓ שאלות ותשובות על דוד שמש</a> · <a href=\"contact.html\">✉️ צרו קשר</a> · <a data-share=\"\" href=\"#shareCard\">📤 שתפו</a> ·\n    נתונים: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a> – קרינה על קולט מוטה, עננות וטמפ׳ אוויר.\n    המדד מחושב לקולט סטנדרטי (45° לדרום, מים ל-50°), ה\"יום הבהיר\" לפי מודל Haurwitz. שעות שעוד לא עברו הן תחזית.\n    טמפ׳ הדוד היא סימולציה שלומדת מהמקלחות שנרשמות.": "<a href=\"faq.html\">❓ Preguntas frecuentes sobre el calentador solar</a> · <a href=\"contact.html\">✉️ Contacto</a> · <a data-share=\"\" href=\"#shareCard\">📤 Compartir</a> ·\n    Datos: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a> – radiación sobre un colector inclinado, nubosidad y temp. del aire.\n    El índice se calcula para un colector estándar (45° al sur, agua a 50°); el \"día despejado\", según el modelo de Haurwitz. Las horas que aún no pasaron son pronóstico.\n    La temp. del tanque es una simulación que aprende de las duchas registradas.",
  "☀️ נראה שהשמש לבד לא מחממת אצלכם מספיק למקלחת – אולי אין דוד שמש, או שהקולטים לא מחממים. אני מחשב בעיקר לפי הדוד החשמלי.": "☀️ Parece que el sol solo no calienta el agua lo suficiente para una ducha – quizá no tienen calentador solar o los colectores no calientan. Calculo sobre todo con la resistencia eléctrica.",
  "<p class=\"note\">הערכה כללית: אני עוד לא מכיר אתכם, אז אני מניח דוד ממוצע (כ-150 ליטר, גוף חימום של 2.5 קילוואט) ומקלחות קצת ארוכות. כמה מקלחות רשומות – ואדייק.</p>": "<p class=\"note\">Estimación general: aún no os conozco, así que supongo un depósito medio (unos 150 litros, resistencia de 2,5 kW) y duchas algo largas. Registrad unas cuantas duchas y afinaré.</p>",
  "סוג הדוד": "Tipo de calentador",
@@ -512,7 +511,14 @@
  "{0} דק׳": "{0} min",
  "אין לי מושג": "Ni idea",
  "לשנות את התשובה": "Cambiar la respuesta",
- "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות שנספרו: {1}.": "Comparado con {0} min por ducha, como antes de Doodush. Duchas contadas: {1}.",
  "💰 חסכת בערך {0}": "💰 Ahorro de unos {0}",
- "עדיין אין חיסכון לעומת ההרגל הקודם": "Todavía no hay ahorro respecto a la costumbre anterior"
+ "עדיין אין חיסכון לעומת ההרגל הקודם": "Todavía no hay ahorro respecto a la costumbre anterior",
+ "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות עם הדלקה באותו היום: {1}.": "Comparado con {0} min por ducha, como antes de Doodush. Duchas con el termo encendido ese mismo día: {1}.",
+ "<a href=\"faq.html\">❓ שאלות ותשובות על דוד שמש</a> · <a href=\"contact.html\">✉️ צרו קשר</a> · <a data-share=\"\" href=\"#shareCard\">📤 שתפו</a> ·\n    נתונים: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>": "<a href=\"faq.html\">❓ Preguntas frecuentes sobre el calentador solar</a> · <a href=\"contact.html\">✉️ Contacto</a> · <a data-share=\"\" href=\"#shareCard\">📤 Compartir</a> ·\n    Datos: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>",
+ "קרינה על קולט מוטה, עננות וטמפ׳ אוויר.\n    המדד מחושב לקולט סטנדרטי (45° לדרום, מים ל-50°), ה\"יום הבהיר\" לפי מודל Haurwitz. שעות שעוד לא עברו הן תחזית.\n    טמפ׳ הדוד היא סימולציה שלומדת מהמקלחות שנרשמות.": "Radiación sobre un colector inclinado, nubosidad y temp. del aire.\n    El índice se calcula para un colector estándar (45° al sur, agua a 50°); el \"día despejado\", según el modelo de Haurwitz. Las horas que aún no pasaron son pronóstico.\n    La temp. del tanque es una simulación que aprende de las duchas registradas.",
+ "עוד פרטים": "Más detalles",
+ "זו הערכה כללית – פרטים": "Es una estimación general – detalles",
+ "טיפ: מקלחת ביום במקום בערב": "Consejo: ducha de día en vez de por la noche",
+ "איך זה עובד?": "¿Cómo funciona?",
+ "איך זה מחושב?": "¿Cómo se calcula?"
 }

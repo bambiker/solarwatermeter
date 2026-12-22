@@ -12,8 +12,8 @@
   gtag('config', 'G-C3D1WL4QBC');
 </script>
 <meta charset="utf-8"/>
-<script src="../i18n/en.js?v=20270101a"></script>
-<script src="../i18n.js?v=20270101a"></script>
+<script src="../i18n/en.js?v=20270103a"></script>
+<script src="../i18n.js?v=20270103a"></script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>When to switch on the water heater? Solar water heater calculator by weather | Doodush</title>
 <meta content="How many hot showers will your solar water heater have tonight? A free calculator based on the sun and clouds where you live: how many minutes to switch on the electric heater, the best time to shower – and it learns your tank and your family." name="description"/>
@@ -276,14 +276,24 @@
   .order-ctl { margin: -6px 0 0; font-size: .9rem; }
   .hero-strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: .92rem; color: var(--ink-2); }
   .hero-strip a { margin-inline-start: auto; font-weight: 700; color: var(--accent); text-decoration: none; }
-  .idx { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; padding: 12px 16px; border-radius: 18px; }
-  .idx-num { display: flex; flex-direction: column; align-items: center; min-width: 56px; }
-  .idx-num .idx-ic { font-size: 2.6rem; line-height: 1; }
-  .idx-num b { font-size: 2rem; font-weight: 800; line-height: 1; color: var(--mid); font-variant-numeric: tabular-nums; }
-  .idx-num span { font-size: .75rem; color: var(--ink-2); }
+  .idx { margin-bottom: 12px; padding: 12px 16px; border-radius: 18px; }
+  .idx-line { display: flex; align-items: center; gap: 12px; }
+  .idx-line .idx-ic { font-size: 2.2rem; line-height: 1; }
+  .idx-main a { font-size: .85rem; color: var(--accent); }
+  /* one line with what matters, the rest on a tap */
+  details.fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; min-height: 32px; }
+  details.fold > summary::-webkit-details-marker { display: none; }
+  details.fold > summary::after { content: ''; flex: none; width: 8px; height: 8px; margin: 0 4px; margin-inline-start: auto; border: solid var(--ink-2); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s; }
+  details.fold[open] > summary::after { transform: rotate(-135deg); }
+  details.fold[open] > summary { margin-bottom: 8px; }
+  details.fold > summary h2 { margin: 0; }
+  details.fold > summary .know-h { gap: 10px; }
+  .fold-x { font-weight: 800; color: var(--good); white-space: nowrap; }
+  .know:not(:has(.goal)) .fold-x { color: var(--ink); } /* a cost, not a saving */
+  .hero details.fold { margin-top: 10px; } .hero details.fold > summary { font-size: .92rem; font-weight: 600; color: var(--ink-2); justify-content: flex-start; }
+  .tip-card details.fold { flex: 1; }
+  .foot-how { margin-top: 6px; }
   .idx-main { flex: 1; display: flex; flex-direction: column; gap: 6px; }
-  .idx-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .idx-h a { font-size: .85rem; color: var(--accent); text-decoration: none; white-space: nowrap; }
   .idx .note { margin: 0; }
   .bar { position: relative; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--sun) 16%, var(--surface)); }
   .bar > i { display: block; height: 100%; border-radius: 4px; background: var(--sun); }
@@ -468,11 +478,12 @@
 <p class="kind-pitch" data-for="electric" hidden="">I tell each person exactly how many minutes to heat before their shower, and I learn your heater. More in winter, much less in summer – no more two hours on a timer for nothing.</p>
 <p class="kind-pitch" data-for="auto" hidden="">No problem – after a few showers I'll figure out by myself whether the sun is helping me.</p>
 </div>
+<details class="adv how-box"><summary>How does it work?</summary>
 <ol class="how">
 <li>Pick your town</li>
 <li>See how many showers there’ll be tonight</li>
 <li>After a shower, mark how the water was – and the forecast gets more accurate</li>
-</ol>
+</ol></details>
 <label for="q">Which town is your home in?</label>
 </div>
 <span class="place" id="place">…</span>
@@ -499,8 +510,8 @@
 <div id="tankSlot"></div>
 </details>
 <div id="family"></div>
-<section class="about" data-pane="today">
-<h2>Solar water heater calculator: how much hot water will you have tonight?</h2>
+<section class="about" data-pane="today"><details class="fold">
+<summary><h2>Solar water heater calculator: how much hot water will you have tonight?</h2></summary>
 <p>Doodush checks the sun and cloud forecast where you live (<a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo</a> data), and estimates how much your tank heats up today and how many hot showers it will have tonight – without the electric heater.</p>
 <ul>
 <li><b>When to switch on the heater and for how long</b> – if tonight won’t be enough for everyone, the site tells you how many minutes to switch it on before the showers.</li>
@@ -509,11 +520,14 @@
 <li><b>A shared family log</b> – everyone at home logs from their own phone, for free.</li>
 </ul>
 <p>FAQ: <a href="faq.html#how-long">How long to switch on the heater?</a> · <a href="faq.html#heat-each-or-all">Heat before each person or for everyone at once?</a> · <a href="faq.html#best-time">What’s the best time to shower?</a> · <a href="faq.html">More questions about solar water heaters</a></p>
-</section>
+</details></section>
 <footer><a href="faq.html">❓ Solar water heater FAQ</a> · <a href="contact.html">✉️ Contact</a> · <a data-share="" href="#shareCard">📤 Share</a> ·
-    Data: <a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo</a> – radiation on a tilted collector, cloud cover and air temperature.
+    Data: <a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo</a></footer>
+<details class="adv foot-how"><summary>How is it calculated?</summary>
+<p class="note">Radiation on a tilted collector, cloud cover and air temperature.
     The index is calculated for a standard collector (45° facing south, water to 50°); the “clear day” uses the Haurwitz model. Hours that haven’t passed yet are a forecast.
-    The tank temperature is a simulation that learns from logged showers.</footer>
+    The tank temperature is a simulation that learns from logged showers.</p>
+</details>
 </main>
 <div class="actions" hidden="" id="actions"></div>
 <nav aria-label="Main navigation" class="tabs" hidden="" id="tabs">
@@ -724,6 +738,22 @@
   }
 
   // The world-wide number, near the top for those who like a number to compare days and places
+  // Cards show one line, the rest opens with a tap. They are drawn again every minute, so what's open is remembered here
+  const openFolds = new Set();
+  document.addEventListener('toggle', (e) => {
+    const id = e.target.dataset?.fold;
+    if (id) e.target.open ? openFolds.add(id) : openFolds.delete(id);
+  }, true); // toggle doesn't bubble
+  // head stays in sight (with extra beside it), the other things in the card go under it
+  window.hwmFold = (card, id, head, extra = '', body = [...card.childNodes].filter(n => n !== head)) => {
+    const d = document.createElement('details'), s = document.createElement('summary');
+    d.className = 'fold'; d.dataset.fold = id; d.open = openFolds.has(id);
+    s.append(head);
+    if (extra) { const x = document.createElement('span'); x.className = 'fold-x'; x.textContent = extra; s.append(x); }
+    d.append(s, ...body);
+    card.append(d);
+  };
+
   function renderIndex(days, m) {
     const t = days.find(d => d.label === $t`היום`), y = days.find(d => d.label === $t`אתמול`);
     if (!t) { $('indexCard').innerHTML = ''; return; }
@@ -736,11 +766,13 @@
         <p class="note">מדד חימום: ${t.score} מתוך 100${(y ? $t` · אתמול היה ${y.score}` : '') + (m ? $t` · מחר יהיה ${m.score}` : '')} · ביום בהיר כאן ${t.clearScore}</p>
       </div>
     </section>`;
-  }
-  {
-    const more = $('moreBox'), key = 'hwm.open.moreBox';
-    if (store.get(key, true)) more.open = true; // open unless closed before: the charts show what the site does
-    more.addEventListener('toggle', () => store.set(key, more.open));
+    const card = $('indexCard').firstElementChild, q = card.querySelector.bind(card), head = document.createElement('span');
+    head.className = 'idx-line';
+    head.append(q('.idx-ic'), q('.idx-h b'));
+    q('.idx-num').remove();
+    q('.idx-main').append(q('.idx-h a'));
+    q('.idx-h').remove();
+    hwmFold(card, 'sun', head);
   }
 
   // the sun can still add heat today (false after sunset: the day's number is final)
@@ -849,10 +881,11 @@
 
   // ---------- Bottom navigation (each tab is a #hash, so the phone's back button returns to "today") ----------
   const TABS = ['today', 'log', 'family', 'settings'];
-  // a tab's collapsible cards open by themselves – they are the whole page there
+  // a tab's first card opens by itself – it's what people come for; the others wait closed
   function applyTab() {
     const t = document.body.dataset.tab;
-    if (t !== 'today') document.querySelectorAll(`details[data-pane="${t}"]`).forEach(d => { d.open = true; });
+    const d = t !== 'today' && document.querySelector(`details[data-pane="${t}"]`);
+    if (d) d.open = true;
   }
   function showTab(tab, push) {
     if (!TABS.includes(tab)) tab = 'today';
@@ -977,7 +1010,7 @@
   })();
 </script>
 <!-- ?v= changes with each release, so a phone never pairs a new page with an old cached script -->
-<script src="../config.js?v=20270101a"></script>
-<script src="../family.js?v=20270101a"></script>
+<script src="../config.js?v=20270103a"></script>
+<script src="../family.js?v=20270103a"></script>
 </body>
 </html>

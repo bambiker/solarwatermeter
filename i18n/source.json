@@ -176,8 +176,8 @@
   "ctx": "family.js: const change = `<button type=\"button\" class=\"linkish\" data-habit=\"\">${$t`לשנות את התשובה`}</button>`;"
  },
  {
-  "key": "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות שנספרו: {1}.",
-  "ctx": "family.js: const basis = $t`לעומת ${ltr(cfg.habitMin)} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות שנספרו: ${ltr(h.showers)}.`;"
+  "key": "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות עם הדלקה באותו היום: {1}.",
+  "ctx": "family.js: const basis = $t`לעומת ${ltr(cfg.habitMin)} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות עם הדלקה באותו היום: ${ltr(h.showers)}.`;"
  },
  {
   "key": "💰 חסכת בערך {0}",
@@ -612,6 +612,14 @@
   "ctx": "family.js: box.innerHTML = $t`<section class=\"card hero\">"
  },
  {
+  "key": "עוד פרטים",
+  "ctx": "family.js: title.textContent = veteran() ? $t`עוד פרטים` : $t`זו הערכה כללית – פרטים`;"
+ },
+ {
+  "key": "זו הערכה כללית – פרטים",
+  "ctx": "family.js: title.textContent = veteran() ? $t`עוד פרטים` : $t`זו הערכה כללית – פרטים`;"
+ },
+ {
   "key": "⚠️ <b>הדוד מתחמם מהשמש בכ-{0} פחות מבחודשים הקודמים.</b> כדאי לבדוק: אבק או לכלוך על הקולטים, הצללה חדשה (עץ, בניין, דוד של שכן), אוויר או דליפה בצנרת, ובבניין – את המשאבה והבקר.",
   "ctx": "family.js: ? $t`⚠️ <b>הדוד מתחמם מהשמש בכ-${ltr(f.drop + '%')} פחות מבחודשים הקודמים.</b> כדאי לבדוק: אבק או לכלוך על הקולטים, הצללה חדשה (עץ, בניין, דוד של שכן), אוויר או דליפה בצנרת, ובבניין – את המשאבה והבקר."
  },
@@ -642,6 +650,10 @@
  {
   "key": "<section class=\"card know\">\n      <div class=\"know-h\">האתר מכיר אתכם<span>{0}</span></div>\n      <div class=\"bar\" role=\"img\" aria-label=\"{1}%\"><i style=\"width:{2}%\"></i></div>\n      <p class=\"note\">{3}</p>\n    </section>",
   "ctx": "family.js: $('tips').innerHTML = sunQ + accelTip + faultsHtml(now) + timingTipHtml(now) + savingsHtml(now) + (showKnow ? $t`<section class=\"card know\">"
+ },
+ {
+  "key": "טיפ: מקלחת ביום במקום בערב",
+  "ctx": "family.js: if (tip) { const h = document.createElement('b'); h.textContent = $t`טיפ: מקלחת ביום במקום בערב`; hwmFold(tip.parentNode, 'tip', h, '', [tip]); }"
  },
  {
   "key": "🔥 הדוד דלוק",
@@ -1480,6 +1492,10 @@
   "ctx": "index.html: <p>"
  },
  {
+  "key": "איך זה עובד?",
+  "ctx": "index.html: <summary>"
+ },
+ {
   "key": "בוחרים יישוב",
   "ctx": "index.html: <li>"
  },
@@ -1560,8 +1576,16 @@
   "ctx": "index.html: <p>"
  },
  {
-  "key": "<a href=\"faq.html\">❓ שאלות ותשובות על דוד שמש</a> · <a href=\"contact.html\">✉️ צרו קשר</a> · <a data-share=\"\" href=\"#shareCard\">📤 שתפו</a> ·\n    נתונים: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a> – קרינה על קולט מוטה, עננות וטמפ׳ אוויר.\n    המדד מחושב לקולט סטנדרטי (45° לדרום, מים ל-50°), ה\"יום הבהיר\" לפי מודל Haurwitz. שעות שעוד לא עברו הן תחזית.\n    טמפ׳ הדוד היא סימולציה שלומדת מהמקלחות שנרשמות.",
+  "key": "<a href=\"faq.html\">❓ שאלות ותשובות על דוד שמש</a> · <a href=\"contact.html\">✉️ צרו קשר</a> · <a data-share=\"\" href=\"#shareCard\">📤 שתפו</a> ·\n    נתונים: <a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo</a>",
   "ctx": "index.html: <footer>"
+ },
+ {
+  "key": "איך זה מחושב?",
+  "ctx": "index.html: <summary>"
+ },
+ {
+  "key": "קרינה על קולט מוטה, עננות וטמפ׳ אוויר.\n    המדד מחושב לקולט סטנדרטי (45° לדרום, מים ל-50°), ה\"יום הבהיר\" לפי מודל Haurwitz. שעות שעוד לא עברו הן תחזית.\n    טמפ׳ הדוד היא סימולציה שלומדת מהמקלחות שנרשמות.",
+  "ctx": "index.html: <p>"
  },
  {
   "key": "ניווט ראשי",

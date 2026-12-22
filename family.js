@@ -1115,7 +1115,7 @@
     tip.moves.forEach(mv => { (byTime[mv.t] ||= []).push(esc(mv.m.name)); });
     // names alone, each with its hour: no verb to agree with them, so it reads right in every language
     const who = andJoin(Object.entries(byTime).map(([t, names]) => $t`${andJoin(names)} (עד ${ltr(hhmm(+t))})`));
-    return $t`<div class="tip-card"><span aria-hidden="true">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – ${who}: ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך ${ltr(tip.total)}`} בלי להדליק דוד (במקום ${ltr(tip.before)}). השמש תספיק לחמם את הדוד מחדש עד הערב.${why('best-time')}</p></div>`;
+    return $t`<div class="tip-card"><span aria-hidden="true">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – ${who}: ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך ${ltr(tip.total)}`} בלי להדליק דוד (במקום ${ltr(tip.before)}). השמש תספיק לחמם את הדוד מחדש עד הערב.${why('best-time')}</p></div>`.replace('tip-card', 'tip-card timing');
   }
 
   // ---------- How well we know this home (0–100%): grows with logged showers, and with each named person's ----------
@@ -1188,16 +1188,24 @@
     const hours = runs.reduce((s, b) => s + (runEnd(b, now) - Math.max(b.t, from)) / HOUR, 0);
     return { runs: runs.length, hours, kwh: hours * cfg.heaterKw, money: hours * cfg.heaterKw * cfg.kwhPrice };
   }
-  // What the old habit would have used for the same showers in those 30 days. A shower counts only if a run was
-  // logged that day or the day before: with none, the run most likely wasn't logged, and would look like a saving.
-  // A day is capped at heating a cold tank all the way: nobody's habit takes longer than that.
+  // What the old habit would have used for the same showers in those 30 days. Runs don't say who they were for, so
+  // it goes by their length: a run pays for the showers after it on the same day, each at the minutes that person's
+  // water takes, and a shower no run covers isn't counted (it used yesterday's heat, or a run nobody logged).
+  // A day is until 4 in the morning, and is capped at heating a cold tank all the way.
   function habitUse(now) {
-    const from = now - 30 * DAY, byDay = {};
-    fam.logs.forEach(l => { if (l.t > from && l.t <= now && !l.boiler && l.outcome !== 'planned') { const d = dayStart(l.t); byDay[d] = (byDay[d] || 0) + 1; } });
+    const from = now - 30 * DAY, days = {}, dayOf = (t) => dayStart(t - 4 * HOUR);
+    const add = (t, x) => { if (t > from && t <= now) { const d = dayOf(t); (days[d] = days[d] || []).push({ t, ...x }); } };
+    fam.boilers.forEach(b => add(b.t, { min: (runEnd(b, now) - b.t) / 60000 }));
+    fam.logs.forEach(l => { if (!l.boiler && l.outcome !== 'planned') add(l.t, { need: need(member(l.member)) * Math.max(1, tsh() - tin()) / cfg.liters / elecPerMin() }); });
     const cap = (stat() - tin()) / elecPerMin(1);
     let showers = 0, min = 0;
-    for (const [d, n] of Object.entries(byDay)) {
-      if (!fam.boilers.some(b => b.t <= now && b.t < +d + DAY && runEnd(b, now) > +d - DAY)) continue;
+    for (const list of Object.values(days)) {
+      let left = 0, first = false, n = 0;
+      for (const x of list.sort((a, b) => a.t - b.t)) {
+        if (x.min != null) { left += x.min; first = x.min > 0; continue; }
+        if (first || left >= x.need / 2) n++; // a run is always for at least one shower
+        first = false; left = Math.max(0, left - x.need);
+      }
       showers += n; min += Math.min(cap, n * cfg.habitMin);
     }
     return { showers, money: min / 60 * cfg.heaterKw * cfg.kwhPrice };
@@ -1209,7 +1217,7 @@
     if (!cfg.habitMin) return `<p class="note">${change}</p>`;
     const h = habitUse(now), saved = h.money - used;
     if (!h.showers) return `<p class="note">${change}</p>`;
-    const basis = $t`לעומת ${ltr(cfg.habitMin)} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות שנספרו: ${ltr(h.showers)}.`;
+    const basis = $t`לעומת ${ltr(cfg.habitMin)} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות עם הדלקה באותו היום: ${ltr(h.showers)}.`;
     return `<p class="habit"><b>${saved >= 1 ? $t`💰 חסכת בערך ${shekels(saved)}` : $t`עדיין אין חיסכון לעומת ההרגל הקודם`}</b></p><p class="note">${basis} ${change}</p>`;
   }
   function timerSavingsHtml(now) {
@@ -1368,6 +1376,7 @@
       </div>
       <p class="note">בלי שמות נניח שכל המקלחות הן של אדם אחד, ולא נלמד מי אוהב מקלחת ארוכה או חמה במיוחד. אפשר להוסיף שמות גם אחר כך, בלשונית "משפחה".</p>
     </section>`;
+    hwmFold(box.firstElementChild, 'welcome', box.querySelector('h2'));
   }
 
   document.addEventListener('click', (e) => {
@@ -1508,6 +1517,11 @@
       ${learnableLogs().length < 3 ? electric() ? $t`<p class="note">הערכה כללית: אני עוד לא מכיר אתכם, אז אני מניח דוד ממוצע (כ-150 ליטר, גוף חימום של 2.5 קילוואט) ומקלחות קצת ארוכות. כמה מקלחות רשומות – ואדייק.</p>` : $t`<p class="note">הערכה כללית: אני עוד לא מכיר אתכם, אז אני מניח דוד ממוצע (כ-150 ליטר, קולטים רגילים) ומקלחות קצת ארוכות. כמה מקלחות רשומות – ואדייק.</p>` : ''}
       <div class="hero-strip"><span>${strip}</span><a href="#moreBox" data-more>פרטים וגרפים ‹</a></div>
     </section>`;
+    // what to do stays in sight; the explanations and the small print wait under one line
+    const hero = box.firstElementChild, title = document.createElement('span');
+    title.textContent = veteran() ? $t`עוד פרטים` : $t`זו הערכה כללית – פרטים`;
+    const small = [...hero.children].filter(x => x.matches('p.note, .hero-strip') || (x.matches('.order-ctl') && !reorder));
+    hwmFold(hero, 'hero', title, '', small);
   }
 
   // A tip for today, and how well the site knows this home by now
@@ -1567,6 +1581,12 @@
       <div class="bar" role="img" aria-label="${k.pct}%"><i style="width:${k.pct}%"></i></div>
       <p class="note">${k.hint}</p>
     </section>` : '');
+    $('tips').querySelectorAll('.know').forEach(c => { // savings: the sum beside the title
+      const sums = c.querySelectorAll('.money-row b');
+      hwmFold(c, sums.length ? 'money' : 'know', c.querySelector('.know-h'), sums.length ? sums[sums.length - 1].textContent : '');
+    });
+    const tip = $('tips').querySelector('.tip-card.timing p');
+    if (tip) { const h = document.createElement('b'); h.textContent = $t`טיפ: מקלחת ביום במקום בערב`; hwmFold(tip.parentNode, 'tip', h, '', [tip]); }
   }
 
   // The two things people do every day, always at hand
@@ -2059,11 +2079,13 @@
     if (grid) grid.insertAdjacentHTML('afterbegin', `<label>${$t`סוג הדוד`}<select data-cfg="heaterType">${[['auto', $t`לגלות לבד`], ['solar', $t`דוד שמש`], ['electric', $t`רק דוד חשמלי`]]
       .map(([v, t]) => `<option value="${v}"${v === cfg.heaterType ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`);
 
+    const lb = root.querySelector('.learned-box');
+    if (lb && lb.querySelector('h3')) hwmFold(lb, 'learned', lb.querySelector('h3'));
     drawTankChart($('tankChart'), now);
     placeHome();
     fitJournal();
     ['famBox', 'cfgBox', 'shareBox'].forEach(id => {
-      const el = $(id), key = 'hwm.open.' + id, v = store.get(key, null);
+      const el = $(id), key = 'hwm.open2.' + id, v = store.get(key, null);
       if (v != null) el.open = v;
       el.addEventListener('toggle', () => store.set(key, el.open));
     });
