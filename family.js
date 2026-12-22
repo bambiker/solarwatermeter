@@ -1188,16 +1188,24 @@
     const hours = runs.reduce((s, b) => s + (runEnd(b, now) - Math.max(b.t, from)) / HOUR, 0);
     return { runs: runs.length, hours, kwh: hours * cfg.heaterKw, money: hours * cfg.heaterKw * cfg.kwhPrice };
   }
-  // What the old habit would have used for the same showers in those 30 days. A shower counts only if a run was
-  // logged that day or the day before: with none, the run most likely wasn't logged, and would look like a saving.
-  // A day is capped at heating a cold tank all the way: nobody's habit takes longer than that.
+  // What the old habit would have used for the same showers in those 30 days. Runs don't say who they were for, so
+  // it goes by their length: a run pays for the showers after it on the same day, each at the minutes that person's
+  // water takes, and a shower no run covers isn't counted (it used yesterday's heat, or a run nobody logged).
+  // A day is until 4 in the morning, and is capped at heating a cold tank all the way.
   function habitUse(now) {
-    const from = now - 30 * DAY, byDay = {};
-    fam.logs.forEach(l => { if (l.t > from && l.t <= now && !l.boiler && l.outcome !== 'planned') { const d = dayStart(l.t); byDay[d] = (byDay[d] || 0) + 1; } });
+    const from = now - 30 * DAY, days = {}, dayOf = (t) => dayStart(t - 4 * HOUR);
+    const add = (t, x) => { if (t > from && t <= now) { const d = dayOf(t); (days[d] = days[d] || []).push({ t, ...x }); } };
+    fam.boilers.forEach(b => add(b.t, { min: (runEnd(b, now) - b.t) / 60000 }));
+    fam.logs.forEach(l => { if (!l.boiler && l.outcome !== 'planned') add(l.t, { need: need(member(l.member)) * Math.max(1, tsh() - tin()) / cfg.liters / elecPerMin() }); });
     const cap = (stat() - tin()) / elecPerMin(1);
     let showers = 0, min = 0;
-    for (const [d, n] of Object.entries(byDay)) {
-      if (!fam.boilers.some(b => b.t <= now && b.t < +d + DAY && runEnd(b, now) > +d - DAY)) continue;
+    for (const list of Object.values(days)) {
+      let left = 0, first = false, n = 0;
+      for (const x of list.sort((a, b) => a.t - b.t)) {
+        if (x.min != null) { left += x.min; first = x.min > 0; continue; }
+        if (first || left >= x.need / 2) n++; // a run is always for at least one shower
+        first = false; left = Math.max(0, left - x.need);
+      }
       showers += n; min += Math.min(cap, n * cfg.habitMin);
     }
     return { showers, money: min / 60 * cfg.heaterKw * cfg.kwhPrice };
@@ -1209,7 +1217,7 @@
     if (!cfg.habitMin) return `<p class="note">${change}</p>`;
     const h = habitUse(now), saved = h.money - used;
     if (!h.showers) return `<p class="note">${change}</p>`;
-    const basis = $t`לעומת ${ltr(cfg.habitMin)} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות שנספרו: ${ltr(h.showers)}.`;
+    const basis = $t`לעומת ${ltr(cfg.habitMin)} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות עם הדלקה באותו היום: ${ltr(h.showers)}.`;
     return `<p class="habit"><b>${saved >= 1 ? $t`💰 חסכת בערך ${shekels(saved)}` : $t`עדיין אין חיסכון לעומת ההרגל הקודם`}</b></p><p class="note">${basis} ${change}</p>`;
   }
   function timerSavingsHtml(now) {

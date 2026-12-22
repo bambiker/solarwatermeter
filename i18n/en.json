@@ -512,7 +512,7 @@
  "{0} דק׳": "{0} min",
  "אין לי מושג": "No idea",
  "לשנות את התשובה": "Change the answer",
- "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות שנספרו: {1}.": "Compared with {0} min per shower, as before Doodush. Showers counted: {1}.",
  "💰 חסכת בערך {0}": "💰 Saved about {0}",
- "עדיין אין חיסכון לעומת ההרגל הקודם": "No saving yet compared with the old habit"
+ "עדיין אין חיסכון לעומת ההרגל הקודם": "No saving yet compared with the old habit",
+ "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות עם הדלקה באותו היום: {1}.": "Compared with {0} min per shower, as before Doodush. Showers with a heater run that day: {1}."
 }

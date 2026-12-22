@@ -176,8 +176,8 @@
   "ctx": "family.js: const change = `<button type=\"button\" class=\"linkish\" data-habit=\"\">${$t`לשנות את התשובה`}</button>`;"
  },
  {
-  "key": "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות שנספרו: {1}.",
-  "ctx": "family.js: const basis = $t`לעומת ${ltr(cfg.habitMin)} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות שנספרו: ${ltr(h.showers)}.`;"
+  "key": "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות עם הדלקה באותו היום: {1}.",
+  "ctx": "family.js: const basis = $t`לעומת ${ltr(cfg.habitMin)} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות עם הדלקה באותו היום: ${ltr(h.showers)}.`;"
  },
  {
   "key": "💰 חסכת בערך {0}",

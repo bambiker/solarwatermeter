@@ -512,7 +512,7 @@
  "{0} דק׳": "{0} Min.",
  "אין לי מושג": "Keine Ahnung",
  "לשנות את התשובה": "Antwort ändern",
- "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות שנספרו: {1}.": "Verglichen mit {0} Min. pro Dusche, wie vor Doodush. Gezählte Duschen: {1}.",
  "💰 חסכת בערך {0}": "💰 Rund {0} gespart",
- "עדיין אין חיסכון לעומת ההרגל הקודם": "Noch keine Ersparnis gegenüber der alten Gewohnheit"
+ "עדיין אין חיסכון לעומת ההרגל הקודם": "Noch keine Ersparnis gegenüber der alten Gewohnheit",
+ "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות עם הדלקה באותו היום: {1}.": "Verglichen mit {0} Min. pro Dusche, wie vor Doodush. Duschen mit Heizen am selben Tag: {1}."
 }

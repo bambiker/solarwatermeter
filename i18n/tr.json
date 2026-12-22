@@ -512,7 +512,7 @@
  "{0} דק׳": "{0} dk",
  "אין לי מושג": "Hiç fikrim yok",
  "לשנות את התשובה": "Cevabı değiştir",
- "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות שנספרו: {1}.": "Doodush'tan önceki gibi duş başına {0} dk ile karşılaştırıldı. Sayılan duş: {1}.",
  "💰 חסכת בערך {0}": "💰 Yaklaşık {0} tasarruf",
- "עדיין אין חיסכון לעומת ההרגל הקודם": "Eski alışkanlığa göre henüz tasarruf yok"
+ "עדיין אין חיסכון לעומת ההרגל הקודם": "Eski alışkanlığa göre henüz tasarruf yok",
+ "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות עם הדלקה באותו היום: {1}.": "Doodush'tan önceki gibi duş başına {0} dk ile karşılaştırıldı. Aynı gün termosifon açılan duş sayısı: {1}."
 }
