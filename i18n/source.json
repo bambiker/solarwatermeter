@@ -248,28 +248,24 @@
   "ctx": "family.js: const SLOT_ST = { ok: () => $t`חם עד הסוף`, partial: () => $t`ייגמר באמצע`, cold: () => $t`בלי מים חמים` };"
  },
  {
-  "key": "חם עד הסוף, ובסוף עוד הוספתי קר",
-  "ctx": "family.js: plenty: { b: $t`חם עד הסוף, ובסוף עוד הוספתי קר`, t: $t`חם, ועוד עם קר בסוף`, i: '✅', c: 'var(--good)' },"
- },
- {
   "key": "חם, ועוד עם קר בסוף",
-  "ctx": "family.js: plenty: { b: $t`חם עד הסוף, ובסוף עוד הוספתי קר`, t: $t`חם, ועוד עם קר בסוף`, i: '✅', c: 'var(--good)' },"
- },
- {
-  "key": "חם עד הסוף, אבל בסוף כבר רק על חם",
-  "ctx": "family.js: edge: { b: $t`חם עד הסוף, אבל בסוף כבר רק על חם`, t: $t`הספיק בדיוק (בסוף רק חם)`, i: '🔥', c: 'var(--good)' },"
+  "ctx": "family.js: plenty: { t: $t`חם, ועוד עם קר בסוף`, i: '✅', c: 'var(--good)' },"
  },
  {
   "key": "הספיק בדיוק (בסוף רק חם)",
-  "ctx": "family.js: edge: { b: $t`חם עד הסוף, אבל בסוף כבר רק על חם`, t: $t`הספיק בדיוק (בסוף רק חם)`, i: '🔥', c: 'var(--good)' },"
+  "ctx": "family.js: edge: { t: $t`הספיק בדיוק (בסוף רק חם)`, i: '🔥', c: 'var(--good)' },"
  },
  {
   "key": "נגמר באמצע",
   "ctx": "family.js: partial: { b: $t`נגמר באמצע`, t: $t`נגמר באמצע`, i: '⚠️', c: 'var(--mid)' },"
  },
  {
+  "key": "לא היו מים חמים מההתחלה",
+  "ctx": "family.js: none: { b: $t`לא היו מים חמים מההתחלה`, t: $t`לא היו מים חמים`, i: '❌', c: 'var(--bad)' }"
+ },
+ {
   "key": "לא היו מים חמים",
-  "ctx": "family.js: none: { b: $t`לא היו מים חמים`, t: $t`לא היו מים חמים`, i: '❌', c: 'var(--bad)' }"
+  "ctx": "family.js: none: { b: $t`לא היו מים חמים מההתחלה`, t: $t`לא היו מים חמים`, i: '❌', c: 'var(--bad)' }"
  },
  {
   "key": " <a class=\"why\" href=\"faq.html#{0}\">למה?</a>",
@@ -692,7 +688,7 @@
   "ctx": "family.js: ${learnableLogs().length ? '' : $t`<p class=\"note\">זה הכול. מהרישום הזה האתר מתחיל ללמוד כמה מים חמים יש אצלכם באמת.</p>`}`;"
  },
  {
-  "key": "<div class=\"sheet-row\"><span class=\"k\" id=\"whoLbl\">מי התקלח?</span>\n          {0}</div>\n        {1}\n        <div class=\"who-chips\" role=\"group\" aria-labelledby=\"whoLbl\">\n          {2}\n          {3}\n        </div>\n        {4}\n        {5}\n        <h2>איך היו המים בסוף המקלחת?</h2>\n        <div class=\"outs\">{6}</div>\n        {7}",
+  "key": "<div class=\"sheet-row\"><span class=\"k\" id=\"whoLbl\">מי התקלח?</span>\n          {0}</div>\n        {1}\n        <div class=\"who-chips\" role=\"group\" aria-labelledby=\"whoLbl\">\n          {2}\n          {3}\n        </div>\n        {4}\n        {5}\n        <h2>איפה עמדה ידית הברז בסוף המקלחת?</h2>\n        {6}\n        <p class=\"k\">או שהמים החמים לא הספיקו:</p>\n        <div class=\"outs two\">{7}</div>\n        {8}",
   "ctx": "family.js: html = $t`<div class=\"sheet-row\"><span class=\"k\" id=\"whoLbl\">מי התקלח?</span>"
  },
  {
@@ -770,6 +766,46 @@
  {
   "key": "<div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"{0}\" tabindex=\"-1\">\n      <div class=\"grab\"></div><button type=\"button\" class=\"sheet-close\" data-sheet-close aria-label=\"סגירה\">✕</button>{1}</div>",
   "ctx": "family.js: w.innerHTML = $t`<div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"${sheet.kind === 'log' ? $t`רישום מקלחת` : $t`הדוד החשמלי`}\" tabindex=\"-1\">"
+ },
+ {
+  "key": "עד הסוף על חם",
+  "ctx": "family.js: const TAP = [[100, () => $t`עד הסוף על חם`], [85, () => $t`כמעט הכול חם, עם טיפה קר`], [70, () => $t`יותר חם מקר`], [50, () => $t`חצי חם, חצי קר`], [35, () => $t`יותר קר מחם`]];"
+ },
+ {
+  "key": "כמעט הכול חם, עם טיפה קר",
+  "ctx": "family.js: const TAP = [[100, () => $t`עד הסוף על חם`], [85, () => $t`כמעט הכול חם, עם טיפה קר`], [70, () => $t`יותר חם מקר`], [50, () => $t`חצי חם, חצי קר`], [35, () => $t`יותר קר מחם`]];"
+ },
+ {
+  "key": "יותר חם מקר",
+  "ctx": "family.js: const TAP = [[100, () => $t`עד הסוף על חם`], [85, () => $t`כמעט הכול חם, עם טיפה קר`], [70, () => $t`יותר חם מקר`], [50, () => $t`חצי חם, חצי קר`], [35, () => $t`יותר קר מחם`]];"
+ },
+ {
+  "key": "חצי חם, חצי קר",
+  "ctx": "family.js: const TAP = [[100, () => $t`עד הסוף על חם`], [85, () => $t`כמעט הכול חם, עם טיפה קר`], [70, () => $t`יותר חם מקר`], [50, () => $t`חצי חם, חצי קר`], [35, () => $t`יותר קר מחם`]];"
+ },
+ {
+  "key": "יותר קר מחם",
+  "ctx": "family.js: const TAP = [[100, () => $t`עד הסוף על חם`], [85, () => $t`כמעט הכול חם, עם טיפה קר`], [70, () => $t`יותר חם מקר`], [50, () => $t`חצי חם, חצי קר`], [35, () => $t`יותר קר מחם`]];"
+ },
+ {
+  "key": "ידית הברז",
+  "ctx": "family.js: return `<div class=\"tap${sheet.tap == null ? ' unset' : ''}\" id=\"tap\" role=\"slider\" tabindex=\"0\" aria-label=\"${$t`ידית הברז`}\" aria-valuemin=\"0\" aria-valuemax=\"4\" aria-valuenow=\"${i}\" aria-valuetext=\""
+ },
+ {
+  "key": "חם",
+  "ctx": "family.js: <text x=\"24\" y=\"122\" text-anchor=\"middle\" fill=\"var(--hot)\">${$t`חם`}</text><text x=\"236\" y=\"122\" text-anchor=\"middle\" fill=\"var(--accent)\">${$t`קר`}</text>"
+ },
+ {
+  "key": "קר",
+  "ctx": "family.js: <text x=\"24\" y=\"122\" text-anchor=\"middle\" fill=\"var(--hot)\">${$t`חם`}</text><text x=\"236\" y=\"122\" text-anchor=\"middle\" fill=\"var(--accent)\">${$t`קר`}</text>"
+ },
+ {
+  "key": "מזיזים את הידית למקום שבו סיימתם",
+  "ctx": "family.js: <p class=\"tap-say\" id=\"tapSay\" aria-live=\"polite\">${sheet.tap == null ? $t`מזיזים את הידית למקום שבו סיימתם` : TAP[i][1]()}</p>"
+ },
+ {
+  "key": "זה המצב – לרשום",
+  "ctx": "family.js: <button type=\"button\" class=\"big-btn primary\" id=\"tapOk\" data-sheet-out=\"tap\" ${sheet.tap == null ? 'disabled' : ''}>${$t`זה המצב – לרשום`}</button>`;"
  },
  {
   "key": "תודה, {0}!",
