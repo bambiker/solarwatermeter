@@ -30,7 +30,7 @@ RTL = {'he', 'ar'}
 HTML_LANG = {'zh': 'zh-Hans', 'pt': 'pt-BR'}
 INLINE = {'a', 'b', 'strong', 'i', 'em', 'span', 'br', 'small', 'code', 'sup', 'sub', 'img', 'abbr', 'kbd', 'mark', 'u', 's', 'wbr', 'time', 'bdi', 'bdo'}
 ATTRS = ['alt', 'title', 'aria-label', 'placeholder', 'content', 'label']
-VERSION = '20270107a'
+VERSION = '20270108a'
 
 
 def soup(path):
