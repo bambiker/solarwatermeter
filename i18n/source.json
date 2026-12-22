@@ -793,11 +793,11 @@
  },
  {
   "key": "חם",
-  "ctx": "family.js: <text x=\"42\" y=\"150\" text-anchor=\"middle\" fill=\"var(--hot)\">${$t`חם`}</text><text x=\"258\" y=\"150\" text-anchor=\"middle\" fill=\"var(--accent)\">${$t`קר`}</text>"
+  "ctx": "family.js: <text x=\"24\" y=\"62\" text-anchor=\"middle\" fill=\"var(--hot)\">${$t`חם`}</text><text x=\"276\" y=\"62\" text-anchor=\"middle\" fill=\"var(--accent)\">${$t`קר`}</text>"
  },
  {
   "key": "קר",
-  "ctx": "family.js: <text x=\"42\" y=\"150\" text-anchor=\"middle\" fill=\"var(--hot)\">${$t`חם`}</text><text x=\"258\" y=\"150\" text-anchor=\"middle\" fill=\"var(--accent)\">${$t`קר`}</text>"
+  "ctx": "family.js: <text x=\"24\" y=\"62\" text-anchor=\"middle\" fill=\"var(--hot)\">${$t`חם`}</text><text x=\"276\" y=\"62\" text-anchor=\"middle\" fill=\"var(--accent)\">${$t`קר`}</text>"
  },
  {
   "key": "מזיזים את הידית למקום שבו סיימתם",
