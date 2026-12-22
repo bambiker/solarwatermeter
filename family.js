@@ -36,6 +36,7 @@
     kwhPrice: (window.HWM_CURRENCY || {}).price ?? 0.6352, // per kWh incl. VAT, in `currency` – for the savings card (Israel: July 2026 tariff)
     currency: (window.HWM_CURRENCY || {}).code || 'ILS',
     heaterType: 'auto', // 'solar': a solar water heater; 'electric': only the electric element; 'auto': learned from the showers
+    habitMin: null,   // electric only: minutes of heating for one person's shower before the site (null = not asked yet, 0 = doesn't know)
     accel: 'auto',    // a heating accelerator (the element heats only the top part): true / false / 'auto' = detect
     accelFound: null, // what detection found: true / false / null = not enough data yet
     accelEvidence: 0, // long boiler runs followed by 2+ showers seen at the last check
@@ -1187,6 +1188,30 @@
     const hours = runs.reduce((s, b) => s + (runEnd(b, now) - Math.max(b.t, from)) / HOUR, 0);
     return { runs: runs.length, hours, kwh: hours * cfg.heaterKw, money: hours * cfg.heaterKw * cfg.kwhPrice };
   }
+  // What the old habit would have used for the same showers in those 30 days. A shower counts only if a run was
+  // logged that day or the day before: with none, the run most likely wasn't logged, and would look like a saving.
+  // A day is capped at heating a cold tank all the way: nobody's habit takes longer than that.
+  function habitUse(now) {
+    const from = now - 30 * DAY, byDay = {};
+    fam.logs.forEach(l => { if (l.t > from && l.t <= now && !l.boiler && l.outcome !== 'planned') { const d = dayStart(l.t); byDay[d] = (byDay[d] || 0) + 1; } });
+    const cap = (stat() - tin()) / elecPerMin(1);
+    let showers = 0, min = 0;
+    for (const [d, n] of Object.entries(byDay)) {
+      if (!fam.boilers.some(b => b.t <= now && b.t < +d + DAY && runEnd(b, now) > +d - DAY)) continue;
+      showers += n; min += Math.min(cap, n * cfg.habitMin);
+    }
+    return { showers, money: min / 60 * cfg.heaterKw * cfg.kwhPrice };
+  }
+  function habitHtml(now, used) {
+    if (cfg.habitMin == null) return `<div class="habit"><b>${$t`לפני דּוּדוּשׁ, כמה זמן הדלקת דוד למקלחת של אדם אחד?`}</b><div class="kind-opts">${[15, 30, 45, 60].map(m =>
+      `<button type="button" data-habit="${m}">${$t`${ltr(m)} דק׳`}</button>`).join('')}<button type="button" data-habit="0">${$t`אין לי מושג`}</button></div></div>`;
+    const change = `<button type="button" class="linkish" data-habit="">${$t`לשנות את התשובה`}</button>`;
+    if (!cfg.habitMin) return `<p class="note">${change}</p>`;
+    const h = habitUse(now), saved = h.money - used;
+    if (!h.showers) return `<p class="note">${change}</p>`;
+    const basis = $t`לעומת ${ltr(cfg.habitMin)} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות שנספרו: ${ltr(h.showers)}.`;
+    return `<p class="habit"><b>${saved >= 1 ? $t`💰 חסכת בערך ${shekels(saved)}` : $t`עדיין אין חיסכון לעומת ההרגל הקודם`}</b></p><p class="note">${basis} ${change}</p>`;
+  }
   function timerSavingsHtml(now) {
     const u = heaterUse(now);
     if (!u.runs) return '';
@@ -1194,7 +1219,7 @@
       <div class="know-h">🔌 הדוד ב-30 הימים האחרונים</div>
       <div class="money-row"><div><b>${ltr(fmt(u.hours, 1))} ש׳</b><span>${u.runs === 1 ? $t`הדלקה אחת` : $t`${ltr(u.runs)} הדלקות`}</span></div><div><b>${shekels(u.money)}</b><span>כ-${ltr(fmt(u.kwh, 0))} קוט״ש</span></div></div>
       <p class="note">לפי ההדלקות שנרשמו ב"הדלקתי דוד" – הדלקה שלא נרשמה לא נספרת.</p>
-    </section>`;
+    </section>`.replace('</section>', habitHtml(now, u.money) + '</section>');
   }
   function savingsHtml(now) {
     const days = savingDays(now);
@@ -1569,6 +1594,8 @@
       reorder = ro.dataset.reorder === 'on' || (ro.dataset.reorder === 'reset' && reorder);
       tipCache.key = ''; render();
     }
+    const ha = e.target.closest('[data-habit]');
+    if (ha) { commit([{ op: 'cfg', cfg: { habitMin: ha.dataset.habit === '' ? null : +ha.dataset.habit } }]); return; }
     const hk = e.target.closest('[data-heater]');
     if (hk) { setHeaterType(hk.dataset.heater); return; }
     const hb = e.target.closest('[data-hero-boil]');

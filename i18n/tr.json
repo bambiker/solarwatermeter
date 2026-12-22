@@ -507,5 +507,12 @@
  "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>השמש כמעט לא מחממת אצלכם את הדוד.</b> יש לכם דוד שמש?</p></div>": "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>Güneş deponuzu neredeyse hiç ısıtmıyor.</b> Güneş enerjili su ısıtıcınız var mı?</p></div>",
  "<section class=\"card know money\">\n      <div class=\"know-h\">🔌 הדוד ב-30 הימים האחרונים</div>\n      <div class=\"money-row\"><div><b>{0} ש׳</b><span>{1}</span></div><div><b>{2}</b><span>כ-{3} קוט״ש</span></div></div>\n      <p class=\"note\">לפי ההדלקות שנרשמו ב\"הדלקתי דוד\" – הדלקה שלא נרשמה לא נספרת.</p>\n    </section>": "<section class=\"card know money\">\n      <div class=\"know-h\">🔌 Son 30 günde termosifon</div>\n      <div class=\"money-row\"><div><b>{0} sa</b><span>{1}</span></div><div><b>{2}</b><span>yaklaşık {3} kWh</span></div></div>\n      <p class=\"note\">\"Termosifonu açtım\" ile kaydedilen açmalara göre – kaydedilmeyen açma sayılmaz.</p>\n    </section>",
  "הדלקה אחת": "bir açma",
- "{0} הדלקות": "{0} açma"
+ "{0} הדלקות": "{0} açma",
+ "לפני דּוּדוּשׁ, כמה זמן הדלקת דוד למקלחת של אדם אחד?": "Doodush'tan önce, bir kişinin duşu için termosifon ne kadar açık kalıyordu?",
+ "{0} דק׳": "{0} dk",
+ "אין לי מושג": "Hiç fikrim yok",
+ "לשנות את התשובה": "Cevabı değiştir",
+ "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות שנספרו: {1}.": "Doodush'tan önceki gibi duş başına {0} dk ile karşılaştırıldı. Sayılan duş: {1}.",
+ "💰 חסכת בערך {0}": "💰 Yaklaşık {0} tasarruf",
+ "עדיין אין חיסכון לעומת ההרגל הקודם": "Eski alışkanlığa göre henüz tasarruf yok"
 }

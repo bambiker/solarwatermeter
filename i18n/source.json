@@ -160,6 +160,34 @@
   "ctx": "family.js: return $t`<div class=\"tip-card\"><span aria-hidden=\"true\">💡</span><p><b>טיפ:</b> מקלחת במהלך היום במקום בערב – ${who}: ${tip.hot === tip.total ? $t`יספיק לכולם` : $t`יספיק ל-${ltr(tip.hot)} מתוך ${ltr"
  },
  {
+  "key": "לפני דּוּדוּשׁ, כמה זמן הדלקת דוד למקלחת של אדם אחד?",
+  "ctx": "family.js: if (cfg.habitMin == null) return `<div class=\"habit\"><b>${$t`לפני דּוּדוּשׁ, כמה זמן הדלקת דוד למקלחת של אדם אחד?`}</b><div class=\"kind-opts\">${[15, 30, 45, 60].map(m =>"
+ },
+ {
+  "key": "{0} דק׳",
+  "ctx": "family.js: `<button type=\"button\" data-habit=\"${m}\">${$t`${ltr(m)} דק׳`}</button>`).join('')}<button type=\"button\" data-habit=\"0\">${$t`אין לי מושג`}</button></div></div>`;"
+ },
+ {
+  "key": "אין לי מושג",
+  "ctx": "family.js: `<button type=\"button\" data-habit=\"${m}\">${$t`${ltr(m)} דק׳`}</button>`).join('')}<button type=\"button\" data-habit=\"0\">${$t`אין לי מושג`}</button></div></div>`;"
+ },
+ {
+  "key": "לשנות את התשובה",
+  "ctx": "family.js: const change = `<button type=\"button\" class=\"linkish\" data-habit=\"\">${$t`לשנות את התשובה`}</button>`;"
+ },
+ {
+  "key": "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות שנספרו: {1}.",
+  "ctx": "family.js: const basis = $t`לעומת ${ltr(cfg.habitMin)} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות שנספרו: ${ltr(h.showers)}.`;"
+ },
+ {
+  "key": "💰 חסכת בערך {0}",
+  "ctx": "family.js: return `<p class=\"habit\"><b>${saved >= 1 ? $t`💰 חסכת בערך ${shekels(saved)}` : $t`עדיין אין חיסכון לעומת ההרגל הקודם`}</b></p><p class=\"note\">${basis} ${change}</p>`;"
+ },
+ {
+  "key": "עדיין אין חיסכון לעומת ההרגל הקודם",
+  "ctx": "family.js: return `<p class=\"habit\"><b>${saved >= 1 ? $t`💰 חסכת בערך ${shekels(saved)}` : $t`עדיין אין חיסכון לעומת ההרגל הקודם`}</b></p><p class=\"note\">${basis} ${change}</p>`;"
+ },
+ {
   "key": "הדלקה אחת",
   "ctx": "family.js: <div class=\"money-row\"><div><b>${ltr(fmt(u.hours, 1))} ש׳</b><span>${u.runs === 1 ? $t`הדלקה אחת` : $t`${ltr(u.runs)} הדלקות`}</span></div><div><b>${shekels(u.money)}</b><span>כ-${ltr(fmt(u.kwh, 0))} "
  },
@@ -441,7 +469,7 @@
  },
  {
   "key": " <span aria-label=\"מתקלח/ת עד שהמים החמים נגמרים\">⏳</span>",
-  "ctx": "family.js: return `<li class=\"${r.min ? 'heat' : 'ok'}\"><button type=\"button\" data-away=\"${m.id}\" aria-pressed=\"false\"><span class=\"dot ic\" aria-hidden=\"true\">${ic}</span>${esc(m.name)}${isElastic(m) ? $t` <span"
+  "ctx": "family.js: return `<li class=\"${r.min ? 'heat' : 'ok'}\"><button type=\"button\" data-away=\"${m.id}\" aria-pressed=\"false\"><span class=\"dot ic\" aria-hidden=\"true\">${ic}</span><span class=\"nm\">${esc(m.name)}</span>${"
  },
  {
   "key": "מתקלחים",

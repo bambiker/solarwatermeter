@@ -507,5 +507,12 @@
  "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>השמש כמעט לא מחממת אצלכם את הדוד.</b> יש לכם דוד שמש?</p></div>": "<div class=\"tip-card ask\"><span aria-hidden=\"true\">🤔</span><p><b>The sun is barely heating your tank.</b> Do you have a solar water heater?</p></div>",
  "<section class=\"card know money\">\n      <div class=\"know-h\">🔌 הדוד ב-30 הימים האחרונים</div>\n      <div class=\"money-row\"><div><b>{0} ש׳</b><span>{1}</span></div><div><b>{2}</b><span>כ-{3} קוט״ש</span></div></div>\n      <p class=\"note\">לפי ההדלקות שנרשמו ב\"הדלקתי דוד\" – הדלקה שלא נרשמה לא נספרת.</p>\n    </section>": "<section class=\"card know money\">\n      <div class=\"know-h\">🔌 The heater in the last 30 days</div>\n      <div class=\"money-row\"><div><b>{0} h</b><span>{1}</span></div><div><b>{2}</b><span>about {3} kWh</span></div></div>\n      <p class=\"note\">Counted from the runs logged with \"I switched on the heater\" – a run that wasn't logged isn't counted.</p>\n    </section>",
  "הדלקה אחת": "one run",
- "{0} הדלקות": "{0} runs"
+ "{0} הדלקות": "{0} runs",
+ "לפני דּוּדוּשׁ, כמה זמן הדלקת דוד למקלחת של אדם אחד?": "Before Doodush, how long did the heater run for one person's shower?",
+ "{0} דק׳": "{0} min",
+ "אין לי מושג": "No idea",
+ "לשנות את התשובה": "Change the answer",
+ "לעומת {0} דק׳ לכל מקלחת, כמו לפני דּוּדוּשׁ. מקלחות שנספרו: {1}.": "Compared with {0} min per shower, as before Doodush. Showers counted: {1}.",
+ "💰 חסכת בערך {0}": "💰 Saved about {0}",
+ "עדיין אין חיסכון לעומת ההרגל הקודם": "No saving yet compared with the old habit"
 }
