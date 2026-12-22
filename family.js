@@ -1319,11 +1319,11 @@
   const SLOT_ST = { ok: () => $t`חם עד הסוף`, partial: () => $t`ייגמר באמצע`, cold: () => $t`בלי מים חמים` };
   // b: the button text; t: how it reads in the log. 'full' is kept for showers logged before the split.
   const OUT = {
-    plenty: { b: $t`חם עד הסוף, ובסוף עוד הוספתי קר`, t: $t`חם, ועוד עם קר בסוף`, i: '✅', c: 'var(--good)' },
-    edge: { b: $t`חם עד הסוף, אבל בסוף כבר רק על חם`, t: $t`הספיק בדיוק (בסוף רק חם)`, i: '🔥', c: 'var(--good)' },
+    plenty: { t: $t`חם, ועוד עם קר בסוף`, i: '✅', c: 'var(--good)' },
+    edge: { t: $t`הספיק בדיוק (בסוף רק חם)`, i: '🔥', c: 'var(--good)' },
     full: { t: $t`חם עד הסוף`, i: '✅', c: 'var(--good)' },
     partial: { b: $t`נגמר באמצע`, t: $t`נגמר באמצע`, i: '⚠️', c: 'var(--mid)' },
-    none: { b: $t`לא היו מים חמים`, t: $t`לא היו מים חמים`, i: '❌', c: 'var(--bad)' }
+    none: { b: $t`לא היו מים חמים מההתחלה`, t: $t`לא היו מים חמים`, i: '❌', c: 'var(--bad)' }
   };
 
   // "why?" links from the advice to the matching answer in the Q&A page
@@ -1633,7 +1633,7 @@
 
   // ---------- Quick sheets: "I showered" and "I turned the boiler on" ----------
   // who: the selected person ('gen' = someone at home, before anyone is listed); done: what the log taught us
-  const sheet = { kind: null, who: null, usual: null, editTime: false, timeVal: '', adding: false, done: null, ask: null };
+  const sheet = { kind: null, who: null, usual: null, editTime: false, timeVal: '', adding: false, done: null, ask: null, tap: null };
 
   // Who usually showers around this time (at least twice in the last month), not counting who just did
   function usualNow(now) {
@@ -1651,7 +1651,7 @@
 
   function openSheet(kind) {
     if (!wx) return;
-    Object.assign(sheet, { kind, editTime: false, timeVal: '', adding: false, done: null, ask: null });
+    Object.assign(sheet, { kind, editTime: false, timeVal: '', adding: false, done: null, ask: null, tap: null });
     if (kind === 'log') {
       const now = Date.now(), u = usualNow(now);
       const recent = new Set(fam.logs.filter(l => l.t <= now && now - l.t < 4 * HOUR).map(l => l.member));
@@ -1688,8 +1688,10 @@
         </div>
         ${sheet.adding ? $t`<div class="add-row"><input id="sheetName" placeholder="שם (למשל: נועה)" aria-label="שם"><button type="button" data-add-save>הוספה</button></div>` : ''}
         ${u ? $t`<p class="note">בדרך כלל ${esc(u.name)} מתקלח/ת בשעה הזו, אז כבר סימנו</p>` : ''}
-        <h2>איך היו המים בסוף המקלחת?</h2>
-        <div class="outs">${[['plenty', 'var(--hot)', 12], ['edge', 'var(--hot)', 7], ['partial', 'var(--mid)', 3], ['none', 'var(--accent)', 0]]
+        <h2>איפה עמדה ידית הברז בסוף המקלחת?</h2>
+        ${tapHtml()}
+        <p class="k">או שהמים החמים לא הספיקו:</p>
+        <div class="outs two">${[['partial', 'var(--mid)', 3], ['none', 'var(--accent)', 0]]
           .map(([k, c, lv]) => `<button type="button" data-sheet-out="${k}">${thermo(c, lv)}${OUT[k].b}</button>`).join('')}</div>
         ${learnableLogs().length ? '' : $t`<p class="note">זה הכול. מהרישום הזה האתר מתחיל ללמוד כמה מים חמים יש אצלכם באמת.</p>`}`;
     } else {
@@ -1719,6 +1721,61 @@
     w.hidden = false;
     document.body.style.overflow = 'hidden';
   }
+
+  // ---------- The tap: people mark where its handle stood when they finished ----------
+  // From all the way to hot (left, as on real taps) to mostly cold. All the way to hot means the tank had just enough;
+  // anything colder, that there was heat to spare. The exact place is kept at the end of the log's id ("…~t70": the
+  // share of hot), which shared journals pass on as is. Learning doesn't use it: on simulated homes it didn't help.
+  const TAP = [[100, () => $t`עד הסוף על חם`], [85, () => $t`כמעט הכול חם, עם טיפה קר`], [70, () => $t`יותר חם מקר`], [50, () => $t`חצי חם, חצי קר`], [35, () => $t`יותר קר מחם`]];
+  const tapAngle = (i) => -64 + 32 * i; // degrees from straight up
+  const tapMix = (i) => `color-mix(in srgb, var(--hot) ${100 - 25 * i}%, var(--accent))`;
+  function tapHtml() {
+    const at = (i, r) => { const a = tapAngle(i) * Math.PI / 180; return [130 + r * Math.sin(a), 122 - r * Math.cos(a)].map(v => v.toFixed(1)); };
+    const i = sheet.tap ?? 2, [x0, y0] = at(0, 92), [x4, y4] = at(4, 92);
+    return `<div class="tap${sheet.tap == null ? ' unset' : ''}" id="tap" role="slider" tabindex="0" aria-label="${$t`ידית הברז`}" aria-valuemin="0" aria-valuemax="4" aria-valuenow="${i}" aria-valuetext="${sheet.tap == null ? '' : TAP[i][1]()}">
+      <svg viewBox="0 20 260 180" aria-hidden="true">
+        <defs><linearGradient id="tapG"><stop offset="0" stop-color="var(--hot)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs>
+        <path d="M${x0} ${y0}A92 92 0 0 1 ${x4} ${y4}" fill="none" stroke="url(#tapG)" stroke-width="12" stroke-linecap="round"/>
+        ${TAP.map((_, k) => { const [x, y] = at(k, 92); return `<circle cx="${x}" cy="${y}" r="4" fill="var(--surface)"/>`; }).join('')}
+        <text x="24" y="122" text-anchor="middle" fill="var(--hot)">${$t`חם`}</text><text x="236" y="122" text-anchor="middle" fill="var(--accent)">${$t`קר`}</text>
+        <rect x="62" y="108" width="136" height="32" rx="16" class="metal"/>
+        <path d="M116 138h28v16a8 8 0 0 1-8 8h-12a8 8 0 0 1-8-8z" class="metal"/>
+        <g class="drops" style="fill:${tapMix(i)}"><path d="M122 172q-5 8 0 11q5-3 0-11zM138 172q-5 8 0 11q5-3 0-11zM130 186q-5 8 0 11q5-3 0-11z"/></g>
+        <g class="lever" style="transform:rotate(${tapAngle(i)}deg)"><rect x="121" y="44" width="18" height="80" rx="9" class="metal"/><circle cx="130" cy="54" r="5" style="fill:${tapMix(i)}"/></g>
+        <circle cx="130" cy="122" r="21" class="metal"/>
+      </svg></div>
+      <p class="tap-say" id="tapSay" aria-live="polite">${sheet.tap == null ? $t`מזיזים את הידית למקום שבו סיימתם` : TAP[i][1]()}</p>
+      <button type="button" class="big-btn primary" id="tapOk" data-sheet-out="tap" ${sheet.tap == null ? 'disabled' : ''}>${$t`זה המצב – לרשום`}</button>`;
+  }
+  function setTap(i) {
+    i = Math.max(0, Math.min(TAP.length - 1, i));
+    const el = $('tap');
+    if (!el || (sheet.tap === i)) return;
+    sheet.tap = i;
+    el.classList.remove('unset');
+    el.setAttribute('aria-valuenow', i); el.setAttribute('aria-valuetext', TAP[i][1]());
+    el.querySelector('.lever').style.transform = `rotate(${tapAngle(i)}deg)`;
+    el.querySelectorAll('.drops, .lever circle').forEach(x => { x.style.fill = tapMix(i); });
+    $('tapSay').textContent = TAP[i][1]();
+    $('tapOk').disabled = false;
+  }
+  const tapFrom = (e) => { // the stop nearest to where the finger is, by its angle around the handle's axis
+    const r = $('tap').querySelector('svg').getBoundingClientRect(), k = r.width / 260;
+    const a = Math.atan2(e.clientX - r.left - 130 * k, Math.max(1, r.top + (122 - 20) * k - e.clientY)) * 180 / Math.PI;
+    setTap(Math.round((a + 64) / 32));
+  };
+  document.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest?.('#tap');
+    if (!el) return;
+    try { el.setPointerCapture(e.pointerId); } catch { /* the pointer is gone already */ }
+    tapFrom(e);
+  });
+  document.addEventListener('pointermove', (e) => { if (e.buttons && e.target.closest?.('#tap')) tapFrom(e); });
+  document.addEventListener('keydown', (e) => {
+    if (e.target.id !== 'tap') return;
+    const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
+    if (d) { e.preventDefault(); setTap(sheet.tap == null ? 2 : sheet.tap + d); }
+  });
 
   const withDudush = (d, html) => {
     html = html.replace(/<div class="done-ic">[\s\S]*?<\/svg><\/div>/, `<div class="done-ic dudush">${tankSvg(d.T1 ?? d.T0, null, 'happy')}</div>`);
@@ -1759,6 +1816,8 @@
   }
 
   function logShower(outcome) {
+    const tap = outcome === 'tap' ? TAP[sheet.tap][0] : null;
+    if (tap) outcome = tap === 100 ? 'edge' : 'plenty';
     const v = sheet.editTime && $('sheetTime') && $('sheetTime').value;
     const t = v ? Date.parse(v + ':00Z') - wx.off : Date.now();
     const pre = [];
@@ -1771,7 +1830,7 @@
       welcome.open = false;
     }
     const k0 = knowledge().pct, money0 = savedNow(Date.now());
-    const l = { id: uid(), member: id, t, outcome };
+    const l = { id: uid() + (tap ? '~t' + tap : ''), member: id, t, outcome };
     const ctx = { l, pre, k0, money0 };
     if (missedRun(l)) { // ask before learning from it; the shower itself is kept already, whatever happens to the question
       store.set('hwm.missedAsk', dayStart(Date.now()));
