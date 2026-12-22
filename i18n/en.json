@@ -520,5 +520,10 @@
  "זו הערכה כללית – פרטים": "This is a rough estimate – details",
  "טיפ: מקלחת ביום במקום בערב": "Tip: shower by day instead of in the evening",
  "איך זה עובד?": "How does it work?",
- "איך זה מחושב?": "How is it calculated?"
+ "איך זה מחושב?": "How is it calculated?",
+ "היו מים חמים? הפתעתם אותי!": "Hot water? You surprised me!",
+ "לפי החישוב שלי, הדוד לא היה אמור להיות מספיק חם. הדלקתם אותו לפני המקלחת ושכחתם לרשום?": "By my calculation the tank shouldn't have been hot enough. Was the heater on before the shower, and nobody logged it?",
+ "כן, הוא דלק:": "Yes, it was on for:",
+ "לא הדלקנו": "No, it wasn't on",
+ "המקלחת כבר נרשמה. התשובה רק עוזרת לי ללמוד נכון.": "The shower is already logged. The answer just helps me learn correctly."
 }
