@@ -25,7 +25,7 @@
  },
  {
   "key": "📍 {0} · <button type=\"button\" id=\"editHome\" class=\"linkish\">שינוי מיקום הבית</button>",
-  "ctx": "family.js: if (!fp.hidden) fp.innerHTML = $t`📍 ${esc(HWM.loc.name)} · <button type=\"button\" id=\"editHome\" class=\"linkish\">שינוי מיקום הבית</button>`;"
+  "ctx": "family.js: if (!fp.hidden) fp.innerHTML = $t`📍 ${esc(HWM_PLACE(HWM.loc.name))} · <button type=\"button\" id=\"editHome\" class=\"linkish\">שינוי מיקום הבית</button>`;"
  },
  {
   "key": " · יש שינויים שממתינים לשליחה",
@@ -1373,11 +1373,11 @@
  },
  {
   "key": "📍 משתמש במיקום שלך",
-  "ctx": "index.html: const placeLabel = (l) => (l.geo ? $t`📍 משתמש במיקום שלך` : $t`📍 משתמש במיקום: ` + l.name);"
+  "ctx": "index.html: const placeLabel = (l) => (l.geo ? $t`📍 משתמש במיקום שלך` : $t`📍 משתמש במיקום: ` + HWM_PLACE(l.name));"
  },
  {
   "key": "📍 משתמש במיקום: ",
-  "ctx": "index.html: const placeLabel = (l) => (l.geo ? $t`📍 משתמש במיקום שלך` : $t`📍 משתמש במיקום: ` + l.name);"
+  "ctx": "index.html: const placeLabel = (l) => (l.geo ? $t`📍 משתמש במיקום שלך` : $t`📍 משתמש במיקום: ` + HWM_PLACE(l.name));"
  },
  {
   "key": "טוען נתונים…",
