@@ -206,7 +206,7 @@
     (slot || $('locHome')).appendChild(card);
     const fp = $('famPlace');
     fp.hidden = !(sync.conf && window.HWM && HWM.loc);
-    if (!fp.hidden) fp.innerHTML = $t`📍 ${esc(HWM.loc.name)} · <button type="button" id="editHome" class="linkish">שינוי מיקום הבית</button>`;
+    if (!fp.hidden) fp.innerHTML = $t`📍 ${esc(HWM_PLACE(HWM.loc.name))} · <button type="button" id="editHome" class="linkish">שינוי מיקום הבית</button>`;
   }
   document.addEventListener('click', (e) => {
     if (e.target.id !== 'editHome') return;

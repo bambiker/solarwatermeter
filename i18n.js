@@ -69,6 +69,13 @@
   // Moving between languages: the same page in the other language's folder (Hebrew at the root)
   const page = () => location.pathname.split('/').pop() || '';
   const urlFor = (l) => (lang === 'he' ? '' : '../') + (l === 'he' ? '' : l + '/') + page() + location.search + location.hash;
+  // A place saved as "my location" or "home" keeps the words of the language it was saved in (and a family shares
+  // it between phones in different languages), so show those two in the language of this page
+  const PLACES = {
+    "המיקום שלי": ["המיקום שלי", "My location", "موقعي", "Моё местоположение", "Η τοποθεσία μου", "Konumum", "Mein Standort", "Mi ubicación", "Minha localização", "Ma position", "La mia posizione", "我的位置", "मेरी लोकेशन"],
+    "הבית": ["הבית", "Home", "البيت", "Дом", "Σπίτι", "Ev", "Zuhause", "Casa", "La maison", "家", "घर"]
+  };
+  window.HWM_PLACE = (name) => { const k = Object.keys(PLACES).find(x => PLACES[x].includes(name)); return k ? D[k] || k : name; };
   window.HWM_LANGS = LANGS;
   window.HWM_LANG = lang;
   window.HWM_RTL = !!RTL[lang];
