@@ -1,42 +1,705 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bambiker.github.io/solarwatermeter/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/faq.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/contact.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/en/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/en/faq.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/en/contact.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/ar/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/ar/faq.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/ar/contact.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/ru/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/ru/faq.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/ru/contact.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/el/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/el/faq.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/el/contact.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/tr/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/tr/faq.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/tr/contact.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/de/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/de/faq.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/de/contact.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/es/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/es/faq.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/es/contact.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/pt/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/pt/faq.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/pt/contact.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/fr/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/fr/faq.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/fr/contact.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/it/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/it/faq.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/it/contact.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/zh/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/zh/faq.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/zh/contact.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/hi/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/hi/faq.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://bambiker.github.io/solarwatermeter/hi/contact.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://bambiker.github.io/solarwatermeter/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/faq.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/contact.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/en/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/en/faq.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/en/contact.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/ar/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/ar/faq.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/ar/contact.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/ru/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/ru/faq.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/ru/contact.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/el/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/el/faq.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/el/contact.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/tr/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/tr/faq.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/tr/contact.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/de/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/de/faq.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/de/contact.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/es/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/es/faq.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/es/contact.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/pt/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/pt/faq.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/pt/contact.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/fr/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/fr/faq.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/fr/contact.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/it/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/it/faq.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/it/contact.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/zh/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/zh/faq.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/zh/contact.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/hi/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/hi/faq.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/faq.html"/>
+  </url>
+  <url><loc>https://bambiker.github.io/solarwatermeter/hi/contact.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bambiker.github.io/solarwatermeter/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bambiker.github.io/solarwatermeter/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bambiker.github.io/solarwatermeter/ru/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://bambiker.github.io/solarwatermeter/el/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bambiker.github.io/solarwatermeter/tr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://bambiker.github.io/solarwatermeter/de/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bambiker.github.io/solarwatermeter/es/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://bambiker.github.io/solarwatermeter/pt/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bambiker.github.io/solarwatermeter/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://bambiker.github.io/solarwatermeter/it/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bambiker.github.io/solarwatermeter/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bambiker.github.io/solarwatermeter/hi/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/solarwatermeter/en/contact.html"/>
+  </url>
 </urlset>
