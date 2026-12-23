@@ -10,6 +10,7 @@ with only inline markup inside is one text (its inner HTML), plus Hebrew attribu
 Missing translations stay in Hebrew, so a page never breaks – `build` reports how many are missing.
 """
 import json
+from datetime import date
 import re
 import subprocess
 import sys
@@ -30,7 +31,7 @@ RTL = {'he', 'ar'}
 HTML_LANG = {'zh': 'zh-Hans', 'pt': 'pt-BR'}
 INLINE = {'a', 'b', 'strong', 'i', 'em', 'span', 'br', 'small', 'code', 'sup', 'sub', 'img', 'abbr', 'kbd', 'mark', 'u', 's', 'wbr', 'time', 'bdi', 'bdo'}
 ATTRS = ['alt', 'title', 'aria-label', 'placeholder', 'content', 'label']
-VERSION = '20270108a'
+VERSION = '20270109a'
 
 
 def soup(path):
@@ -50,7 +51,7 @@ def units(el, out):
             if HE.search(c) and el.name not in ('script', 'style'):
                 out.append(('text', c, c.strip()))
             continue
-        if c.name == 'style':
+        if c.name == 'style' or (c.name == 'nav' and 'langs' in c.get('class', [])):  # language names stay as they are
             continue
         if c.name == 'script':
             if c.get('type') == 'application/ld+json' and HE.search(c.string or '') and 'FAQPage' not in (c.string or ''):
@@ -125,22 +126,41 @@ def local(url):
 EXTRA_HREFLANG = {'pt': ['pt'], 'zh': ['zh']}
 
 
+def page_url(lang, name):
+    return f'{SITE}{"" if lang == "he" else lang + "/"}{"" if name == "index.html" else name}'
+
+
+def versions(name):
+    """(hreflang, address) of a page in every language."""
+    v = [(tag, page_url(l, name)) for l in LANGS for tag in [HTML_LANG.get(l, l)] + EXTRA_HREFLANG.get(l, [])]
+    return v + [('x-default', page_url('en', name))]  # a search in a language the site doesn't have gets English
+
+
 def alternates(name):
-    path = '' if name == 'index.html' else name
-    url = lambda l: f'{SITE}{"" if l == "he" else l + "/"}{path}'
-    links = [f'<link rel="alternate" hreflang="{tag}" href="{url(l)}">' for l in LANGS for tag in [HTML_LANG.get(l, l)] + EXTRA_HREFLANG.get(l, [])]
-    # a search in a language the site doesn't have gets English
-    links.append(f'<link rel="alternate" hreflang="x-default" href="{url("en")}">')
-    return '\n'.join(links)
+    return '\n'.join(f'<link rel="alternate" hreflang="{tag}" href="{url}">' for tag, url in versions(name))
+
+
+# Real links to every language: the picker at the top is a menu, which search engines don't open, so without these
+# they only ever found the Hebrew pages
+NAMES = dict(re.findall(r"(\w\w): '([^']+)'", (ROOT / 'i18n.js').read_text(encoding='utf-8').split('const LANGS = {')[1].split('}')[0]))
+
+
+def lang_links(name):
+    links = ' · '.join(f'<a href="{page_url(l, name)}" hreflang="{HTML_LANG.get(l, l)}" lang="{HTML_LANG.get(l, l)}">{NAMES[l]}</a>' for l in LANGS)
+    return f'<nav class="langs" data-pane="today" aria-label="Languages" style="margin-top:10px;font-size:.85rem;line-height:2"><details><summary style="cursor:pointer">🌐 Languages</summary>{links}</details></nav>\n'
 
 
 def add_alternates(html, name):
     html = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n', '', html)
+    html = re.sub(r'<nav class="langs".*?</nav>\n', '', html, flags=re.S)
+    html = html.replace('</main>', lang_links(name) + '</main>', 1)
     return html.replace('</head>', alternates(name) + '\n</head>', 1)
 
 
 def build_page(name, lang, D, missing):
     s = soup(ROOT / name)
+    for el in s.select('nav.langs'):  # add_alternates puts this page's own in
+        el.decompose()
     tr = lambda k: D.get(k) if D.get(k) else (missing.add(k) or k)
     for kind, node, key in units(s, []):
         if kind == 'text':
@@ -220,11 +240,13 @@ def build():
         (out / 'manifest.webmanifest').write_text(json.dumps(m, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         js_missing = len([k for k in sources if k not in D])
         print(f'{lang}: {len(D)}/{len(sources)} translated{f", {js_missing} missing" if js_missing else ""}')
-    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     pri = {'': ('weekly', '1.0'), 'faq.html': ('monthly', '0.8'), 'contact.html': ('yearly', '0.3')}
-    for u in [f'{SITE}{"" if n == "index.html" else n}' for n in PAGES] + urls:
-        f, pr = pri[u.rsplit('/', 1)[1]]
-        sm.append(f'  <url><loc>{u}</loc><changefreq>{f}</changefreq><priority>{pr}</priority></url>')
+    for u in [page_url('he', n) for n in PAGES] + urls:
+        last = u.rsplit('/', 1)[1]
+        f, pr = pri[last]
+        alt = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{tag}" href="{url}"/>' for tag, url in versions(last or 'index.html'))
+        sm.append(f'  <url><loc>{u}</loc><lastmod>{date.today()}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority>{alt}\n  </url>')
     sm.append('</urlset>')
     (ROOT / 'sitemap.xml').write_text('\n'.join(sm) + '\n', encoding='utf-8')
 
