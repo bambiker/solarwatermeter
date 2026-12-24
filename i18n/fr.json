@@ -133,7 +133,6 @@
  " (דלוק)": " (allumée)",
  " (לא נרשם כיבוי)": " (extinction non enregistrée)",
  "\n          <td>🔌 דוד חשמלי</td>\n          <td>{0} דק׳{1}</td>\n          <td><button type=\"button\" class=\"x\" data-del-boil=\"{2}\" aria-label=\"מחיקה\">✕</button></td>": "\n          <td>🔌 Résistance électrique</td>\n          <td>{0} min{1}</td>\n          <td><button type=\"button\" class=\"x\" data-del-boil=\"{2}\" aria-label=\"Supprimer\">✕</button></td>",
- "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>": "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>Quand</th><th>Qui / quoi</th><th>Résultat</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>",
  "<p class=\"note\">עוד לא נרשמו מקלחות. אחרי מקלחת לוחצים על \"התקלחתי\" בתחתית המסך.</p>": "<p class=\"note\">Aucune douche enregistrée pour l'instant. Après une douche, appuyez sur « Douche prise » en bas de l'écran.</p>",
  "\n        <p class=\"boiler-on\">🔥 הדוד דלוק מאז {0} ·\n          {1}</p>\n        <button type=\"button\" id=\"boilerOff\" class=\"primary\">כיביתי את הדוד</button>": "\n        <p class=\"boiler-on\">🔥 Résistance allumée depuis {0} ·\n          {1}</p>\n        <button type=\"button\" id=\"boilerOff\" class=\"primary\">J'ai éteint la résistance</button>",
  "<button type=\"button\" data-boil=\"{0}\">{1} דק׳</button>": "<button type=\"button\" data-boil=\"{0}\">{1} min</button>",
@@ -534,5 +533,9 @@
  "חם": "Chaud",
  "קר": "Froid",
  "מזיזים את הידית למקום שבו סיימתם": "Placez la manette là où vous avez fini",
- "זה המצב – לרשום": "C'était ça – noter"
+ "זה המצב – לרשום": "C'était ça – noter",
+ "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>{1}": "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>Quand</th><th>Qui / quoi</th><th>Résultat</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>{1}",
+ "טעיתם בתוצאה? לוחצים עליה ביומן ובוחרים אחרת.": "Résultat erroné ? Touchez-le dans le journal et choisissez-en un autre.",
+ "תוקן: {0} – {1}": "Corrigé : {0} – {1}",
+ "תיקון התוצאה": "Corriger le résultat"
 }

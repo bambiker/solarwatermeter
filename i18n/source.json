@@ -788,6 +788,14 @@
   "ctx": "family.js: const TAP = [[100, () => $t`עד הסוף על חם`], [85, () => $t`כמעט הכול חם, עם טיפה קר`], [70, () => $t`יותר חם מקר`], [50, () => $t`חצי חם, חצי קר`], [35, () => $t`יותר קר מחם`]];"
  },
  {
+  "key": "תיקון התוצאה",
+  "ctx": "family.js: return `<label class=\"log-pick\">${sayLog(l)}<select data-log-out=\"${esc(l.id)}\" aria-label=\"${$t`תיקון התוצאה`}\">"
+ },
+ {
+  "key": "תוקן: {0} – {1}",
+  "ctx": "family.js: undoable($t`תוקן: ${esc(member(l.member)?.name ?? '?')} – ${sayLog(l)}`, () => swap(l, old));"
+ },
+ {
   "key": "ידית הברז",
   "ctx": "family.js: return `<div class=\"tap${sheet.tap == null ? ' unset' : ''}\" id=\"tap\" role=\"slider\" tabindex=\"0\" aria-label=\"${$t`ידית הברז`}\" aria-valuemin=\"0\" aria-valuemax=\"4\" aria-valuenow=\"${i}\" aria-valuetext=\""
  },
@@ -968,12 +976,16 @@
   "ctx": "family.js: <td><button type=\"button\" class=\"x\" data-del-log=\"${l.id}\" aria-label=\"מחיקה\">✕</button></td>` : $t`"
  },
  {
-  "key": "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>",
+  "key": "טעיתם בתוצאה? לוחצים עליה ביומן ובוחרים אחרת.",
+  "ctx": "family.js: </tbody></table></div>${fam.logs.length ? `<p class=\"note\">${$t`טעיתם בתוצאה? לוחצים עליה ביומן ובוחרים אחרת.`}</p>` : ''}` : $t`<p class=\"note\">עוד לא נרשמו מקלחות. אחרי מקלחת לוחצים על \"התקלחתי\" בתח"
+ },
+ {
+  "key": "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>{1}",
   "ctx": "family.js: ${journal.length ? $t`<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>"
  },
  {
   "key": "<p class=\"note\">עוד לא נרשמו מקלחות. אחרי מקלחת לוחצים על \"התקלחתי\" בתחתית המסך.</p>",
-  "ctx": "family.js: </tbody></table></div>` : $t`<p class=\"note\">עוד לא נרשמו מקלחות. אחרי מקלחת לוחצים על \"התקלחתי\" בתחתית המסך.</p>`}"
+  "ctx": "family.js: </tbody></table></div>${fam.logs.length ? `<p class=\"note\">${$t`טעיתם בתוצאה? לוחצים עליה ביומן ובוחרים אחרת.`}</p>` : ''}` : $t`<p class=\"note\">עוד לא נרשמו מקלחות. אחרי מקלחת לוחצים על \"התקלחתי\" בתח"
  },
  {
   "key": "\n        <p class=\"boiler-on\">🔥 הדוד דלוק מאז {0} ·\n          {1}</p>\n        <button type=\"button\" id=\"boilerOff\" class=\"primary\">כיביתי את הדוד</button>",

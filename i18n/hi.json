@@ -133,7 +133,6 @@
  " (דלוק)": " (चालू)",
  " (לא נרשם כיבוי)": " (बंद करना दर्ज नहीं हुआ)",
  "\n          <td>🔌 דוד חשמלי</td>\n          <td>{0} דק׳{1}</td>\n          <td><button type=\"button\" class=\"x\" data-del-boil=\"{2}\" aria-label=\"מחיקה\">✕</button></td>": "\n          <td>🔌 गीज़र</td>\n          <td>{0} मिनट{1}</td>\n          <td><button type=\"button\" class=\"x\" data-del-boil=\"{2}\" aria-label=\"हटाएँ\">✕</button></td>",
- "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>": "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>कब</th><th>कौन / क्या</th><th>नतीजा</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>",
  "<p class=\"note\">עוד לא נרשמו מקלחות. אחרי מקלחת לוחצים על \"התקלחתי\" בתחתית המסך.</p>": "<p class=\"note\">अभी तक कोई नहाना दर्ज नहीं हुआ। नहाने के बाद स्क्रीन के नीचे \"नहा लिया\" दबाएँ।</p>",
  "\n        <p class=\"boiler-on\">🔥 הדוד דלוק מאז {0} ·\n          {1}</p>\n        <button type=\"button\" id=\"boilerOff\" class=\"primary\">כיביתי את הדוד</button>": "\n        <p class=\"boiler-on\">🔥 गीज़र {0} से चालू है ·\n          {1}</p>\n        <button type=\"button\" id=\"boilerOff\" class=\"primary\">गीज़र बंद कर दिया</button>",
  "<button type=\"button\" data-boil=\"{0}\">{1} דק׳</button>": "<button type=\"button\" data-boil=\"{0}\">{1} मिनट</button>",
@@ -534,5 +533,9 @@
  "חם": "गर्म",
  "קר": "ठंडा",
  "מזיזים את הידית למקום שבו סיימתם": "हैंडल को वहाँ ले जाएँ जहाँ आपने नहाना ख़त्म किया",
- "זה המצב – לרשום": "यही था – दर्ज करें"
+ "זה המצב – לרשום": "यही था – दर्ज करें",
+ "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>{1}": "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>कब</th><th>कौन / क्या</th><th>नतीजा</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>{1}",
+ "טעיתם בתוצאה? לוחצים עליה ביומן ובוחרים אחרת.": "नतीजा गलत है? डायरी में उस पर टैप करें और दूसरा चुनें।",
+ "תוקן: {0} – {1}": "सुधारा गया: {0} – {1}",
+ "תיקון התוצאה": "नतीजा सुधारें"
 }

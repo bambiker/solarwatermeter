@@ -133,7 +133,6 @@
  " (דלוק)": " (açık)",
  " (לא נרשם כיבוי)": " (kapatma kaydedilmedi)",
  "\n          <td>🔌 דוד חשמלי</td>\n          <td>{0} דק׳{1}</td>\n          <td><button type=\"button\" class=\"x\" data-del-boil=\"{2}\" aria-label=\"מחיקה\">✕</button></td>": "\n          <td>🔌 Rezistans</td>\n          <td>{0} dk{1}</td>\n          <td><button type=\"button\" class=\"x\" data-del-boil=\"{2}\" aria-label=\"Sil\">✕</button></td>",
- "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>": "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>Ne zaman</th><th>Kim / Ne</th><th>Sonuç</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>",
  "<p class=\"note\">עוד לא נרשמו מקלחות. אחרי מקלחת לוחצים על \"התקלחתי\" בתחתית המסך.</p>": "<p class=\"note\">Henüz duş kaydedilmedi. Duştan sonra ekranın altındaki \"Duş aldım\" düğmesine basın.</p>",
  "\n        <p class=\"boiler-on\">🔥 הדוד דלוק מאז {0} ·\n          {1}</p>\n        <button type=\"button\" id=\"boilerOff\" class=\"primary\">כיביתי את הדוד</button>": "\n        <p class=\"boiler-on\">🔥 Rezistans açık, başlangıç: {0} ·\n          {1}</p>\n        <button type=\"button\" id=\"boilerOff\" class=\"primary\">Rezistansı kapattım</button>",
  "<button type=\"button\" data-boil=\"{0}\">{1} דק׳</button>": "<button type=\"button\" data-boil=\"{0}\">{1} dk</button>",
@@ -534,5 +533,9 @@
  "חם": "Sıcak",
  "קר": "Soğuk",
  "מזיזים את הידית למקום שבו סיימתם": "Kolu bitirdiğiniz yere getirin",
- "זה המצב – לרשום": "Böyleydi – kaydet"
+ "זה המצב – לרשום": "Böyleydi – kaydet",
+ "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>{1}": "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>Ne zaman</th><th>Kim / Ne</th><th>Sonuç</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>{1}",
+ "טעיתם בתוצאה? לוחצים עליה ביומן ובוחרים אחרת.": "Sonuç yanlış mı? Günlükte üzerine dokunup başka birini seçin.",
+ "תוקן: {0} – {1}": "Düzeltildi: {0} – {1}",
+ "תיקון התוצאה": "Sonucu düzelt"
 }

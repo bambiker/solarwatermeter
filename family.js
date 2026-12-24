@@ -1727,6 +1727,35 @@
   // anything colder, that there was heat to spare. The exact place is kept at the end of the log's id ("…~t70": the
   // share of hot), which shared journals pass on as is. Learning doesn't use it: on simulated homes it didn't help.
   const TAP = [[100, () => $t`עד הסוף על חם`], [85, () => $t`כמעט הכול חם, עם טיפה קר`], [70, () => $t`יותר חם מקר`], [50, () => $t`חצי חם, חצי קר`], [35, () => $t`יותר קר מחם`]];
+  // A logged result as one of the seven answers: a place on the line (0–4), 'partial' or 'none'. Showers logged before
+  // the line have no place: "just enough" is all the way to hot, and "with cold to spare" stays in its own words (null)
+  const TAP_ID = /~t(\d+)$/;
+  const answerOf = (l) => {
+    if (l.outcome === 'partial' || l.outcome === 'none') return l.outcome;
+    if (l.outcome === 'edge') return 0;
+    const m = TAP_ID.exec(l.id), i = m ? TAP.findIndex(x => x[0] === +m[1]) : -1;
+    return i >= 0 ? i : null;
+  };
+  const sayLog = (l) => { const a = answerOf(l); return typeof a === 'number' ? TAP[a][1]() : OUT[l.outcome].t; };
+  const logIcon = (l) => { const a = answerOf(l); return typeof a === 'number' ? `<i class="tap-dot" style="background:${tapMix(a)}"></i>` : OUT[l.outcome].i; };
+  // the result in the journal, with the phone's own list over it to correct it
+  function logPick(l) {
+    const a = answerOf(l), opt = (v, t) => `<option value="${v}"${v === a ? ' selected' : ''}>${t}</option>`;
+    return `<label class="log-pick">${sayLog(l)}<select data-log-out="${esc(l.id)}" aria-label="${$t`תיקון התוצאה`}">
+      ${a === null ? `<option value="" selected>${OUT[l.outcome].t}</option>` : ''}${TAP.map((x, i) => opt(i, x[1]())).join('')}${['partial', 'none'].map(k => opt(k, OUT[k].b)).join('')}</select></label>`;
+  }
+  function correctLog(id, v) {
+    const old = fam.logs.find(l => l.id === id);
+    if (!old || v === '') return;
+    const bad = v === 'partial' || v === 'none', share = bad ? null : TAP[+v][0];
+    const l = Object.assign({}, old, { id: old.id.replace(TAP_ID, '') + (bad ? '' : '~t' + share), outcome: bad ? v : share === 100 ? 'edge' : 'plenty' });
+    const swap = (from, to) => { // taken out and put back in, which every copy of the shared journal understands
+      fam.logs = fam.logs.filter(x => x.id !== from.id).concat(to);
+      commit([{ op: 'delLog', id: from.id }, { op: 'log', l: to }, ...fit()]);
+    };
+    swap(old, l);
+    undoable($t`תוקן: ${esc(member(l.member)?.name ?? '?')} – ${sayLog(l)}`, () => swap(l, old));
+  }
   const tapX = (i) => 24 + 63 * i; // the stops along the line, in its 300-wide drawing
   const tapMix = (i) => ['#e8622c', '#ec9460', '#c4ada8', '#86a5d3', '#3b78cf'][i];
   function tapHtml() {
@@ -1797,7 +1826,7 @@
       left += p.total && !ok ? $t`<p>מה נשאר עכשיו: <b>אין מים חמים</b> למי שעוד לא התקלח – צריך להדליק דוד.</p>` : $t`<p>מה נשאר עכשיו: ${p.total ? $t`יספיק ל-<b>${ltr(ok)} מתוך ${ltr(p.total)}</b> שעוד לא התקלחו` : anonShowers(p.S0) ? $t`יספיק לעוד <b>~${ltr(anonShowers(p.S0))} מקלחות</b>` : $t`<b>אין עוד מים חמים</b> בלי להדליק דוד`}.</p>`;
     }
     return withDudush(d, $t`<div class="done-ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <div class="done-h"><h2>נרשם, תודה!</h2><p class="note">${esc(d.name)} · ${dayWord(d.t, now)} ${ltr(hhmm(d.t))} · ${OUT[d.outcome].t}</p></div>
+      <div class="done-h"><h2>נרשם, תודה!</h2><p class="note">${esc(d.name)} · ${dayWord(d.t, now)} ${ltr(hhmm(d.t))} · ${sayLog(d.l)}</p></div>
       <div class="learned">
         <b>💡 ${same ? $t`זה תואם את מה שכבר למדנו` : $t`למדתי משהו חדש`}</b>
         ${same ? '' : `<p>${esc(d.lesson)}</p>`}
@@ -1872,7 +1901,7 @@
     // about shower temperature however hot it was thought to be; only "added cold water" keeps the earlier heat
     const T1 = run(l.t + 60000).T;
     const money1 = savedNow(Date.now()), reached = GOALS.filter(g => money0 < g && money1 >= g).pop() || null;
-    sheet.done = { name: m.name, generic: isGeneric(m), t, outcome, T0, T1, lesson: text, k0, k1: knowledge().pct, reached };
+    sheet.done = { l, name: m.name, generic: isGeneric(m), t, outcome, T0, T1, lesson: text, k0, k1: knowledge().pct, reached };
     renderSheet();
   }
 
@@ -2030,12 +2059,12 @@
       ${journal.length ? $t`<div class="log-scroll" id="journal"><table class="logs"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>
         ${journal.map(({ t, l, b }) => `<tr class="${b ? 'boil-row' : ''}"><td>${dayWord(t, now)} ${ltr(hhmm(t))}</td>${l ? $t`
           <td>${esc(member(l.member)?.name ?? '?')}${l.boiler ? ' 🔌' : ''}</td>
-          <td style="color:${OUT[l.outcome].c}">${OUT[l.outcome].i} ${OUT[l.outcome].t}</td>
+          <td style="color:${typeof answerOf(l) === 'number' ? 'var(--ink)' : OUT[l.outcome].c}">${logIcon(l)} ${logPick(l)}</td>
           <td><button type="button" class="x" data-del-log="${l.id}" aria-label="מחיקה">✕</button></td>` : $t`
           <td>🔌 דוד חשמלי</td>
           <td>${ltr(mins(b))} דק׳${b.min == null ? (b === active ? $t` (דלוק)` : $t` (לא נרשם כיבוי)`) : b === active ? $t` (דלוק)` : ''}</td>
           <td><button type="button" class="x" data-del-boil="${b.id}" aria-label="מחיקה">✕</button></td>`}</tr>`).join('')}
-      </tbody></table></div>` : $t`<p class="note">עוד לא נרשמו מקלחות. אחרי מקלחת לוחצים על "התקלחתי" בתחתית המסך.</p>`}
+      </tbody></table></div>${fam.logs.length ? `<p class="note">${$t`טעיתם בתוצאה? לוחצים עליה ביומן ובוחרים אחרת.`}</p>` : ''}` : $t`<p class="note">עוד לא נרשמו מקלחות. אחרי מקלחת לוחצים על "התקלחתי" בתחתית המסך.</p>`}
     </section>
 
     <section class="card fam" id="boilerCard" data-pane="log">
@@ -2281,7 +2310,7 @@
       let best = pts[0];
       pts.forEach(q => { if (Math.abs(q.t - t) < Math.abs(best.t - t)) best = q; });
       cross.setAttribute('x1', x(best.t)); cross.setAttribute('x2', x(best.t)); cross.setAttribute('visibility', 'visible');
-      const lg = (best.log ? `<br>${esc(member(best.log.member)?.name ?? '?')}: ${OUT[best.log.outcome].t}` : '') +
+      const lg = (best.log ? `<br>${esc(member(best.log.member)?.name ?? '?')}: ${sayLog(best.log)}` : '') +
         (overlap(spans, best.t, best.t + 1) ? $t`<br>🔌 דוד חשמלי דלוק` : '');
       tip.innerHTML = `<b>${dayWord(best.t, now)} ${ltr(hhmm(best.t))}</b>${best.t > now ? $t` (תחזית)` : ''}<br>${ltr('~' + fmt(best.T) + '°C')}${lg}`;
       tip.style.display = 'block';
@@ -2548,6 +2577,7 @@
     const el = e.target;
     if (!$('family').contains(el)) return;
     const row = el.closest('tr[data-id]');
+    if (el.dataset.logOut) { correctLog(el.dataset.logOut, el.value); return; }
     if (el.dataset.cfg) {
       const k = el.dataset.cfg;
       let v = null;

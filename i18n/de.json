@@ -133,7 +133,6 @@
  " (דלוק)": " (an)",
  " (לא נרשם כיבוי)": " (Ausschalten nicht eingetragen)",
  "\n          <td>🔌 דוד חשמלי</td>\n          <td>{0} דק׳{1}</td>\n          <td><button type=\"button\" class=\"x\" data-del-boil=\"{2}\" aria-label=\"מחיקה\">✕</button></td>": "\n          <td>🔌 Heizstab</td>\n          <td>{0} Min.{1}</td>\n          <td><button type=\"button\" class=\"x\" data-del-boil=\"{2}\" aria-label=\"Löschen\">✕</button></td>",
- "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>": "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>Wann</th><th>Wer / Was</th><th>Ergebnis</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>",
  "<p class=\"note\">עוד לא נרשמו מקלחות. אחרי מקלחת לוחצים על \"התקלחתי\" בתחתית המסך.</p>": "<p class=\"note\">Noch keine Duschen eingetragen. Nach dem Duschen unten auf „Geduscht“ tippen.</p>",
  "\n        <p class=\"boiler-on\">🔥 הדוד דלוק מאז {0} ·\n          {1}</p>\n        <button type=\"button\" id=\"boilerOff\" class=\"primary\">כיביתי את הדוד</button>": "\n        <p class=\"boiler-on\">🔥 Heizstab an seit {0} ·\n          {1}</p>\n        <button type=\"button\" id=\"boilerOff\" class=\"primary\">Heizstab ausgeschaltet</button>",
  "<button type=\"button\" data-boil=\"{0}\">{1} דק׳</button>": "<button type=\"button\" data-boil=\"{0}\">{1} Min.</button>",
@@ -534,5 +533,9 @@
  "חם": "Heiß",
  "קר": "Kalt",
  "מזיזים את הידית למקום שבו סיימתם": "Den Hebel dorthin schieben, wo er am Ende stand",
- "זה המצב – לרשום": "So war es – eintragen"
+ "זה המצב – לרשום": "So war es – eintragen",
+ "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>{1}": "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>Wann</th><th>Wer / Was</th><th>Ergebnis</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>{1}",
+ "טעיתם בתוצאה? לוחצים עליה ביומן ובוחרים אחרת.": "Falsches Ergebnis? Im Tagebuch darauf tippen und ein anderes wählen.",
+ "תוקן: {0} – {1}": "Korrigiert: {0} – {1}",
+ "תיקון התוצאה": "Ergebnis korrigieren"
 }
