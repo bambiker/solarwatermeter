@@ -133,7 +133,6 @@
  " (דלוק)": " (αναμμένος)",
  " (לא נרשם כיבוי)": " (δεν καταγράφηκε σβήσιμο)",
  "\n          <td>🔌 דוד חשמלי</td>\n          <td>{0} דק׳{1}</td>\n          <td><button type=\"button\" class=\"x\" data-del-boil=\"{2}\" aria-label=\"מחיקה\">✕</button></td>": "\n          <td>🔌 Θερμοσίφωνας</td>\n          <td>{0} λεπ.{1}</td>\n          <td><button type=\"button\" class=\"x\" data-del-boil=\"{2}\" aria-label=\"Διαγραφή\">✕</button></td>",
- "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>": "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>Πότε</th><th>Ποιος / τι</th><th>Αποτέλεσμα</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>",
  "<p class=\"note\">עוד לא נרשמו מקלחות. אחרי מקלחת לוחצים על \"התקלחתי\" בתחתית המסך.</p>": "<p class=\"note\">Δεν έχουν καταγραφεί ακόμα ντους. Μετά το ντους πατάτε «Έκανα ντους» κάτω στην οθόνη.</p>",
  "\n        <p class=\"boiler-on\">🔥 הדוד דלוק מאז {0} ·\n          {1}</p>\n        <button type=\"button\" id=\"boilerOff\" class=\"primary\">כיביתי את הדוד</button>": "\n        <p class=\"boiler-on\">🔥 Ο θερμοσίφωνας είναι αναμμένος από τις {0} ·\n          {1}</p>\n        <button type=\"button\" id=\"boilerOff\" class=\"primary\">Έκλεισα τον θερμοσίφωνα</button>",
  "<button type=\"button\" data-boil=\"{0}\">{1} דק׳</button>": "<button type=\"button\" data-boil=\"{0}\">{1} λεπ.</button>",
@@ -534,5 +533,9 @@
  "חם": "Ζεστό",
  "קר": "Κρύο",
  "מזיזים את הידית למקום שבו סיימתם": "Μετακινήστε τη λαβή εκεί που τελειώσατε",
- "זה המצב – לרשום": "Εκεί ήταν – καταγραφή"
+ "זה המצב – לרשום": "Εκεί ήταν – καταγραφή",
+ "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>{1}": "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>Πότε</th><th>Ποιος / τι</th><th>Αποτέλεσμα</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>{1}",
+ "טעיתם בתוצאה? לוחצים עליה ביומן ובוחרים אחרת.": "Λάθος αποτέλεσμα; Πατήστε το στο ημερολόγιο και διαλέξτε άλλο.",
+ "תוקן: {0} – {1}": "Διορθώθηκε: {0} – {1}",
+ "תיקון התוצאה": "Διόρθωση αποτελέσματος"
 }

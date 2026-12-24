@@ -133,7 +133,6 @@
  " (דלוק)": "（开着）",
  " (לא נרשם כיבוי)": "（没记录关闭）",
  "\n          <td>🔌 דוד חשמלי</td>\n          <td>{0} דק׳{1}</td>\n          <td><button type=\"button\" class=\"x\" data-del-boil=\"{2}\" aria-label=\"מחיקה\">✕</button></td>": "\n          <td>🔌 电加热</td>\n          <td>{0}分钟{1}</td>\n          <td><button type=\"button\" class=\"x\" data-del-boil=\"{2}\" aria-label=\"删除\">✕</button></td>",
- "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>": "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>时间</th><th>谁 / 什么</th><th>结果</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>",
  "<p class=\"note\">עוד לא נרשמו מקלחות. אחרי מקלחת לוחצים על \"התקלחתי\" בתחתית המסך.</p>": "<p class=\"note\">还没有洗澡记录。洗完澡后点屏幕底部的“我洗完了”。</p>",
  "\n        <p class=\"boiler-on\">🔥 הדוד דלוק מאז {0} ·\n          {1}</p>\n        <button type=\"button\" id=\"boilerOff\" class=\"primary\">כיביתי את הדוד</button>": "\n        <p class=\"boiler-on\">🔥 电加热从{0}开始开着 ·\n          {1}</p>\n        <button type=\"button\" id=\"boilerOff\" class=\"primary\">我关了电加热</button>",
  "<button type=\"button\" data-boil=\"{0}\">{1} דק׳</button>": "<button type=\"button\" data-boil=\"{0}\">{1}分钟</button>",
@@ -534,5 +533,9 @@
  "חם": "热",
  "קר": "冷",
  "מזיזים את הידית למקום שבו סיימתם": "把手柄移到您结束时的位置",
- "זה המצב – לרשום": "就是这样 – 记录"
+ "זה המצב – לרשום": "就是这样 – 记录",
+ "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>{1}": "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>时间</th><th>谁 / 什么</th><th>结果</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>{1}",
+ "טעיתם בתוצאה? לוחצים עליה ביומן ובוחרים אחרת.": "结果记错了？在日志中点一下，再选另一个。",
+ "תוקן: {0} – {1}": "已更正：{0} – {1}",
+ "תיקון התוצאה": "更正结果"
 }

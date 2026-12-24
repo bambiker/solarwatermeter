@@ -133,7 +133,6 @@
  " (דלוק)": " (on)",
  " (לא נרשם כיבוי)": " (switch-off not logged)",
  "\n          <td>🔌 דוד חשמלי</td>\n          <td>{0} דק׳{1}</td>\n          <td><button type=\"button\" class=\"x\" data-del-boil=\"{2}\" aria-label=\"מחיקה\">✕</button></td>": "\n          <td>🔌 Electric heater</td>\n          <td>{0} min{1}</td>\n          <td><button type=\"button\" class=\"x\" data-del-boil=\"{2}\" aria-label=\"Delete\">✕</button></td>",
- "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>": "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>When</th><th>Who / what</th><th>Result</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>",
  "<p class=\"note\">עוד לא נרשמו מקלחות. אחרי מקלחת לוחצים על \"התקלחתי\" בתחתית המסך.</p>": "<p class=\"note\">No showers logged yet. After a shower, tap “I showered” at the bottom of the screen.</p>",
  "\n        <p class=\"boiler-on\">🔥 הדוד דלוק מאז {0} ·\n          {1}</p>\n        <button type=\"button\" id=\"boilerOff\" class=\"primary\">כיביתי את הדוד</button>": "\n        <p class=\"boiler-on\">🔥 Heater on since {0} ·\n          {1}</p>\n        <button type=\"button\" id=\"boilerOff\" class=\"primary\">I switched off the heater</button>",
  "<button type=\"button\" data-boil=\"{0}\">{1} דק׳</button>": "<button type=\"button\" data-boil=\"{0}\">{1} min</button>",
@@ -534,5 +533,9 @@
  "חם": "Hot",
  "קר": "Cold",
  "מזיזים את הידית למקום שבו סיימתם": "Move the handle to where you finished",
- "זה המצב – לרשום": "That's it – log it"
+ "זה המצב – לרשום": "That's it – log it",
+ "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>{1}": "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>When</th><th>Who / what</th><th>Result</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>{1}",
+ "טעיתם בתוצאה? לוחצים עליה ביומן ובוחרים אחרת.": "Wrong result? Tap it in the log and pick another.",
+ "תוקן: {0} – {1}": "Corrected: {0} – {1}",
+ "תיקון התוצאה": "Correct the result"
 }

@@ -133,7 +133,6 @@
  " (דלוק)": " (включён)",
  " (לא נרשם כיבוי)": " (выключение не записано)",
  "\n          <td>🔌 דוד חשמלי</td>\n          <td>{0} דק׳{1}</td>\n          <td><button type=\"button\" class=\"x\" data-del-boil=\"{2}\" aria-label=\"מחיקה\">✕</button></td>": "\n          <td>🔌 Электрический бойлер</td>\n          <td>{0} мин{1}</td>\n          <td><button type=\"button\" class=\"x\" data-del-boil=\"{2}\" aria-label=\"Удалить\">✕</button></td>",
- "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>": "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>Когда</th><th>Кто / что</th><th>Результат</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>",
  "<p class=\"note\">עוד לא נרשמו מקלחות. אחרי מקלחת לוחצים על \"התקלחתי\" בתחתית המסך.</p>": "<p class=\"note\">Пока нет записанных душей. После душа нажмите «Душ принят» внизу экрана.</p>",
  "\n        <p class=\"boiler-on\">🔥 הדוד דלוק מאז {0} ·\n          {1}</p>\n        <button type=\"button\" id=\"boilerOff\" class=\"primary\">כיביתי את הדוד</button>": "\n        <p class=\"boiler-on\">🔥 Бойлер включён с {0} ·\n          {1}</p>\n        <button type=\"button\" id=\"boilerOff\" class=\"primary\">Выключили бойлер</button>",
  "<button type=\"button\" data-boil=\"{0}\">{1} דק׳</button>": "<button type=\"button\" data-boil=\"{0}\">{1} мин</button>",
@@ -534,5 +533,9 @@
  "חם": "Гор.",
  "קר": "Хол.",
  "מזיזים את הידית למקום שבו סיימתם": "Поверните ручку туда, где закончили",
- "זה המצב – לרשום": "Так и было – записать"
+ "זה המצב – לרשום": "Так и было – записать",
+ "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>מתי</th><th>מי / מה</th><th>תוצאה</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>{1}": "<div class=\"log-scroll\" id=\"journal\"><table class=\"logs\"><thead><tr><th>Когда</th><th>Кто / что</th><th>Результат</th><th></th></tr></thead><tbody>\n        {0}\n      </tbody></table></div>{1}",
+ "טעיתם בתוצאה? לוחצים עליה ביומן ובוחרים אחרת.": "Ошиблись с результатом? Нажмите на него в дневнике и выберите другой.",
+ "תוקן: {0} – {1}": "Исправлено: {0} – {1}",
+ "תיקון התוצאה": "Исправить результат"
 }
