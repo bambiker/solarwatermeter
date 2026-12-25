@@ -12,8 +12,8 @@
   gtag('config', 'G-C3D1WL4QBC');
 </script>
 <meta charset="utf-8"/>
-<script src="../i18n/el.js?v=20270111a"></script>
-<script src="../i18n.js?v=20270111a"></script>
+<script src="../i18n/el.js?v=20270112a"></script>
+<script src="../i18n.js?v=20270112a"></script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Πότε να ανάψετε τον θερμοσίφωνα; Υπολογιστής ηλιακού με βάση τον καιρό | Doodush</title>
 <meta content="Πόσα ζεστά ντους θα έχει απόψε ο ηλιακός σας; Δωρεάν υπολογιστής με βάση τον ήλιο και τα σύννεφα στην περιοχή σας: πόσα λεπτά να ανάψετε τον θερμοσίφωνα, πότε συμφέρει να κάνετε ντους – και μαθαίνει τον ηλιακό και την οικογένειά σας." name="description"/>
@@ -212,6 +212,12 @@
   .out-btns button { padding: 10px 14px; font-weight: 600; }
   .logs, .members { margin-top: 12px; }
   .members input:not([type=checkbox]) { width: 100%; min-width: 60px; }
+  .members, .members thead, .members tbody { display: block; }
+  /* the shower, in words, gets a line of its own under the name */
+  .members tr { display: grid; grid-template-columns: 1fr 66px 66px 40px 40px; align-items: center; border-bottom: 1px solid var(--line); }
+  .members th, .members td { border: 0; min-width: 0; }
+  .members td:nth-child(2) { order: 1; grid-column: 1 / -1; padding-top: 0; }
+  .members :is(th, td):nth-last-child(-n+4) { text-align: center; padding-inline: 2px; }
   .add-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .x { padding: 2px 8px; color: var(--ink-3); }
   .x.arm { color: var(--surface); background: var(--bad); border-color: var(--bad); font-weight: 700; white-space: nowrap; }
@@ -1027,7 +1033,7 @@
   })();
 </script>
 <!-- ?v= changes with each release, so a phone never pairs a new page with an old cached script -->
-<script src="../config.js?v=20270111a"></script>
-<script src="../family.js?v=20270111a"></script>
+<script src="../config.js?v=20270112a"></script>
+<script src="../family.js?v=20270112a"></script>
 </body>
 </html>

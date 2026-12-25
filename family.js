@@ -787,6 +787,19 @@
   // Share of a hot (60°C) tank one shower takes, at this season's shower and mains temperatures
   const share = (m) => Math.round(need(m) * (tsh() - tin()) / Math.max(1, 60 - tin()) / cfg.liters * 100);
 
+  // A person's shower in words: its size beside a usual one, and how many like it a hot (60°C) tank gives in a row
+  const HOT_TANK = 60, MANY = 9;
+  const showerSize = (m) => { const r = need(m) / cfg.perPerson; return r > 1.2 ? $t`מקלחת ארוכה` : r < 0.8 ? $t`מקלחת קצרה` : $t`מקלחת רגילה`; };
+  function showersInHotTank(m) {
+    let T = tank(HOT_TANK), n = 0;
+    for (; n < MANY; n++) { const D = drawS(T, need(m)); if (D.end < tsh()) break; T = D.S; }
+    return n;
+  }
+  function showerSays(m) {
+    const n = showersInHotTank(m);
+    return n >= MANY ? $t`דוד חם מספיק להרבה כאלה` : n > 1 ? $t`דוד חם מספיק ל-${ltr(n)} כאלה` : n ? $t`דוד חם מספיק לאחת כזו` : $t`גם דוד חם לא מספיק לה עד הסוף`;
+  }
+
   // What a newly logged shower taught the model, in words
   function lesson(before, l) {
     const m = member(l.member);
@@ -2093,10 +2106,10 @@
       <summary>👨‍👩‍👧 בני המשפחה</summary>
       <p class="note">לא צריך לדעת כלום על הדוד. אחרי כל מקלחת רושמים אם היו מים חמים עד הסוף, והאתר לומד כמה כל אחד צורך ביחס לדוד שלכם – לפי מי התקלח לפניו ולפי השמש באותו יום. עד שיש מספיק מקלחות משתמשים בהערכה זהירה של ${Math.round(cfg.perPerson * NEW_PERSON)} ליטר.</p>
       ${(() => { const acc = accuracy(); return acc ? $t`<p class="acc">🎯 המודל צודק ב-${ltr(acc.pct + '%')} מ-${ltr(acc.n)} המקלחות של החודש האחרון</p>` : ''; })()}
-      ${fam.members.length ? $t`<table class="members"><thead><tr><th>שם</th><th>מדוד חם למקלחת</th><th>בוקר</th><th>ערב</th><th></th><th></th></tr></thead><tbody>
+      ${fam.members.length ? $t`<table class="members"><thead><tr><th>שם</th><th>בוקר</th><th>ערב</th><th></th><th></th></tr></thead><tbody>
         ${fam.members.map((m, i) => $t`<tr data-id="${m.id}">
           <td><input class="m-name" value="${esc(m.name)}" aria-label="שם"></td>
-          <td>${ltr('~' + share(m) + '%')}<div class="note">${m.n ? $t`נלמד מ-${ltr(m.n)}` : $t`עדיין הערכה`}${isElastic(m) ? $t`<br>⏳ מתקלח/ת עד שהמים החמים נגמרים – ההמלצות לפי מקלחת רגילה` : ''}</div></td>
+          <td>🚿 ${showerSize(m)}<div class="note">${showerSays(m)} · ${m.n > 1 ? $t`לפי ${ltr(m.n)} מקלחות` : m.n ? $t`לפי מקלחת אחת` : $t`עדיין הערכה`}${isElastic(m) ? $t`<br>⏳ מתקלח/ת עד שהמים החמים נגמרים – ההמלצות לפי מקלחת רגילה` : ''}</div></td>
           <td><input class="m-slot" data-slot="morning" type="checkbox" ${m.skip?.morning ? '' : 'checked'} aria-label="מתקלח בבוקר"></td>
           <td><input class="m-slot" data-slot="evening" type="checkbox" ${m.skip?.evening ? '' : 'checked'} aria-label="מתקלח בערב"></td>
           <td><button type="button" class="x" data-up="${i}" ${i ? '' : 'disabled'} aria-label="הזזה למעלה">▲</button></td>
