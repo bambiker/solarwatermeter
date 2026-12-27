@@ -603,7 +603,7 @@
   // a place is read as: handle ≈ tapHot × the share of hot water the shower needed from a tank that warm.
   // On simulated homes with such taps, reading every place short of all-hot as "heat to spare" left more cold showers.
   const TAP_ID = /~t(\d+)$/; // the place, in % of the way to hot, is at the end of the log's id
-  const TAP_PLACES = [1, 0.85, 0.7, 0.5, 0.35], TAP_SIGMA = 0.12, TAP_SLIP = 0.15; // slip: marked carelessly
+  const TAP_PLACES = [1, 0.85, 0.7, 0.5, 0.35], TAP_SIGMA = 0.12, TAP_SLIP = 0.15, TAP_LIMIT = 0.5; // slip: marked carelessly
   const TAP_USUAL = 0.8, TAP_LO = 0.35;
   const tapPlace = (l) => { const m = TAP_ID.exec(l.id); return m && (l.outcome === 'plenty' || l.outcome === 'edge') ? +m[1] / 100 : null; };
   // on this home's tap, was that place already all hot (or nearly)? Then it doesn't say there was heat to spare
@@ -616,6 +616,8 @@
       const h = cfg.tapHot * P.gap / (P.gap + Math.max(0, x));
       let all = 1e-9, mine = 0;
       for (const q of TAP_PLACES) { const w = Math.exp(-sq((q - h) / TAP_SIGMA) / 2); all += w; if (Math.abs(q - place) < 0.01) mine = w; }
+      // hotter than such a tank should need is only a hint: a tap with a heat limiter mixes in cold by itself
+      if (h < place) mine = Math.max(mine, TAP_LIMIT * all);
       return (1 - TAP_SLIP) * mine / all + TAP_SLIP / TAP_PLACES.length;
     };
     return P.full * (0.25 * at(P.x - 3) + 0.5 * at(P.x) + 0.25 * at(P.x + 3)); // the model's own temperature isn't exact
