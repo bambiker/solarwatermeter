@@ -46,6 +46,7 @@
     effMonths: null,  // learned sun / element factor per past month (0 = the last 30 days), as of driftAt
     heatMonths: null,
     driftAt: null,
+    tapHot: 1,        // where on the handle's way (1 = all the way on hot) this home's tap is already all hot – learned
     bg: 0             // hot water nobody logs (showers that weren't logged, dishes, hands), liters a day – learned
   };
   // Settings migrations. 2: tilted-collector irradiance with temperature-dependent losses, so
@@ -477,7 +478,7 @@
     const L = need(member(l.member)), ts = tsh();
     if (l.outcome !== 'planned') { // a what-if shower: nothing observed
       const [endLo, endHi, startLo, startHi] =
-        l.outcome === 'plenty' ? [ts + EDGE, Infinity, -Infinity, Infinity]
+        l.outcome === 'plenty' ? [ts + (allHotAt(l) ? 0 : EDGE), Infinity, -Infinity, Infinity]
         : l.outcome === 'edge' ? [ts, ts + EDGE, -Infinity, Infinity]
         : l.outcome === 'full' ? [ts, Infinity, -Infinity, Infinity]
         : l.outcome === 'partial' ? [-Infinity, ts, ts, Infinity]
@@ -597,11 +598,33 @@
   //   full    – hot to the end (logged before the question): x > 0
   //   partial – ran out during the shower;  none – no hot water from the start
   const EDGE = 3;
+  // Where the handle stood isn't the share of hot water: on many taps the water is all hot long before the end of the
+  // handle's way, so "a quarter from hot" may already be all the tank has. Each home's tap is learned (cfg.tapHot), and
+  // a place is read as: handle ≈ tapHot × the share of hot water the shower needed from a tank that warm.
+  // On simulated homes with such taps, reading every place short of all-hot as "heat to spare" left more cold showers.
+  const TAP_ID = /~t(\d+)$/; // the place, in % of the way to hot, is at the end of the log's id
+  const TAP_PLACES = [1, 0.85, 0.7, 0.5, 0.35], TAP_SIGMA = 0.12, TAP_SLIP = 0.15; // slip: marked carelessly
+  const TAP_USUAL = 0.8, TAP_LO = 0.35;
+  const tapPlace = (l) => { const m = TAP_ID.exec(l.id); return m && (l.outcome === 'plenty' || l.outcome === 'edge') ? +m[1] / 100 : null; };
+  // on this home's tap, was that place already all hot (or nearly)? Then it doesn't say there was heat to spare
+  const allHotAt = (l) => { const p = tapPlace(l); return p != null && p >= cfg.tapHot - 0.1; };
+  // chance of the logged answer; P: outcomeProbs at that shower
+  function answerProb(P, l) {
+    const place = tapPlace(l);
+    if (place == null) return P[l.outcome];
+    const at = (x) => { // x: how much warmer than the shower the tank was at the end
+      const h = cfg.tapHot * P.gap / (P.gap + Math.max(0, x));
+      let all = 1e-9, mine = 0;
+      for (const q of TAP_PLACES) { const w = Math.exp(-sq((q - h) / TAP_SIGMA) / 2); all += w; if (Math.abs(q - place) < 0.01) mine = w; }
+      return (1 - TAP_SLIP) * mine / all + TAP_SLIP / TAP_PLACES.length;
+    };
+    return P.full * (0.25 * at(P.x - 3) + 0.5 * at(P.x) + 0.25 * at(P.x + 3)); // the model's own temperature isn't exact
+  }
   // start, end: the tap temperature at the start and at the end of the shower
   function outcomeProbs(start, end) {
     const x = end - tsh();
     const full = cdf(x), plenty = cdf(x - EDGE), none = cdf(tsh() - start);
-    return { full, plenty, edge: Math.max(1e-6, full - plenty), none, partial: Math.max(1e-6, 1 - full - none) };
+    return { x, gap: Math.max(1, tsh() - tin()), full, plenty, edge: Math.max(1e-6, full - plenty), none, partial: Math.max(1e-6, 1 - full - none) };
   }
   // For the accuracy score the three main answers are compared: hot to the end / ran out / none
   const coarse = (o) => (o === 'plenty' || o === 'edge' ? 'full' : o);
@@ -681,7 +704,7 @@
   function negLogLik(P, now, drift) {
     const Ts = tempsBeforeShowers(P, drift);
     let e = 0;
-    P.logs.forEach((l, i) => { e -= weight(l, now) * Math.log(Math.max(1e-6, probsAt(Ts[i], member(l.member))[l.outcome])); });
+    P.logs.forEach((l, i) => { e -= weight(l, now) * Math.log(Math.max(1e-6, answerProb(probsAt(Ts[i], member(l.member)), l))); });
     return e;
   }
 
@@ -728,6 +751,9 @@
       const m = member(id);
       if (m) knobs.push(knob(() => need(m), v => { m.liters = v; }, cfg.perPerson, 5, 250, 'use'));
     }
+    // how early this home's tap is all hot, from the places marked on the line
+    const tapOn = logs.some(l => tapPlace(l) != null);
+    if (tapOn) knobs.push(knob(() => cfg.tapHot, v => { cfg.tapHot = v; }, TAP_USUAL, TAP_LO, 1, 'tap'));
     // hot water nobody logged, once there are enough showers to tell it from the rest (searched with an
     // offset, since the search multiplies and 0 is where it starts)
     const bgOn = logs.length >= BG_MIN_LOGS;
@@ -776,6 +802,7 @@
     cfg.bg = Math.round(cfg.bg);
     const ops = [{ op: 'cfg', cfg: { eff: +cfg.eff.toFixed(3), tau: +cfg.tau.toFixed(1), heaterEff: +cfg.heaterEff.toFixed(3), effMonths: cfg.effMonths, heatMonths: cfg.heatMonths, driftAt: now, bg: cfg.bg } }];
     if (drift.tau) ops[0].cfg.tauMonths = cfg.tauMonths;
+    if (tapOn) ops[0].cfg.tapHot = +cfg.tapHot.toFixed(2);
     if (acc.length) ops[0].cfg.accFrac = +cfg.accFrac.toFixed(2);
     for (const m of fam.members) {
       const n = logs.filter(l => l.member === m.id).length;
@@ -1737,12 +1764,11 @@
 
   // ---------- The tap: people mark on a line where its handle stood when they finished ----------
   // From all the way to hot (left, as on real taps) to mostly cold. All the way to hot means the tank had just enough;
-  // anything colder, that there was heat to spare. The exact place is kept at the end of the log's id ("…~t70": the
-  // share of hot), which shared journals pass on as is. Learning doesn't use it: on simulated homes it didn't help.
+  // what a colder place means depends on the tap (see answerProb). The exact place is kept at the end of the log's id ("…~t70": the
+  // share of the way), which shared journals pass on as is.
   const TAP = [[100, () => $t`עד הסוף על חם`], [85, () => $t`כמעט הכול חם, עם טיפה קר`], [70, () => $t`יותר חם מקר`], [50, () => $t`חצי חם, חצי קר`], [35, () => $t`יותר קר מחם`]];
   // A logged result as one of the seven answers: a place on the line (0–4), 'partial' or 'none'. Showers logged before
   // the line have no place: "just enough" is all the way to hot, and "with cold to spare" stays in its own words (null)
-  const TAP_ID = /~t(\d+)$/;
   const answerOf = (l) => {
     if (l.outcome === 'partial' || l.outcome === 'none') return l.outcome;
     if (l.outcome === 'edge') return 0;
