@@ -132,6 +132,46 @@
   "ctx": "family.js: const SAME = $t`תואם את מה שכבר למדנו.`;"
  },
  {
+  "key": "החימום עוד לא הסתיים",
+  "ctx": "family.js: if (bad && r && r.min != null && ran < r.min - 2) return { h: $t`החימום עוד לא הסתיים`,"
+ },
+ {
+  "key": "הדוד דלק רק {0} דק׳ מתוך {1} כשהמקלחת התחילה. בפעם הבאה כדאי לחכות שכל הזמן יעבור.",
+  "ctx": "family.js: p: $t`הדוד דלק רק ${ran} דק׳ מתוך ${r.min} כשהמקלחת התחילה. בפעם הבאה כדאי לחכות שכל הזמן יעבור.` };"
+ },
+ {
+  "key": "הפעם טעיתי, סליחה",
+  "ctx": "family.js: if (bad && expected === 'full') return { miss: true, h: $t`הפעם טעיתי, סליחה`,"
+ },
+ {
+  "key": "חשבתי שיהיו מים חמים, ולא היו.",
+  "ctx": "family.js: p: (got === 'none' ? $t`חשבתי שיהיו מים חמים, ולא היו.` : $t`חשבתי שהמים החמים יספיקו עד הסוף, והם נגמרו באמצע.`)"
+ },
+ {
+  "key": "חשבתי שהמים החמים יספיקו עד הסוף, והם נגמרו באמצע.",
+  "ctx": "family.js: p: (got === 'none' ? $t`חשבתי שיהיו מים חמים, ולא היו.` : $t`חשבתי שהמים החמים יספיקו עד הסוף, והם נגמרו באמצע.`)"
+ },
+ {
+  "key": "כדאי גם לבדוק שהדוד באמת נדלק.",
+  "ctx": "family.js: + (r && got === 'none' ? ' ' + $t`כדאי גם לבדוק שהדוד באמת נדלק.` : '') };"
+ },
+ {
+  "key": "זה מה שחששתי ממנו",
+  "ctx": "family.js: if (bad) return { h: $t`זה מה שחששתי ממנו`, p: $t`לפי החישוב, לא היו אמורים להיות מספיק מים חמים.` };"
+ },
+ {
+  "key": "לפי החישוב, לא היו אמורים להיות מספיק מים חמים.",
+  "ctx": "family.js: if (bad) return { h: $t`זה מה שחששתי ממנו`, p: $t`לפי החישוב, לא היו אמורים להיות מספיק מים חמים.` };"
+ },
+ {
+  "key": "הופתעתי לטובה!",
+  "ctx": "family.js: if (expected !== 'full') return { miss: true, h: $t`הופתעתי לטובה!`, p: $t`חשבתי שלא יהיו מספיק מים חמים, והיו.` };"
+ },
+ {
+  "key": "חשבתי שלא יהיו מספיק מים חמים, והיו.",
+  "ctx": "family.js: if (expected !== 'full') return { miss: true, h: $t`הופתעתי לטובה!`, p: $t`חשבתי שלא יהיו מספיק מים חמים, והיו.` };"
+ },
+ {
   "key": "היום",
   "ctx": "family.js: return d === 0 ? $t`היום` : d === 1 ? $t`מחר` : d === -1 ? $t`אתמול` : localStr(t).slice(5, 10);"
  },
@@ -893,14 +933,18 @@
  },
  {
   "key": "זה תואם את מה שכבר למדנו",
-  "ctx": "family.js: <b>💡 ${same ? $t`זה תואם את מה שכבר למדנו` : $t`למדתי משהו חדש`}</b>"
+  "ctx": "family.js: <b>${d.verd ? d.verd.h : same ? '💡 ' + $t`זה תואם את מה שכבר למדנו` : '💡 ' + $t`למדתי משהו חדש`}</b>"
  },
  {
   "key": "למדתי משהו חדש",
-  "ctx": "family.js: <b>💡 ${same ? $t`זה תואם את מה שכבר למדנו` : $t`למדתי משהו חדש`}</b>"
+  "ctx": "family.js: <b>${d.verd ? d.verd.h : same ? '💡 ' + $t`זה תואם את מה שכבר למדנו` : '💡 ' + $t`למדתי משהו חדש`}</b>"
  },
  {
-  "key": "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>נרשם, תודה!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>💡 {4}</b>\n        {5}\n        <p class=\"note\">לפי המודל היו בדוד כ-{6} לפני המקלחת.</p>\n        <div class=\"know-h\">האתר מכיר אתכם<span>{7}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{8}%\"><i style=\"width:{9}%\"></i></div>\n      </div>\n      {10}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>סגירה</button>",
+  "key": "לקחתי את זה בחשבון. מקרה אחד משנה מעט, ואם זה יחזור – ההמלצות ישתנו יותר.",
+  "ctx": "family.js: ${same ? (d.verd && d.verd.miss ? `<p>${$t`לקחתי את זה בחשבון. מקרה אחד משנה מעט, ואם זה יחזור – ההמלצות ישתנו יותר.`}</p>` : '') : `<p>${esc(d.lesson)}</p>`}"
+ },
+ {
+  "key": "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>נרשם, תודה!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>{4}</b>\n        {5}\n        {6}\n        <p class=\"note\">לפי המודל היו בדוד כ-{7} לפני המקלחת.</p>\n        <div class=\"know-h\">האתר מכיר אתכם<span>{8}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{9}%\"><i style=\"width:{10}%\"></i></div>\n      </div>\n      {11}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>סגירה</button>",
   "ctx": "family.js: return withDudush(d, $t`<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hi"
  },
  {

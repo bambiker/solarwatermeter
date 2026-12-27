@@ -119,7 +119,6 @@
  "<p>מה נשאר עכשיו: {0}.</p>": "<p>Cosa resta adesso: {0}.</p>",
  "זה תואם את מה שכבר למדנו": "Coincide con quello che avevamo già imparato",
  "למדתי משהו חדש": "Ho imparato qualcosa di nuovo",
- "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>נרשם, תודה!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>💡 {4}</b>\n        {5}\n        <p class=\"note\">לפי המודל היו בדוד כ-{6} לפני המקלחת.</p>\n        <div class=\"know-h\">האתר מכיר אתכם<span>{7}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{8}%\"><i style=\"width:{9}%\"></i></div>\n      </div>\n      {10}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>סגירה</button>": "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>Registrato, grazie!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>💡 {4}</b>\n        {5}\n        <p class=\"note\">Secondo il modello, prima della doccia il boiler era a circa {6}.</p>\n        <div class=\"know-h\">Il sito vi conosce<span>{7}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{8}%\"><i style=\"width:{9}%\"></i></div>\n      </div>\n      {10}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>Chiudi</button>",
  " שומר ולומד…": " Salvo e imparo…",
  "<p class=\"card fam err\">שגיאה בהצגת מצב הדוד: {0}</p>": "<p class=\"card fam err\">Errore nel mostrare lo stato del boiler: {0}</p>",
  "בוקר": "Mattina",
@@ -546,5 +545,17 @@
  "מקלחת ארוכה": "Doccia lunga",
  "מקלחת קצרה": "Doccia breve",
  "מקלחת רגילה": "Doccia normale",
- "🔥 כיביתי דוד": "🔥 Ho spento la resistenza"
+ "🔥 כיביתי דוד": "🔥 Ho spento la resistenza",
+ "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>נרשם, תודה!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>{4}</b>\n        {5}\n        {6}\n        <p class=\"note\">לפי המודל היו בדוד כ-{7} לפני המקלחת.</p>\n        <div class=\"know-h\">האתר מכיר אתכם<span>{8}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{9}%\"><i style=\"width:{10}%\"></i></div>\n      </div>\n      {11}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>סגירה</button>": "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>Registrato, grazie!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>{4}</b>\n        {5}\n        {6}\n        <p class=\"note\">Secondo il modello, prima della doccia il boiler era a circa {7}.</p>\n        <div class=\"know-h\">Il sito vi conosce<span>{8}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{9}%\"><i style=\"width:{10}%\"></i></div>\n      </div>\n      {11}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>Chiudi</button>",
+ "החימום עוד לא הסתיים": "Il riscaldamento non era finito",
+ "הדוד דלק רק {0} דק׳ מתוך {1} כשהמקלחת התחילה. בפעם הבאה כדאי לחכות שכל הזמן יעבור.": "La resistenza era accesa solo da {0} min su {1} quando è iniziata la doccia. La prossima volta aspettate che passi tutto il tempo.",
+ "הפעם טעיתי, סליחה": "Stavolta ho sbagliato, scusate",
+ "חשבתי שיהיו מים חמים, ולא היו.": "Mi aspettavo acqua calda, e non c’era.",
+ "חשבתי שהמים החמים יספיקו עד הסוף, והם נגמרו באמצע.": "Mi aspettavo che l’acqua calda bastasse fino alla fine, ed è finita a metà.",
+ "כדאי גם לבדוק שהדוד באמת נדלק.": "Controllate anche che la resistenza si sia davvero accesa.",
+ "זה מה שחששתי ממנו": "È quello che temevo",
+ "לפי החישוב, לא היו אמורים להיות מספיק מים חמים.": "Secondo il calcolo, l’acqua calda non doveva bastare.",
+ "הופתעתי לטובה!": "Una bella sorpresa!",
+ "חשבתי שלא יהיו מספיק מים חמים, והיו.": "Non mi aspettavo abbastanza acqua calda, e invece c’era.",
+ "לקחתי את זה בחשבון. מקרה אחד משנה מעט, ואם זה יחזור – ההמלצות ישתנו יותר.": "Ne ho tenuto conto. Un caso cambia poco; se si ripete, i consigli cambieranno di più."
 }

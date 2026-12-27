@@ -119,7 +119,6 @@
  "<p>מה נשאר עכשיו: {0}.</p>": "<p>Что осталось сейчас: {0}.</p>",
  "זה תואם את מה שכבר למדנו": "Это совпадает с тем, что мы уже знаем",
  "למדתי משהו חדש": "Мы узнали кое-что новое",
- "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>נרשם, תודה!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>💡 {4}</b>\n        {5}\n        <p class=\"note\">לפי המודל היו בדוד כ-{6} לפני המקלחת.</p>\n        <div class=\"know-h\">האתר מכיר אתכם<span>{7}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{8}%\"><i style=\"width:{9}%\"></i></div>\n      </div>\n      {10}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>סגירה</button>": "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>Записано, спасибо!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>💡 {4}</b>\n        {5}\n        <p class=\"note\">По модели перед душем в бойлере было около {6}.</p>\n        <div class=\"know-h\">Насколько сайт вас знает<span>{7}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{8}%\"><i style=\"width:{9}%\"></i></div>\n      </div>\n      {10}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>Закрыть</button>",
  " שומר ולומד…": " Сохраняем и учимся…",
  "<p class=\"card fam err\">שגיאה בהצגת מצב הדוד: {0}</p>": "<p class=\"card fam err\">Ошибка при показе состояния бойлера: {0}</p>",
  "בוקר": "Утро",
@@ -546,5 +545,17 @@
  "מקלחת ארוכה": "Долгий душ",
  "מקלחת קצרה": "Короткий душ",
  "מקלחת רגילה": "Обычный душ",
- "🔥 כיביתי דוד": "🔥 Выключили бойлер"
+ "🔥 כיביתי דוד": "🔥 Выключили бойлер",
+ "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>נרשם, תודה!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>{4}</b>\n        {5}\n        {6}\n        <p class=\"note\">לפי המודל היו בדוד כ-{7} לפני המקלחת.</p>\n        <div class=\"know-h\">האתר מכיר אתכם<span>{8}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{9}%\"><i style=\"width:{10}%\"></i></div>\n      </div>\n      {11}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>סגירה</button>": "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>Записано, спасибо!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>{4}</b>\n        {5}\n        {6}\n        <p class=\"note\">По модели перед душем в бойлере было около {7}.</p>\n        <div class=\"know-h\">Насколько сайт вас знает<span>{8}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{9}%\"><i style=\"width:{10}%\"></i></div>\n      </div>\n      {11}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>Закрыть</button>",
+ "החימום עוד לא הסתיים": "Нагрев ещё не закончился",
+ "הדוד דלק רק {0} דק׳ מתוך {1} כשהמקלחת התחילה. בפעם הבאה כדאי לחכות שכל הזמן יעבור.": "Когда начался душ, бойлер проработал только {0} мин из {1}. В следующий раз дождитесь конца нагрева.",
+ "הפעם טעיתי, סליחה": "На этот раз ошибка моя, извините",
+ "חשבתי שיהיו מים חמים, ולא היו.": "Я ожидал горячую воду, а её не было.",
+ "חשבתי שהמים החמים יספיקו עד הסוף, והם נגמרו באמצע.": "Я ожидал, что горячей воды хватит до конца, а она закончилась посередине.",
+ "כדאי גם לבדוק שהדוד באמת נדלק.": "Проверьте также, что бойлер действительно включился.",
+ "זה מה שחששתי ממנו": "Этого я и опасался",
+ "לפי החישוב, לא היו אמורים להיות מספיק מים חמים.": "По расчёту горячей воды не должно было хватить.",
+ "הופתעתי לטובה!": "Приятный сюрприз!",
+ "חשבתי שלא יהיו מספיק מים חמים, והיו.": "Я не ожидал, что горячей воды хватит, а её хватило.",
+ "לקחתי את זה בחשבון. מקרה אחד משנה מעט, ואם זה יחזור – ההמלצות ישתנו יותר.": "Я это учёл. Один случай меняет немного; если повторится, советы изменятся сильнее."
 }
