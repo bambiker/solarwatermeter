@@ -680,12 +680,12 @@
   "ctx": "family.js: if (tip) { const h = document.createElement('b'); h.textContent = $t`טיפ: מקלחת ביום במקום בערב`; hwmFold(tip.parentNode, 'tip', h, '', [tip]); }"
  },
  {
-  "key": "🔥 הדוד דלוק",
-  "ctx": "family.js: <button type=\"button\" class=\"act-boil${on ? ' on' : ''}\" data-sheet=\"boil\">${on ? $t`🔥 הדוד דלוק` : $t`🔌 הדלקתי דוד`}</button>`;"
+  "key": "🔥 כיביתי דוד",
+  "ctx": "family.js: <button type=\"button\" class=\"act-boil${on ? ' on' : ''}\" data-sheet=\"boil\">${on ? $t`🔥 כיביתי דוד` : $t`🔌 הדלקתי דוד`}</button>`;"
  },
  {
   "key": "🔌 הדלקתי דוד",
-  "ctx": "family.js: <button type=\"button\" class=\"act-boil${on ? ' on' : ''}\" data-sheet=\"boil\">${on ? $t`🔥 הדוד דלוק` : $t`🔌 הדלקתי דוד`}</button>`;"
+  "ctx": "family.js: <button type=\"button\" class=\"act-boil${on ? ' on' : ''}\" data-sheet=\"boil\">${on ? $t`🔥 כיביתי דוד` : $t`🔌 הדלקתי דוד`}</button>`;"
  },
  {
   "key": "<button type=\"button\" class=\"act-shower\" data-sheet=\"log\">{0} התקלחתי</button>\n      <button type=\"button\" class=\"act-boil{1}\" data-sheet=\"boil\">{2}</button>",

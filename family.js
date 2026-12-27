@@ -1612,7 +1612,7 @@
     if (!wx) return;
     const on = activeRun(now);
     a.innerHTML = $t`<button type="button" class="act-shower" data-sheet="log">${SHOWER} התקלחתי</button>
-      <button type="button" class="act-boil${on ? ' on' : ''}" data-sheet="boil">${on ? $t`🔥 הדוד דלוק` : $t`🔌 הדלקתי דוד`}</button>`;
+      <button type="button" class="act-boil${on ? ' on' : ''}" data-sheet="boil">${on ? $t`🔥 כיביתי דוד` : $t`🔌 הדלקתי דוד`}</button>`;
   }
 
   document.addEventListener('click', (e) => {
