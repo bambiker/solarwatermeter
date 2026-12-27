@@ -710,19 +710,40 @@
     return e;
   }
 
-  // How often the model's most likely outcome matches what was logged in the last month (shown to the family)
-  function accuracy() {
+  // The model's answer for a shower: hot to the end / ran out / none
+  const likeliest = (p) => ['full', 'partial', 'none'].reduce((a, b) => (p[a] >= p[b] ? a : b));
+  // What it said before each shower was logged and learned from, kept on this phone (by the log's id without its place)
+  const said = store.get('hwm.said', {});
+  function keepSaid(l, answer) {
+    said[l.id.replace(TAP_ID, '')] = answer;
+    const ids = Object.keys(said);
+    ids.slice(0, Math.max(0, ids.length - 100)).forEach(k => { delete said[k]; });
+    store.set('hwm.said', said);
+  }
+  // Was it right, shower by shower? By what it said at the time, or (logged elsewhere, or before that was kept) by
+  // what it would say now
+  let judgedCache = { key: '', list: [] };
+  function judged() {
     const logs = learnableLogs();
-    if (logs.length < 5) return null;
-    const Ts = tempsBeforeShowers(simPlan(logs)), monthAgo = Date.now() - 30 * DAY;
+    const key = logs.map(l => l.id + l.outcome).join() + JSON.stringify([cfg.driftAt, cfg.eff, cfg.tau, cfg.heaterEff, cfg.bg, fam.boilers.length, wx.hours.length]);
+    if (judgedCache.key === key) return judgedCache.list;
+    const Ts = tempsBeforeShowers(simPlan(logs));
     // right after someone had no hot water, the next one won't either – too easy to count
-    const fair = logs.map((l, i) => i).filter(i => logs[i].t >= monthAgo && !(i && logs[i - 1].outcome === 'none' && logs[i].t - logs[i - 1].t < 2 * HOUR));
-    if (fair.length < 5) return null;
-    const hits = fair.filter(i => {
-      const p = probsAt(Ts[i], member(logs[i].member));
-      return ['full', 'partial', 'none'].reduce((a, b) => (p[a] >= p[b] ? a : b)) === coarse(logs[i].outcome);
-    }).length;
-    return { pct: Math.round(hits / fair.length * 100), n: fair.length };
+    const list = logs.map((l, i) => ({ l, i })).filter(({ l, i }) => !(i && logs[i - 1].outcome === 'none' && l.t - logs[i - 1].t < 2 * HOUR))
+      .map(({ l, i }) => ({ t: l.t, hit: (said[l.id.replace(TAP_ID, '')] || likeliest(probsAt(Ts[i], member(l.member)))) === coarse(l.outcome) }));
+    judgedCache = { key, list };
+    return list;
+  }
+  // How often that was right in the last month (shown to the family)
+  function accuracy() {
+    const fair = judged().filter(x => x.t >= Date.now() - 30 * DAY);
+    return fair.length < 5 ? null : { pct: Math.round(fair.filter(x => x.hit).length / fair.length * 100), n: fair.length };
+  }
+  // How far to trust it now: the share it got right, the latest showers counting most (one miss takes off about a tenth)
+  function trust() {
+    let hits = 1, all = 1, w = 1;
+    for (const x of judged().slice().reverse()) { all += w; if (x.hit) hits += w; w *= 0.9; }
+    return hits / all;
   }
 
   function fit() {
@@ -852,6 +873,21 @@
     return parts.length ? parts.join(' ') : SAME;
   }
   const SAME = $t`תואם את מה שכבר למדנו.`;
+  // How the shower went beside what was expected before it was learned from: { h: title, p: words }, or null when hot
+  // water was expected and there was
+  function verdict(l, expected) {
+    const got = coarse(l.outcome), bad = got !== 'full';
+    const r = fam.boilers.filter(b => b.t <= l.t && l.t - b.t < 6 * HOUR).sort((a, b) => b.t - a.t)[0];
+    const ran = r ? Math.round((l.t - r.t) / 60000) : 0;
+    if (bad && r && r.min != null && ran < r.min - 2) return { h: $t`החימום עוד לא הסתיים`,
+      p: $t`הדוד דלק רק ${ran} דק׳ מתוך ${r.min} כשהמקלחת התחילה. בפעם הבאה כדאי לחכות שכל הזמן יעבור.` };
+    if (bad && expected === 'full') return { miss: true, h: $t`הפעם טעיתי, סליחה`,
+      p: (got === 'none' ? $t`חשבתי שיהיו מים חמים, ולא היו.` : $t`חשבתי שהמים החמים יספיקו עד הסוף, והם נגמרו באמצע.`)
+        + (r && got === 'none' ? ' ' + $t`כדאי גם לבדוק שהדוד באמת נדלק.` : '') };
+    if (bad) return { h: $t`זה מה שחששתי ממנו`, p: $t`לפי החישוב, לא היו אמורים להיות מספיק מים חמים.` };
+    if (expected !== 'full') return { miss: true, h: $t`הופתעתי לטובה!`, p: $t`חשבתי שלא יהיו מספיק מים חמים, והיו.` };
+    return null;
+  }
 
   // ---------- Time helpers (location-local time) ----------
   const localStr = (t) => new Date(t + wx.off).toISOString();
@@ -1300,7 +1336,8 @@
     const people = named.length
       ? named.reduce((s, m) => s + Math.min(1, nOf(m) / KNOW_PER_PERSON), 0) / named.length
       : Math.min(1, logs.length / KNOW_PER_PERSON) * 0.5;
-    const pct = Math.min(99, Math.round(100 * (0.5 * overall + 0.5 * people)));
+    // knowing isn't only how much was logged: a forecast that was wrong lately counts against it
+    const pct = Math.min(99, Math.round(100 * (0.5 * overall + 0.5 * people) * trust()));
     const least = named.map(m => ({ m, n: nOf(m) })).filter(x => x.n < KNOW_PER_PERSON).sort((a, b) => a.n - b.n)[0];
     const hint = !named.length ? $t`הוסיפו את בני הבית (בלשונית "משפחה"), וכל אחד יילמד בנפרד`
       : least ? (least.n ? $t`עוד ${ltr(KNOW_PER_PERSON - least.n)} מקלחות של ${esc(least.m.name)}, ונכיר גם אותן` : $t`עוד לא נרשמה מקלחת של ${esc(least.m.name)}`)
@@ -1842,7 +1879,7 @@
   });
 
   const withDudush = (d, html) => {
-    html = html.replace(/<div class="done-ic">[\s\S]*?<\/svg><\/div>/, `<div class="done-ic dudush">${tankSvg(d.T1 ?? d.T0, null, 'happy')}</div>`);
+    html = html.replace(/<div class="done-ic">[\s\S]*?<\/svg><\/div>/, `<div class="done-ic dudush">${tankSvg(d.T1 ?? d.T0, null, coarse(d.outcome) === 'full' ? 'happy' : 'cold')}</div>`);
     return d.generic ? html : html.replace(/<h2>[^<]*<\/h2>/, `<h2>${$t`תודה, ${esc(d.name)}!`}</h2>`);
   };
   // switched off a while ago and only logging it now: a few minutes back, or the time it went off
@@ -1869,10 +1906,11 @@
     return withDudush(d, $t`<div class="done-ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <div class="done-h"><h2>נרשם, תודה!</h2><p class="note">${esc(d.name)} · ${dayWord(d.t, now)} ${ltr(hhmm(d.t))} · ${sayLog(d.l)}</p></div>
       <div class="learned">
-        <b>💡 ${same ? $t`זה תואם את מה שכבר למדנו` : $t`למדתי משהו חדש`}</b>
-        ${same ? '' : `<p>${esc(d.lesson)}</p>`}
+        <b>${d.verd ? d.verd.h : same ? '💡 ' + $t`זה תואם את מה שכבר למדנו` : '💡 ' + $t`למדתי משהו חדש`}</b>
+        ${d.verd ? `<p>${d.verd.p}</p>` : ''}
+        ${same ? (d.verd && d.verd.miss ? `<p>${$t`לקחתי את זה בחשבון. מקרה אחד משנה מעט, ואם זה יחזור – ההמלצות ישתנו יותר.`}</p>` : '') : `<p>${esc(d.lesson)}</p>`}
         <p class="note">לפי המודל היו בדוד כ-${ltr(Math.round(d.T0) + '°')} לפני המקלחת.</p>
-        <div class="know-h">האתר מכיר אתכם<span>${d.k0 === d.k1 ? ltr(d.k1 + '%') : `${ltr(d.k0 + '%')} ← ${ltr(d.k1 + '%')}`}</span></div>
+        <div class="know-h">האתר מכיר אתכם<span>${d.k0 === d.k1 ? ltr(d.k1 + '%') : `${ltr(d.k0 + '%')} ${document.documentElement.dir === 'rtl' ? '←' : '→'} ${ltr(d.k1 + '%')}`}</span></div>
         <div class="bar" role="img" aria-label="${d.k1}%"><i style="width:${d.k1}%"></i></div>
       </div>
       ${left}
@@ -1932,7 +1970,9 @@
   }
   function learnShower({ l, pre, k0, money0 }) {
     const { t, outcome } = l, m = member(l.member);
-    const T0 = run(l.t).T;
+    const S0 = run(l.t), T0 = S0.T;
+    const expected = likeliest(probsAt({ S: S0.S, air: (hourAt(l.t) || {}).air ?? null }, m)), verd = verdict(l, expected);
+    keepSaid(l, expected);
     const before = { liters: need(m), eff: cfg.eff, tau: cfg.tau, heaterEff: cfg.heaterEff, bg: cfg.bg };
     if (!fam.logs.some(x => x.id === l.id)) fam.logs.push(l);
     const ops = fit(); // adjusts cfg and members in place, and returns them as ops to share
@@ -1942,7 +1982,7 @@
     // about shower temperature however hot it was thought to be; only "added cold water" keeps the earlier heat
     const T1 = run(l.t + 60000).T;
     const money1 = savedNow(Date.now()), reached = GOALS.filter(g => money0 < g && money1 >= g).pop() || null;
-    sheet.done = { l, name: m.name, generic: isGeneric(m), t, outcome, T0, T1, lesson: text, k0, k1: knowledge().pct, reached };
+    sheet.done = { l, name: m.name, generic: isGeneric(m), t, outcome, T0, T1, lesson: text, verd, k0, k1: knowledge().pct, reached };
     renderSheet();
   }
 

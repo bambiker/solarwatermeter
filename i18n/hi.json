@@ -119,7 +119,6 @@
  "<p>מה נשאר עכשיו: {0}.</p>": "<p>अभी कितना बचा है: {0}।</p>",
  "זה תואם את מה שכבר למדנו": "यह वही है जो हम पहले से जानते थे",
  "למדתי משהו חדש": "मैंने कुछ नया सीखा",
- "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>נרשם, תודה!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>💡 {4}</b>\n        {5}\n        <p class=\"note\">לפי המודל היו בדוד כ-{6} לפני המקלחת.</p>\n        <div class=\"know-h\">האתר מכיר אתכם<span>{7}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{8}%\"><i style=\"width:{9}%\"></i></div>\n      </div>\n      {10}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>סגירה</button>": "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>दर्ज हो गया, धन्यवाद!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>💡 {4}</b>\n        {5}\n        <p class=\"note\">हिसाब के मुताबिक नहाने से पहले टंकी में लगभग {6} था।</p>\n        <div class=\"know-h\">साइट आपको कितना जानती है<span>{7}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{8}%\"><i style=\"width:{9}%\"></i></div>\n      </div>\n      {10}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>बंद करें</button>",
  " שומר ולומד…": " सेव कर रहे हैं और सीख रहे हैं…",
  "<p class=\"card fam err\">שגיאה בהצגת מצב הדוד: {0}</p>": "<p class=\"card fam err\">टंकी की स्थिति दिखाने में गड़बड़ी: {0}</p>",
  "בוקר": "सुबह",
@@ -546,5 +545,17 @@
  "מקלחת ארוכה": "लंबा नहाना",
  "מקלחת קצרה": "छोटा नहाना",
  "מקלחת רגילה": "सामान्य नहाना",
- "🔥 כיביתי דוד": "🔥 गीज़र बंद किया"
+ "🔥 כיביתי דוד": "🔥 गीज़र बंद किया",
+ "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>נרשם, תודה!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>{4}</b>\n        {5}\n        {6}\n        <p class=\"note\">לפי המודל היו בדוד כ-{7} לפני המקלחת.</p>\n        <div class=\"know-h\">האתר מכיר אתכם<span>{8}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{9}%\"><i style=\"width:{10}%\"></i></div>\n      </div>\n      {11}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>סגירה</button>": "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>दर्ज हो गया, धन्यवाद!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>{4}</b>\n        {5}\n        {6}\n        <p class=\"note\">हिसाब के मुताबिक नहाने से पहले टंकी में लगभग {7} था।</p>\n        <div class=\"know-h\">साइट आपको कितना जानती है<span>{8}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{9}%\"><i style=\"width:{10}%\"></i></div>\n      </div>\n      {11}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>बंद करें</button>",
+ "החימום עוד לא הסתיים": "गर्म होना अभी पूरा नहीं हुआ था",
+ "הדוד דלק רק {0} דק׳ מתוך {1} כשהמקלחת התחילה. בפעם הבאה כדאי לחכות שכל הזמן יעבור.": "नहाना शुरू होने तक गीज़र {1} में से सिर्फ़ {0} मिनट चला था। अगली बार पूरा समय बीतने का इंतज़ार करें।",
+ "הפעם טעיתי, סליחה": "इस बार मुझसे गलती हुई, माफ़ कीजिए",
+ "חשבתי שיהיו מים חמים, ולא היו.": "मुझे लगा था कि गर्म पानी होगा, पर नहीं था।",
+ "חשבתי שהמים החמים יספיקו עד הסוף, והם נגמרו באמצע.": "मुझे लगा था कि गर्म पानी आख़िर तक चलेगा, पर बीच में ख़त्म हो गया।",
+ "כדאי גם לבדוק שהדוד באמת נדלק.": "यह भी जाँच लें कि गीज़र सच में चालू हुआ था।",
+ "זה מה שחששתי ממנו": "मुझे इसी का डर था",
+ "לפי החישוב, לא היו אמורים להיות מספיק מים חמים.": "हिसाब के मुताबिक गर्म पानी काफ़ी नहीं होना था।",
+ "הופתעתי לטובה!": "अच्छा सरप्राइज़!",
+ "חשבתי שלא יהיו מספיק מים חמים, והיו.": "मुझे काफ़ी गर्म पानी की उम्मीद नहीं थी, पर मिला।",
+ "לקחתי את זה בחשבון. מקרה אחד משנה מעט, ואם זה יחזור – ההמלצות ישתנו יותר.": "मैंने इसे हिसाब में ले लिया है। एक बार से थोड़ा ही बदलता है; फिर हुआ तो सलाह ज़्यादा बदलेगी।"
 }

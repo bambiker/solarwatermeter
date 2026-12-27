@@ -119,7 +119,6 @@
  "<p>מה נשאר עכשיו: {0}.</p>": "<p>Şu an kalan: {0}.</p>",
  "זה תואם את מה שכבר למדנו": "Bu, daha önce öğrendiklerimizle uyumlu",
  "למדתי משהו חדש": "Yeni bir şey öğrendim",
- "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>נרשם, תודה!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>💡 {4}</b>\n        {5}\n        <p class=\"note\">לפי המודל היו בדוד כ-{6} לפני המקלחת.</p>\n        <div class=\"know-h\">האתר מכיר אתכם<span>{7}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{8}%\"><i style=\"width:{9}%\"></i></div>\n      </div>\n      {10}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>סגירה</button>": "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>Kaydedildi, teşekkürler!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>💡 {4}</b>\n        {5}\n        <p class=\"note\">Modele göre duştan önce depoda yaklaşık {6} vardı.</p>\n        <div class=\"know-h\">Site sizi tanıyor<span>{7}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{8}%\"><i style=\"width:{9}%\"></i></div>\n      </div>\n      {10}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>Kapat</button>",
  " שומר ולומד…": " Kaydediliyor ve öğreniliyor…",
  "<p class=\"card fam err\">שגיאה בהצגת מצב הדוד: {0}</p>": "<p class=\"card fam err\">Depo durumu gösterilirken hata: {0}</p>",
  "בוקר": "Sabah",
@@ -546,5 +545,17 @@
  "מקלחת ארוכה": "Uzun duş",
  "מקלחת קצרה": "Kısa duş",
  "מקלחת רגילה": "Normal duş",
- "🔥 כיביתי דוד": "🔥 Rezistansı kapattım"
+ "🔥 כיביתי דוד": "🔥 Rezistansı kapattım",
+ "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>נרשם, תודה!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>{4}</b>\n        {5}\n        {6}\n        <p class=\"note\">לפי המודל היו בדוד כ-{7} לפני המקלחת.</p>\n        <div class=\"know-h\">האתר מכיר אתכם<span>{8}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{9}%\"><i style=\"width:{10}%\"></i></div>\n      </div>\n      {11}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>סגירה</button>": "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>Kaydedildi, teşekkürler!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>{4}</b>\n        {5}\n        {6}\n        <p class=\"note\">Modele göre duştan önce depoda yaklaşık {7} vardı.</p>\n        <div class=\"know-h\">Site sizi tanıyor<span>{8}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{9}%\"><i style=\"width:{10}%\"></i></div>\n      </div>\n      {11}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>Kapat</button>",
+ "החימום עוד לא הסתיים": "Isıtma henüz bitmemişti",
+ "הדוד דלק רק {0} דק׳ מתוך {1} כשהמקלחת התחילה. בפעם הבאה כדאי לחכות שכל הזמן יעבור.": "Duş başladığında rezistans {1} dakikanın yalnızca {0} dakikasında çalışmıştı. Bir dahaki sefere sürenin tamamının geçmesini bekleyin.",
+ "הפעם טעיתי, סליחה": "Bu sefer yanıldım, özür dilerim",
+ "חשבתי שיהיו מים חמים, ולא היו.": "Sıcak su olacağını düşünmüştüm, ama yoktu.",
+ "חשבתי שהמים החמים יספיקו עד הסוף, והם נגמרו באמצע.": "Sıcak suyun sonuna kadar yeteceğini düşünmüştüm, ama ortada bitti.",
+ "כדאי גם לבדוק שהדוד באמת נדלק.": "Rezistansın gerçekten açıldığını da kontrol edin.",
+ "זה מה שחששתי ממנו": "Bundan korkuyordum",
+ "לפי החישוב, לא היו אמורים להיות מספיק מים חמים.": "Hesaba göre yeterli sıcak su olmaması bekleniyordu.",
+ "הופתעתי לטובה!": "Hoş bir sürpriz!",
+ "חשבתי שלא יהיו מספיק מים חמים, והיו.": "Yeterli sıcak su olacağını düşünmemiştim, ama vardı.",
+ "לקחתי את זה בחשבון. מקרה אחד משנה מעט, ואם זה יחזור – ההמלצות ישתנו יותר.": "Bunu hesaba kattım. Tek bir olay az şey değiştirir; tekrarlanırsa öneriler daha çok değişir."
 }

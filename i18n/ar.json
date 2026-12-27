@@ -119,7 +119,6 @@
  "<p>מה נשאר עכשיו: {0}.</p>": "<p>ما تبقّى الآن: {0}.</p>",
  "זה תואם את מה שכבר למדנו": "هذا يتوافق مع ما تعلّمناه سابقًا",
  "למדתי משהו חדש": "تعلّمت شيئًا جديدًا",
- "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>נרשם, תודה!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>💡 {4}</b>\n        {5}\n        <p class=\"note\">לפי המודל היו בדוד כ-{6} לפני המקלחת.</p>\n        <div class=\"know-h\">האתר מכיר אתכם<span>{7}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{8}%\"><i style=\"width:{9}%\"></i></div>\n      </div>\n      {10}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>סגירה</button>": "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>تم التسجيل، شكرًا!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>💡 {4}</b>\n        {5}\n        <p class=\"note\">حسب النموذج كان في الخزان نحو {6} قبل الحمّام.</p>\n        <div class=\"know-h\">الموقع يعرفكم<span>{7}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{8}%\"><i style=\"width:{9}%\"></i></div>\n      </div>\n      {10}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>إغلاق</button>",
  " שומר ולומד…": " جارٍ الحفظ والتعلّم…",
  "<p class=\"card fam err\">שגיאה בהצגת מצב הדוד: {0}</p>": "<p class=\"card fam err\">خطأ في عرض حالة السخان: {0}</p>",
  "בוקר": "الصباح",
@@ -546,5 +545,17 @@
  "מקלחת ארוכה": "استحمام طويل",
  "מקלחת קצרה": "استحمام قصير",
  "מקלחת רגילה": "استحمام عادي",
- "🔥 כיביתי דוד": "🔥 أطفأت السخان"
+ "🔥 כיביתי דוד": "🔥 أطفأت السخان",
+ "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>נרשם, תודה!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>{4}</b>\n        {5}\n        {6}\n        <p class=\"note\">לפי המודל היו בדוד כ-{7} לפני המקלחת.</p>\n        <div class=\"know-h\">האתר מכיר אתכם<span>{8}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{9}%\"><i style=\"width:{10}%\"></i></div>\n      </div>\n      {11}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>סגירה</button>": "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>تم التسجيل، شكرًا!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>{4}</b>\n        {5}\n        {6}\n        <p class=\"note\">حسب النموذج كان في الخزان نحو {7} قبل الحمّام.</p>\n        <div class=\"know-h\">الموقع يعرفكم<span>{8}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{9}%\"><i style=\"width:{10}%\"></i></div>\n      </div>\n      {11}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>إغلاق</button>",
+ "החימום עוד לא הסתיים": "التسخين لم ينته بعد",
+ "הדוד דלק רק {0} דק׳ מתוך {1} כשהמקלחת התחילה. בפעם הבאה כדאי לחכות שכל הזמן יעבור.": "كان السخان قد عمل {0} دقيقة فقط من أصل {1} عندما بدأ الاستحمام. في المرة القادمة انتظروا حتى ينتهي الوقت كله.",
+ "הפעם טעיתי, סליחה": "أخطأتُ هذه المرة، عذرًا",
+ "חשבתי שיהיו מים חמים, ולא היו.": "توقعتُ أن يكون هناك ماء ساخن، ولم يكن.",
+ "חשבתי שהמים החמים יספיקו עד הסוף, והם נגמרו באמצע.": "توقعتُ أن يكفي الماء الساخن حتى النهاية، لكنه نفد في المنتصف.",
+ "כדאי גם לבדוק שהדוד באמת נדלק.": "يجدر أيضًا التأكد من أن السخان اشتغل فعلًا.",
+ "זה מה שחששתי ממנו": "هذا ما كنت أخشاه",
+ "לפי החישוב, לא היו אמורים להיות מספיק מים חמים.": "بحسب الحساب، لم يكن من المفترض أن يكفي الماء الساخن.",
+ "הופתעתי לטובה!": "مفاجأة سارّة!",
+ "חשבתי שלא יהיו מספיק מים חמים, והיו.": "لم أتوقع أن يكفي الماء الساخن، لكنه كفى.",
+ "לקחתי את זה בחשבון. מקרה אחד משנה מעט, ואם זה יחזור – ההמלצות ישתנו יותר.": "أخذتُ ذلك في الحسبان. حالة واحدة تغيّر القليل، وإن تكررت ستتغير التوصيات أكثر."
 }

@@ -119,7 +119,6 @@
  "<p>מה נשאר עכשיו: {0}.</p>": "<p>Τι μένει τώρα: {0}.</p>",
  "זה תואם את מה שכבר למדנו": "Συμφωνεί με όσα έχουμε ήδη μάθει",
  "למדתי משהו חדש": "Έμαθα κάτι καινούργιο",
- "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>נרשם, תודה!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>💡 {4}</b>\n        {5}\n        <p class=\"note\">לפי המודל היו בדוד כ-{6} לפני המקלחת.</p>\n        <div class=\"know-h\">האתר מכיר אתכם<span>{7}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{8}%\"><i style=\"width:{9}%\"></i></div>\n      </div>\n      {10}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>סגירה</button>": "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>Καταγράφηκε, ευχαριστούμε!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>💡 {4}</b>\n        {5}\n        <p class=\"note\">Σύμφωνα με το μοντέλο, ο ηλιακός είχε ~{6} πριν από το ντους.</p>\n        <div class=\"know-h\">Πόσο σας έχουμε μάθει<span>{7}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{8}%\"><i style=\"width:{9}%\"></i></div>\n      </div>\n      {10}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>Κλείσιμο</button>",
  " שומר ולומד…": " Αποθήκευση και μάθηση…",
  "<p class=\"card fam err\">שגיאה בהצגת מצב הדוד: {0}</p>": "<p class=\"card fam err\">Σφάλμα στην εμφάνιση του ηλιακού: {0}</p>",
  "בוקר": "Πρωί",
@@ -546,5 +545,17 @@
  "מקלחת ארוכה": "Μεγάλο ντους",
  "מקלחת קצרה": "Σύντομο ντους",
  "מקלחת רגילה": "Συνηθισμένο ντους",
- "🔥 כיביתי דוד": "🔥 Έσβησα θερμοσίφωνα"
+ "🔥 כיביתי דוד": "🔥 Έσβησα θερμοσίφωνα",
+ "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>נרשם, תודה!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>{4}</b>\n        {5}\n        {6}\n        <p class=\"note\">לפי המודל היו בדוד כ-{7} לפני המקלחת.</p>\n        <div class=\"know-h\">האתר מכיר אתכם<span>{8}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{9}%\"><i style=\"width:{10}%\"></i></div>\n      </div>\n      {11}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>סגירה</button>": "<div class=\"done-ic\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div>\n      <div class=\"done-h\"><h2>Καταγράφηκε, ευχαριστούμε!</h2><p class=\"note\">{0} · {1} {2} · {3}</p></div>\n      <div class=\"learned\">\n        <b>{4}</b>\n        {5}\n        {6}\n        <p class=\"note\">Σύμφωνα με το μοντέλο, ο ηλιακός είχε ~{7} πριν από το ντους.</p>\n        <div class=\"know-h\">Πόσο σας έχουμε μάθει<span>{8}</span></div>\n        <div class=\"bar\" role=\"img\" aria-label=\"{9}%\"><i style=\"width:{10}%\"></i></div>\n      </div>\n      {11}\n      <button type=\"button\" class=\"big-btn dark\" data-sheet-close>Κλείσιμο</button>",
+ "החימום עוד לא הסתיים": "Το ζέσταμα δεν είχε τελειώσει",
+ "הדוד דלק רק {0} דק׳ מתוך {1} כשהמקלחת התחילה. בפעם הבאה כדאי לחכות שכל הזמן יעבור.": "Ο θερμοσίφωνας είχε δουλέψει μόνο {0} από τα {1} λεπτά όταν άρχισε το ντους. Την επόμενη φορά περιμένετε να περάσει όλη η ώρα.",
+ "הפעם טעיתי, סליחה": "Αυτή τη φορά έκανα λάθος, συγγνώμη",
+ "חשבתי שיהיו מים חמים, ולא היו.": "Περίμενα να υπάρχει ζεστό νερό, και δεν υπήρχε.",
+ "חשבתי שהמים החמים יספיקו עד הסוף, והם נגמרו באמצע.": "Περίμενα το ζεστό νερό να φτάσει ως το τέλος, και τελείωσε στη μέση.",
+ "כדאי גם לבדוק שהדוד באמת נדלק.": "Ελέγξτε επίσης ότι ο θερμοσίφωνας άναψε πραγματικά.",
+ "זה מה שחששתי ממנו": "Αυτό φοβόμουν",
+ "לפי החישוב, לא היו אמורים להיות מספיק מים חמים.": "Σύμφωνα με τον υπολογισμό, δεν θα έφτανε το ζεστό νερό.",
+ "הופתעתי לטובה!": "Ευχάριστη έκπληξη!",
+ "חשבתי שלא יהיו מספיק מים חמים, והיו.": "Δεν περίμενα να φτάσει το ζεστό νερό, και έφτασε.",
+ "לקחתי את זה בחשבון. מקרה אחד משנה מעט, ואם זה יחזור – ההמלצות ישתנו יותר.": "Το έλαβα υπόψη. Μία περίπτωση αλλάζει λίγα· αν ξανασυμβεί, οι συμβουλές θα αλλάξουν περισσότερο."
 }
