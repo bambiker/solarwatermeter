@@ -430,7 +430,6 @@
  "<p><b>התקנה ב-Mac:</b> בתפריט \"קובץ\" בוחרים \"הוסף ל-Dock\".</p>": "<p><b>Installieren auf dem Mac:</b> im Menü „Ablage“ „Zum Dock hinzufügen“ wählen.</p>",
  "<p>הדפדפן הזה לא מתקין אתרים כאפליקציה. אפשר לפתוח את האתר ב-Chrome או ב-Edge ולהתקין משם – או לשמור אותו במועדפים.</p>": "<p>Dieser Browser kann Websites nicht als App installieren. Öffnet die Seite in Chrome oder Edge und installiert sie dort – oder setzt ein Lesezeichen.</p>",
  "<p><b>התקנה במחשב:</b> לוחצים על סמל ההתקנה בסוף שורת הכתובת, או בתפריט הדפדפן (⋮) ← \"התקנה\" / \"שמירה והתקנה\".</p>": "<p><b>Installieren am Computer:</b> auf das Installieren-Symbol am Ende der Adressleiste klicken, oder im Browsermenü (⋮) → „Installieren“.</p>",
- "המקלחות של {0} ארוכות ממה שחשבתי – כ-{1}% ממני כשאני חם.": "{0} duscht länger, als ich dachte – etwa {1}% von mir, wenn ich heiß bin.",
  "המקלחות של {0} קצרות ממה שחשבתי – כ-{1}% ממני כשאני חם.": "{0} duscht kürzer, als ich dachte – etwa {1}% von mir, wenn ich heiß bin.",
  "אני מתחמם מהשמש מהר יותר ממה שחשבתי.": "In der Sonne werde ich schneller warm, als ich dachte.",
  "אני מתחמם מהשמש לאט יותר ממה שחשבתי.": "In der Sonne werde ich langsamer warm, als ich dachte.",
@@ -460,7 +459,6 @@
  "<p>מה נשאר עכשיו: <b>אין מים חמים</b> למי שעוד לא התקלח – צריך להדליק דוד.</p>": "<p>Was jetzt noch übrig ist: <b>kein warmes Wasser</b> für alle, die noch nicht geduscht haben – Heizstab einschalten.</p>",
  "מישהו לא מתקלח עכשיו? לוחצים על השם (לא בבית, כבר התקלח בבריכה…) – והחשבון מתעדכן.": "Jemand duscht jetzt nicht? Auf den Namen tippen (nicht zu Hause, schon im Schwimmbad geduscht…) – und die Rechnung passt sich an.",
  "מישהו לא מתקלח הערב? לוחצים על השם (לא בבית, כבר התקלח בבריכה…) – והחשבון מתעדכן.": "Jemand duscht heute Abend nicht? Auf den Namen tippen (nicht zu Hause, schon im Schwimmbad geduscht…) – und die Rechnung passt sich an.",
- "המקלחות בבית ארוכות ממה שחשבתי – כ-{0}% ממני כשאני חם.": "Zu Hause wird länger geduscht, als ich dachte – etwa {0}% von mir, wenn ich heiß bin.",
  "המקלחות בבית קצרות ממה שחשבתי – כ-{0}% ממני כשאני חם.": "Zu Hause wird kürzer geduscht, als ich dachte – etwa {0}% von mir, wenn ich heiß bin.",
  " · אתמול היה {0}": " · gestern war {0}",
  " · מחר יהיה {0}": " · morgen wird {0}",
@@ -558,10 +556,12 @@
  "הופתעתי לטובה!": "Angenehm überrascht!",
  "חשבתי שלא יהיו מספיק מים חמים, והיו.": "Ich hatte nicht mit genug warmem Wasser gerechnet, aber es hat gereicht.",
  "לקחתי את זה בחשבון. מקרה אחד משנה מעט, ואם זה יחזור – ההמלצות ישתנו יותר.": "Ich habe es berücksichtigt. Ein Fall ändert wenig; passiert es wieder, ändern sich die Empfehlungen stärker.",
- "ייתכן שמי שהתקלח קודם ({0}) השתמש ביותר מים חמים ממה שחשבתי.": "Vielleicht hat, wer vorher geduscht hat ({0}), mehr warmes Wasser verbraucht, als ich dachte.",
- "אולי המקלחת הזאת הייתה ארוכה ממה שחשבתי, ואולי דווקא מי שהתקלח קודם ({0}) השתמש ביותר מים חמים. עוד כמה מקלחות יעזרו לי להבין.": "Vielleicht war diese Dusche länger, als ich dachte, vielleicht hat aber, wer vorher geduscht hat ({0}), mehr warmes Wasser verbraucht. Ein paar weitere Duschen helfen mir, das zu klären.",
  "תוך כמה זמן דוד מתחמם בחשמל?": "Wie lange braucht ein Warmwasserspeicher zum Aufheizen?",
  "בערך, לחימום של דוד מלא מ-<span dir=\"ltr\">20°</span> ל-<span dir=\"ltr\">60°</span> בחשמל בלבד. למשל, דוד של <span dir=\"ltr\">80</span> ליטר עם גוף חימום של <span dir=\"ltr\">2 kW</span> מתחמם תוך כשעה ו-<span dir=\"ltr\">50</span> דקות, ודוד של <span dir=\"ltr\">150</span> ליטר עם <span dir=\"ltr\">2.5 kW</span> תוך כשעתיים ו-<span dir=\"ltr\">45</span> דקות.": "Ungefähre Zeiten, um einen vollen Speicher nur mit Strom von <span dir=\"ltr\">20°</span> auf <span dir=\"ltr\">60°</span> zu erwärmen. Ein <span dir=\"ltr\">80</span>-Liter-Speicher mit einem Heizstab von <span dir=\"ltr\">2 kW</span> braucht zum Beispiel etwa 1 Stunde <span dir=\"ltr\">50</span> Minuten, ein <span dir=\"ltr\">150</span>-Liter-Speicher mit <span dir=\"ltr\">2.5 kW</span> etwa 2 Stunden <span dir=\"ltr\">45</span> Minuten.",
  "נפח הדוד": "Größe",
- "הזמנים בשעות ובדקות. כל <span dir=\"ltr\">10°</span> לוקחות בערך רבע מהזמן, אז אם המים כבר ב-<span dir=\"ltr\">40°</span>, צריך רק חצי ממנו. למקלחת אחת בדרך כלל לא צריך לחמם את כל הדוד עד <span dir=\"ltr\">60°</span>. בפועל זה לוקח קצת יותר, כי הדוד גם מאבד חום תוך כדי.": "Zeiten in Stunden und Minuten. Je <span dir=\"ltr\">10°</span> dauern etwa ein Viertel davon; hat das Wasser schon <span dir=\"ltr\">40°</span>, reicht also die Hälfte. Für eine einzelne Dusche muss meist nicht der ganze Speicher auf <span dir=\"ltr\">60°</span> erwärmt werden. In der Praxis dauert es etwas länger, weil der Speicher dabei auch Wärme verliert."
+ "הזמנים בשעות ובדקות. כל <span dir=\"ltr\">10°</span> לוקחות בערך רבע מהזמן, אז אם המים כבר ב-<span dir=\"ltr\">40°</span>, צריך רק חצי ממנו. למקלחת אחת בדרך כלל לא צריך לחמם את כל הדוד עד <span dir=\"ltr\">60°</span>. בפועל זה לוקח קצת יותר, כי הדוד גם מאבד חום תוך כדי.": "Zeiten in Stunden und Minuten. Je <span dir=\"ltr\">10°</span> dauern etwa ein Viertel davon; hat das Wasser schon <span dir=\"ltr\">40°</span>, reicht also die Hälfte. Für eine einzelne Dusche muss meist nicht der ganze Speicher auf <span dir=\"ltr\">60°</span> erwärmt werden. In der Praxis dauert es etwas länger, weil der Speicher dabei auch Wärme verliert.",
+ "המקלחות בבית ארוכות או חמות ממה שחשבתי – כ-{0}% ממני כשאני חם.": "Zu Hause wird länger oder heißer geduscht, als ich dachte – etwa {0}% von mir, wenn ich heiß bin.",
+ "המקלחות של {0} ארוכות או חמות ממה שחשבתי – כ-{1}% ממני כשאני חם.": "{0} duscht länger oder heißer, als ich dachte – etwa {1}% von mir, wenn ich heiß bin.",
+ "אולי נשארו מהמקלחת הקודמת פחות מים חמים ממה שחשבתי, ואולי המים היו רק פושרים, וזה מרגיש קר למי שאוהב מקלחת חמה מאוד.": "Vielleicht blieb von der vorigen Dusche weniger warmes Wasser übrig, als ich dachte, vielleicht war das Wasser aber auch nur lauwarm – das fühlt sich kalt an, wenn man sehr heiß duscht.",
+ "אולי המקלחת הזאת הייתה ארוכה או חמה ממה שחשבתי, ואולי נשארו פחות מים חמים מהמקלחת הקודמת. עוד כמה מקלחות יעזרו לי להבין.": "Vielleicht war diese Dusche länger oder heißer, als ich dachte, vielleicht blieb aber auch von der vorigen weniger warmes Wasser übrig. Ein paar weitere Duschen helfen mir, das zu klären."
 }

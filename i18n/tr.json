@@ -430,7 +430,6 @@
  "<p><b>התקנה ב-Mac:</b> בתפריט \"קובץ\" בוחרים \"הוסף ל-Dock\".</p>": "<p><b>Mac’e kurulum:</b> “Dosya” menüsünden “Dock’a Ekle”yi seçin.</p>",
  "<p>הדפדפן הזה לא מתקין אתרים כאפליקציה. אפשר לפתוח את האתר ב-Chrome או ב-Edge ולהתקין משם – או לשמור אותו במועדפים.</p>": "<p>Bu tarayıcı siteleri uygulama olarak kuramıyor. Siteyi Chrome veya Edge’de açıp oradan kurun – ya da yer işaretlerine ekleyin.</p>",
  "<p><b>התקנה במחשב:</b> לוחצים על סמל ההתקנה בסוף שורת הכתובת, או בתפריט הדפדפן (⋮) ← \"התקנה\" / \"שמירה והתקנה\".</p>": "<p><b>Bilgisayara kurulum:</b> adres çubuğunun sonundaki kurulum simgesine tıklayın veya tarayıcı menüsünden (⋮) → “Yükle”.</p>",
- "המקלחות של {0} ארוכות ממה שחשבתי – כ-{1}% ממני כשאני חם.": "{0} sandığımdan uzun duş alıyor – sıcakken benden yaklaşık %{1} gidiyor.",
  "המקלחות של {0} קצרות ממה שחשבתי – כ-{1}% ממני כשאני חם.": "{0} sandığımdan kısa duş alıyor – sıcakken benden yaklaşık %{1} gidiyor.",
  "אני מתחמם מהשמש מהר יותר ממה שחשבתי.": "Güneşte sandığımdan hızlı ısınıyorum.",
  "אני מתחמם מהשמש לאט יותר ממה שחשבתי.": "Güneşte sandığımdan yavaş ısınıyorum.",
@@ -460,7 +459,6 @@
  "<p>מה נשאר עכשיו: <b>אין מים חמים</b> למי שעוד לא התקלח – צריך להדליק דוד.</p>": "<p>Şu an kalan: henüz duş almayanlar için <b>sıcak su yok</b> – rezistansı açmak gerekiyor.</p>",
  "מישהו לא מתקלח עכשיו? לוחצים על השם (לא בבית, כבר התקלח בבריכה…) – והחשבון מתעדכן.": "Şimdi duş almayacak biri mi var? İsmine dokunun (evde değil, havuzda duş aldı…) – hesap güncellenir.",
  "מישהו לא מתקלח הערב? לוחצים על השם (לא בבית, כבר התקלח בבריכה…) – והחשבון מתעדכן.": "Bu akşam duş almayacak biri mi var? İsmine dokunun (evde değil, havuzda duş aldı…) – hesap güncellenir.",
- "המקלחות בבית ארוכות ממה שחשבתי – כ-{0}% ממני כשאני חם.": "Evde duşlar sandığımdan uzun – sıcakken benden yaklaşık %{0} gidiyor.",
  "המקלחות בבית קצרות ממה שחשבתי – כ-{0}% ממני כשאני חם.": "Evde duşlar sandığımdan kısa – sıcakken benden yaklaşık %{0} gidiyor.",
  " · אתמול היה {0}": " · dün {0} idi",
  " · מחר יהיה {0}": " · yarın {0} olacak",
@@ -558,10 +556,12 @@
  "הופתעתי לטובה!": "Hoş bir sürpriz!",
  "חשבתי שלא יהיו מספיק מים חמים, והיו.": "Yeterli sıcak su olacağını düşünmemiştim, ama vardı.",
  "לקחתי את זה בחשבון. מקרה אחד משנה מעט, ואם זה יחזור – ההמלצות ישתנו יותר.": "Bunu hesaba kattım. Tek bir olay az şey değiştirir; tekrarlanırsa öneriler daha çok değişir.",
- "ייתכן שמי שהתקלח קודם ({0}) השתמש ביותר מים חמים ממה שחשבתי.": "Daha önce duş alan ({0}) sandığımdan daha çok sıcak su kullanmış olabilir.",
- "אולי המקלחת הזאת הייתה ארוכה ממה שחשבתי, ואולי דווקא מי שהתקלח קודם ({0}) השתמש ביותר מים חמים. עוד כמה מקלחות יעזרו לי להבין.": "Belki bu duş sandığımdan uzundu, belki de daha önce duş alan ({0}) daha çok sıcak su kullandı. Birkaç duş daha anlamama yardım eder.",
  "תוך כמה זמן דוד מתחמם בחשמל?": "Güneş enerjisi rezistansı kaç saatte ısıtır?",
  "בערך, לחימום של דוד מלא מ-<span dir=\"ltr\">20°</span> ל-<span dir=\"ltr\">60°</span> בחשמל בלבד. למשל, דוד של <span dir=\"ltr\">80</span> ליטר עם גוף חימום של <span dir=\"ltr\">2 kW</span> מתחמם תוך כשעה ו-<span dir=\"ltr\">50</span> דקות, ודוד של <span dir=\"ltr\">150</span> ליטר עם <span dir=\"ltr\">2.5 kW</span> תוך כשעתיים ו-<span dir=\"ltr\">45</span> דקות.": "Dolu bir depoyu yalnızca elektrikle <span dir=\"ltr\">20°</span> sıcaklıktan <span dir=\"ltr\">60°</span> sıcaklığa ısıtmak için yaklaşık süreler. Örneğin <span dir=\"ltr\">80</span> litrelik bir depo <span dir=\"ltr\">2 kW</span> rezistansla yaklaşık 1 saat <span dir=\"ltr\">50</span> dakikada, <span dir=\"ltr\">150</span> litrelik bir depo <span dir=\"ltr\">2.5 kW</span> rezistansla yaklaşık 2 saat <span dir=\"ltr\">45</span> dakikada ısınır.",
  "נפח הדוד": "Depo hacmi",
- "הזמנים בשעות ובדקות. כל <span dir=\"ltr\">10°</span> לוקחות בערך רבע מהזמן, אז אם המים כבר ב-<span dir=\"ltr\">40°</span>, צריך רק חצי ממנו. למקלחת אחת בדרך כלל לא צריך לחמם את כל הדוד עד <span dir=\"ltr\">60°</span>. בפועל זה לוקח קצת יותר, כי הדוד גם מאבד חום תוך כדי.": "Süreler saat ve dakika olarak verilmiştir. Her <span dir=\"ltr\">10°</span> bu sürenin yaklaşık dörtte birini alır; su zaten <span dir=\"ltr\">40°</span> ise yarısı yeter. Tek bir duş için genellikle deponun tamamını <span dir=\"ltr\">60°</span> sıcaklığa ısıtmak gerekmez. Depo bu sırada ısı da kaybettiği için gerçekte biraz daha uzun sürer."
+ "הזמנים בשעות ובדקות. כל <span dir=\"ltr\">10°</span> לוקחות בערך רבע מהזמן, אז אם המים כבר ב-<span dir=\"ltr\">40°</span>, צריך רק חצי ממנו. למקלחת אחת בדרך כלל לא צריך לחמם את כל הדוד עד <span dir=\"ltr\">60°</span>. בפועל זה לוקח קצת יותר, כי הדוד גם מאבד חום תוך כדי.": "Süreler saat ve dakika olarak verilmiştir. Her <span dir=\"ltr\">10°</span> bu sürenin yaklaşık dörtte birini alır; su zaten <span dir=\"ltr\">40°</span> ise yarısı yeter. Tek bir duş için genellikle deponun tamamını <span dir=\"ltr\">60°</span> sıcaklığa ısıtmak gerekmez. Depo bu sırada ısı da kaybettiği için gerçekte biraz daha uzun sürer.",
+ "המקלחות בבית ארוכות או חמות ממה שחשבתי – כ-{0}% ממני כשאני חם.": "Evde duşlar sandığımdan uzun veya sıcak – sıcakken benden yaklaşık %{0} gidiyor.",
+ "המקלחות של {0} ארוכות או חמות ממה שחשבתי – כ-{1}% ממני כשאני חם.": "{0} sandığımdan uzun veya sıcak duş alıyor – sıcakken benden yaklaşık %{1} gidiyor.",
+ "אולי נשארו מהמקלחת הקודמת פחות מים חמים ממה שחשבתי, ואולי המים היו רק פושרים, וזה מרגיש קר למי שאוהב מקלחת חמה מאוד.": "Belki önceki duştan sandığımdan az sıcak su kaldı, belki de su yalnızca ılıktı; çok sıcak duş sevenlere bu soğuk gelir.",
+ "אולי המקלחת הזאת הייתה ארוכה או חמה ממה שחשבתי, ואולי נשארו פחות מים חמים מהמקלחת הקודמת. עוד כמה מקלחות יעזרו לי להבין.": "Belki bu duş sandığımdan uzun veya sıcaktı, belki de önceki duştan daha az sıcak su kaldı. Birkaç duş daha anlamama yardım eder."
 }

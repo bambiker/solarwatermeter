@@ -857,7 +857,7 @@
     const parts = [];
     if (m && !unsure && before.liters !== need(m)) {
       const r = need(m) / before.liters;
-      if (r > 1.08) parts.push(isGeneric(m) ? $t`המקלחות בבית ארוכות ממה שחשבתי – כ-${share(m)}% ממני כשאני חם.` : $t`המקלחות של ${m.name} ארוכות ממה שחשבתי – כ-${share(m)}% ממני כשאני חם.`);
+      if (r > 1.08) parts.push(isGeneric(m) ? $t`המקלחות בבית ארוכות או חמות ממה שחשבתי – כ-${share(m)}% ממני כשאני חם.` : $t`המקלחות של ${m.name} ארוכות או חמות ממה שחשבתי – כ-${share(m)}% ממני כשאני חם.`);
       else if (r < 0.93) parts.push(isGeneric(m) ? $t`המקלחות בבית קצרות ממה שחשבתי – כ-${share(m)}% ממני כשאני חם.` : $t`המקלחות של ${m.name} קצרות ממה שחשבתי – כ-${share(m)}% ממני כשאני חם.`);
     }
     const se = cfg.eff / before.eff;
@@ -882,14 +882,13 @@
     const ran = r ? Math.round((l.t - r.t) / 60000) : 0;
     if (bad && r && r.min != null && ran < r.min - 2) return { h: $t`החימום עוד לא הסתיים`,
       p: $t`הדוד דלק רק ${ran} דק׳ מתוך ${r.min} כשהמקלחת התחילה. בפעם הבאה כדאי לחכות שכל הזמן יעבור.` };
-    // Too little water may be the doing of whoever showered before, who took more than was thought. With no hot water
-    // from the start it can't be this shower at all. Tested on simulated homes: with hot water floating on top, the
-    // model tends to put it on the later one, so it's said as a doubt
-    const first = [...new Set(fam.logs.filter(x => x.id !== l.id && x.member !== l.member && x.t <= l.t && l.t - x.t < 4 * HOUR && x.outcome !== 'none').map(x => x.member))]
-      .map(id => member(id)).filter(Boolean).map(x => esc(x.name)).join(', ');
-    const whose = !first ? '' : ' ' + (got === 'none' ? $t`ייתכן שמי שהתקלח קודם (${first}) השתמש ביותר מים חמים ממה שחשבתי.`
-      : $t`אולי המקלחת הזאת הייתה ארוכה ממה שחשבתי, ואולי דווקא מי שהתקלח קודם (${first}) השתמש ביותר מים חמים. עוד כמה מקלחות יעזרו לי להבין.`);
-    if (bad && expected === 'full') return { miss: true, unsure: !!first, h: $t`הפעם טעיתי, סליחה`,
+    // Too little water has more than one possible reason: this shower was longer or hotter than thought (some like it
+    // very hot in winter), or the one before it left less. Tested on simulated homes: with hot water floating on top,
+    // the model tends to put it on the later one. So both are said, as a doubt, and nobody is named
+    const first = fam.logs.some(x => x.id !== l.id && x.member !== l.member && x.t <= l.t && l.t - x.t < 4 * HOUR && x.outcome !== 'none');
+    const whose = !first ? '' : ' ' + (got === 'none' ? $t`אולי נשארו מהמקלחת הקודמת פחות מים חמים ממה שחשבתי, ואולי המים היו רק פושרים, וזה מרגיש קר למי שאוהב מקלחת חמה מאוד.`
+      : $t`אולי המקלחת הזאת הייתה ארוכה או חמה ממה שחשבתי, ואולי נשארו פחות מים חמים מהמקלחת הקודמת. עוד כמה מקלחות יעזרו לי להבין.`);
+    if (bad && expected === 'full') return { miss: true, unsure: first, h: $t`הפעם טעיתי, סליחה`,
       p: (got === 'none' ? $t`חשבתי שיהיו מים חמים, ולא היו.` : $t`חשבתי שהמים החמים יספיקו עד הסוף, והם נגמרו באמצע.`)
         + (r && got === 'none' ? ' ' + $t`כדאי גם לבדוק שהדוד באמת נדלק.` : '') + whose };
     if (bad) return { h: $t`זה מה שחששתי ממנו`, p: $t`לפי החישוב, לא היו אמורים להיות מספיק מים חמים.` };

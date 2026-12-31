@@ -430,7 +430,6 @@
  "<p><b>התקנה ב-Mac:</b> בתפריט \"קובץ\" בוחרים \"הוסף ל-Dock\".</p>": "<p><b>Instalar no Mac:</b> no menu “Arquivo”, escolha “Adicionar ao Dock”.</p>",
  "<p>הדפדפן הזה לא מתקין אתרים כאפליקציה. אפשר לפתוח את האתר ב-Chrome או ב-Edge ולהתקין משם – או לשמור אותו במועדפים.</p>": "<p>Este navegador não instala sites como apps. Abra o site no Chrome ou no Edge e instale por lá – ou salve nos favoritos.</p>",
  "<p><b>התקנה במחשב:</b> לוחצים על סמל ההתקנה בסוף שורת הכתובת, או בתפריט הדפדפן (⋮) ← \"התקנה\" / \"שמירה והתקנה\".</p>": "<p><b>Instalar no computador:</b> clique no ícone de instalar no fim da barra de endereço, ou no menu do navegador (⋮) → “Instalar”.</p>",
- "המקלחות של {0} ארוכות ממה שחשבתי – כ-{1}% ממני כשאני חם.": "Os banhos de {0} são mais longos do que eu pensava – cerca de {1}% de mim quando estou quente.",
  "המקלחות של {0} קצרות ממה שחשבתי – כ-{1}% ממני כשאני חם.": "Os banhos de {0} são mais curtos do que eu pensava – cerca de {1}% de mim quando estou quente.",
  "אני מתחמם מהשמש מהר יותר ממה שחשבתי.": "Eu esquento com o sol mais rápido do que pensava.",
  "אני מתחמם מהשמש לאט יותר ממה שחשבתי.": "Eu esquento com o sol mais devagar do que pensava.",
@@ -460,7 +459,6 @@
  "<p>מה נשאר עכשיו: <b>אין מים חמים</b> למי שעוד לא התקלח – צריך להדליק דוד.</p>": "<p>O que sobrou agora: <b>sem água quente</b> para quem ainda não tomou banho – precisa ligar a resistência.</p>",
  "מישהו לא מתקלח עכשיו? לוחצים על השם (לא בבית, כבר התקלח בבריכה…) – והחשבון מתעדכן.": "Alguém não vai tomar banho agora? Toque no nome (fora de casa, já tomou na piscina…) – e o cálculo se atualiza.",
  "מישהו לא מתקלח הערב? לוחצים על השם (לא בבית, כבר התקלח בבריכה…) – והחשבון מתעדכן.": "Alguém não vai tomar banho hoje à noite? Toque no nome (fora de casa, já tomou na piscina…) – e o cálculo se atualiza.",
- "המקלחות בבית ארוכות ממה שחשבתי – כ-{0}% ממני כשאני חם.": "Os banhos em casa são mais longos do que eu pensava – cerca de {0}% de mim quando estou quente.",
  "המקלחות בבית קצרות ממה שחשבתי – כ-{0}% ממני כשאני חם.": "Os banhos em casa são mais curtos do que eu pensava – cerca de {0}% de mim quando estou quente.",
  " · אתמול היה {0}": " · ontem foi {0}",
  " · מחר יהיה {0}": " · amanhã será {0}",
@@ -558,10 +556,12 @@
  "הופתעתי לטובה!": "Uma boa surpresa!",
  "חשבתי שלא יהיו מספיק מים חמים, והיו.": "Eu não esperava água quente suficiente, e houve.",
  "לקחתי את זה בחשבון. מקרה אחד משנה מעט, ואם זה יחזור – ההמלצות ישתנו יותר.": "Levei isso em conta. Um caso muda pouco; se acontecer de novo, as recomendações vão mudar mais.",
- "ייתכן שמי שהתקלח קודם ({0}) השתמש ביותר מים חמים ממה שחשבתי.": "Talvez quem tomou banho antes ({0}) tenha usado mais água quente do que eu pensava.",
- "אולי המקלחת הזאת הייתה ארוכה ממה שחשבתי, ואולי דווקא מי שהתקלח קודם ({0}) השתמש ביותר מים חמים. עוד כמה מקלחות יעזרו לי להבין.": "Talvez este banho tenha sido mais longo do que eu pensava, ou talvez quem tomou banho antes ({0}) tenha usado mais água quente. Mais alguns banhos vão me ajudar a entender.",
  "תוך כמה זמן דוד מתחמם בחשמל?": "Quanto tempo leva para aquecer um boiler elétrico?",
  "בערך, לחימום של דוד מלא מ-<span dir=\"ltr\">20°</span> ל-<span dir=\"ltr\">60°</span> בחשמל בלבד. למשל, דוד של <span dir=\"ltr\">80</span> ליטר עם גוף חימום של <span dir=\"ltr\">2 kW</span> מתחמם תוך כשעה ו-<span dir=\"ltr\">50</span> דקות, ודוד של <span dir=\"ltr\">150</span> ליטר עם <span dir=\"ltr\">2.5 kW</span> תוך כשעתיים ו-<span dir=\"ltr\">45</span> דקות.": "Tempo aproximado para aquecer um reservatório cheio de <span dir=\"ltr\">20°</span> a <span dir=\"ltr\">60°</span> só com eletricidade. Por exemplo, um reservatório de <span dir=\"ltr\">80</span> litros com resistência de <span dir=\"ltr\">2 kW</span> leva cerca de 1 hora e <span dir=\"ltr\">50</span> minutos, e um de <span dir=\"ltr\">150</span> litros com <span dir=\"ltr\">2.5 kW</span>, cerca de 2 horas e <span dir=\"ltr\">45</span> minutos.",
  "נפח הדוד": "Capacidade",
- "הזמנים בשעות ובדקות. כל <span dir=\"ltr\">10°</span> לוקחות בערך רבע מהזמן, אז אם המים כבר ב-<span dir=\"ltr\">40°</span>, צריך רק חצי ממנו. למקלחת אחת בדרך כלל לא צריך לחמם את כל הדוד עד <span dir=\"ltr\">60°</span>. בפועל זה לוקח קצת יותר, כי הדוד גם מאבד חום תוך כדי.": "Os tempos estão em horas e minutos. Cada <span dir=\"ltr\">10°</span> leva cerca de um quarto do tempo; se a água já está a <span dir=\"ltr\">40°</span>, basta a metade. Para um único banho, em geral não é preciso aquecer todo o reservatório a <span dir=\"ltr\">60°</span>. Na prática leva um pouco mais, porque o reservatório também perde calor enquanto isso."
+ "הזמנים בשעות ובדקות. כל <span dir=\"ltr\">10°</span> לוקחות בערך רבע מהזמן, אז אם המים כבר ב-<span dir=\"ltr\">40°</span>, צריך רק חצי ממנו. למקלחת אחת בדרך כלל לא צריך לחמם את כל הדוד עד <span dir=\"ltr\">60°</span>. בפועל זה לוקח קצת יותר, כי הדוד גם מאבד חום תוך כדי.": "Os tempos estão em horas e minutos. Cada <span dir=\"ltr\">10°</span> leva cerca de um quarto do tempo; se a água já está a <span dir=\"ltr\">40°</span>, basta a metade. Para um único banho, em geral não é preciso aquecer todo o reservatório a <span dir=\"ltr\">60°</span>. Na prática leva um pouco mais, porque o reservatório também perde calor enquanto isso.",
+ "המקלחות בבית ארוכות או חמות ממה שחשבתי – כ-{0}% ממני כשאני חם.": "Os banhos em casa são mais longos ou quentes do que eu pensava – cerca de {0}% de mim quando estou quente.",
+ "המקלחות של {0} ארוכות או חמות ממה שחשבתי – כ-{1}% ממני כשאני חם.": "Os banhos de {0} são mais longos ou quentes do que eu pensava – cerca de {1}% de mim quando estou quente.",
+ "אולי נשארו מהמקלחת הקודמת פחות מים חמים ממה שחשבתי, ואולי המים היו רק פושרים, וזה מרגיש קר למי שאוהב מקלחת חמה מאוד.": "Talvez o banho anterior tenha deixado menos água quente do que eu pensava, ou talvez a água estivesse só morna, o que parece frio para quem gosta de banho bem quente.",
+ "אולי המקלחת הזאת הייתה ארוכה או חמה ממה שחשבתי, ואולי נשארו פחות מים חמים מהמקלחת הקודמת. עוד כמה מקלחות יעזרו לי להבין.": "Talvez este banho tenha sido mais longo ou mais quente do que eu pensava, ou talvez o anterior tenha deixado menos água quente. Mais alguns banhos vão me ajudar a entender."
 }

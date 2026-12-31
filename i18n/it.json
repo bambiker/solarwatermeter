@@ -430,7 +430,6 @@
  "<p><b>התקנה ב-Mac:</b> בתפריט \"קובץ\" בוחרים \"הוסף ל-Dock\".</p>": "<p><b>Installare su Mac:</b> nel menu «File» scegliete «Aggiungi al Dock».</p>",
  "<p>הדפדפן הזה לא מתקין אתרים כאפליקציה. אפשר לפתוח את האתר ב-Chrome או ב-Edge ולהתקין משם – או לשמור אותו במועדפים.</p>": "<p>Questo browser non installa i siti come app. Aprite il sito in Chrome o Edge e installatelo da lì – oppure aggiungetelo ai preferiti.</p>",
  "<p><b>התקנה במחשב:</b> לוחצים על סמל ההתקנה בסוף שורת הכתובת, או בתפריט הדפדפן (⋮) ← \"התקנה\" / \"שמירה והתקנה\".</p>": "<p><b>Installare sul computer:</b> fate clic sull’icona di installazione in fondo alla barra degli indirizzi, oppure nel menu del browser (⋮) → «Installa».</p>",
- "המקלחות של {0} ארוכות ממה שחשבתי – כ-{1}% ממני כשאני חם.": "Le docce di {0} sono più lunghe di quanto pensassi – circa il {1}% di me quando sono caldo.",
  "המקלחות של {0} קצרות ממה שחשבתי – כ-{1}% ממני כשאני חם.": "Le docce di {0} sono più corte di quanto pensassi – circa il {1}% di me quando sono caldo.",
  "אני מתחמם מהשמש מהר יותר ממה שחשבתי.": "Al sole mi scaldo più in fretta di quanto pensassi.",
  "אני מתחמם מהשמש לאט יותר ממה שחשבתי.": "Al sole mi scaldo più lentamente di quanto pensassi.",
@@ -460,7 +459,6 @@
  "<p>מה נשאר עכשיו: <b>אין מים חמים</b> למי שעוד לא התקלח – צריך להדליק דוד.</p>": "<p>Cosa resta adesso: <b>niente acqua calda</b> per chi non ha ancora fatto la doccia – bisogna accendere la resistenza.</p>",
  "מישהו לא מתקלח עכשיו? לוחצים על השם (לא בבית, כבר התקלח בבריכה…) – והחשבון מתעדכן.": "Qualcuno non fa la doccia adesso? Toccate il nome (fuori casa, doccia già fatta in piscina…) – e il calcolo si aggiorna.",
  "מישהו לא מתקלח הערב? לוחצים על השם (לא בבית, כבר התקלח בבריכה…) – והחשבון מתעדכן.": "Qualcuno non fa la doccia stasera? Toccate il nome (fuori casa, doccia già fatta in piscina…) – e il calcolo si aggiorna.",
- "המקלחות בבית ארוכות ממה שחשבתי – כ-{0}% ממני כשאני חם.": "Le docce in casa sono più lunghe di quanto pensassi – circa il {0}% di me quando sono caldo.",
  "המקלחות בבית קצרות ממה שחשבתי – כ-{0}% ממני כשאני חם.": "Le docce in casa sono più brevi di quanto pensassi – circa il {0}% di me quando sono caldo.",
  " · אתמול היה {0}": " · ieri era {0}",
  " · מחר יהיה {0}": " · domani sarà {0}",
@@ -558,10 +556,12 @@
  "הופתעתי לטובה!": "Una bella sorpresa!",
  "חשבתי שלא יהיו מספיק מים חמים, והיו.": "Non mi aspettavo abbastanza acqua calda, e invece c’era.",
  "לקחתי את זה בחשבון. מקרה אחד משנה מעט, ואם זה יחזור – ההמלצות ישתנו יותר.": "Ne ho tenuto conto. Un caso cambia poco; se si ripete, i consigli cambieranno di più.",
- "ייתכן שמי שהתקלח קודם ({0}) השתמש ביותר מים חמים ממה שחשבתי.": "Forse chi ha fatto la doccia prima ({0}) ha usato più acqua calda di quanto pensassi.",
- "אולי המקלחת הזאת הייתה ארוכה ממה שחשבתי, ואולי דווקא מי שהתקלח קודם ({0}) השתמש ביותר מים חמים. עוד כמה מקלחות יעזרו לי להבין.": "Forse questa doccia è stata più lunga di quanto pensassi, o forse chi l’ha fatta prima ({0}) ha usato più acqua calda. Qualche altra doccia mi aiuterà a capire.",
  "תוך כמה זמן דוד מתחמם בחשמל?": "Quanto tempo impiega un boiler elettrico a scaldarsi?",
  "בערך, לחימום של דוד מלא מ-<span dir=\"ltr\">20°</span> ל-<span dir=\"ltr\">60°</span> בחשמל בלבד. למשל, דוד של <span dir=\"ltr\">80</span> ליטר עם גוף חימום של <span dir=\"ltr\">2 kW</span> מתחמם תוך כשעה ו-<span dir=\"ltr\">50</span> דקות, ודוד של <span dir=\"ltr\">150</span> ליטר עם <span dir=\"ltr\">2.5 kW</span> תוך כשעתיים ו-<span dir=\"ltr\">45</span> דקות.": "Tempi indicativi per scaldare un serbatoio pieno da <span dir=\"ltr\">20°</span> a <span dir=\"ltr\">60°</span> solo con l’elettricità. Per esempio, un boiler da <span dir=\"ltr\">80</span> litri con una resistenza da <span dir=\"ltr\">2 kW</span> impiega circa 1 ora e <span dir=\"ltr\">50</span> minuti, uno da <span dir=\"ltr\">150</span> litri con <span dir=\"ltr\">2.5 kW</span> circa 2 ore e <span dir=\"ltr\">45</span> minuti.",
  "נפח הדוד": "Capacità",
- "הזמנים בשעות ובדקות. כל <span dir=\"ltr\">10°</span> לוקחות בערך רבע מהזמן, אז אם המים כבר ב-<span dir=\"ltr\">40°</span>, צריך רק חצי ממנו. למקלחת אחת בדרך כלל לא צריך לחמם את כל הדוד עד <span dir=\"ltr\">60°</span>. בפועל זה לוקח קצת יותר, כי הדוד גם מאבד חום תוך כדי.": "I tempi sono in ore e minuti. Ogni <span dir=\"ltr\">10°</span> richiedono circa un quarto del tempo: se l’acqua è già a <span dir=\"ltr\">40°</span>, ne basta la metà. Per una sola doccia di solito non serve scaldare tutto il serbatoio a <span dir=\"ltr\">60°</span>. In pratica ci vuole un po’ di più, perché nel frattempo il serbatoio perde anche calore."
+ "הזמנים בשעות ובדקות. כל <span dir=\"ltr\">10°</span> לוקחות בערך רבע מהזמן, אז אם המים כבר ב-<span dir=\"ltr\">40°</span>, צריך רק חצי ממנו. למקלחת אחת בדרך כלל לא צריך לחמם את כל הדוד עד <span dir=\"ltr\">60°</span>. בפועל זה לוקח קצת יותר, כי הדוד גם מאבד חום תוך כדי.": "I tempi sono in ore e minuti. Ogni <span dir=\"ltr\">10°</span> richiedono circa un quarto del tempo: se l’acqua è già a <span dir=\"ltr\">40°</span>, ne basta la metà. Per una sola doccia di solito non serve scaldare tutto il serbatoio a <span dir=\"ltr\">60°</span>. In pratica ci vuole un po’ di più, perché nel frattempo il serbatoio perde anche calore.",
+ "המקלחות בבית ארוכות או חמות ממה שחשבתי – כ-{0}% ממני כשאני חם.": "Le docce in casa sono più lunghe o più calde di quanto pensassi – circa il {0}% di me quando sono caldo.",
+ "המקלחות של {0} ארוכות או חמות ממה שחשבתי – כ-{1}% ממני כשאני חם.": "Le docce di {0} sono più lunghe o più calde di quanto pensassi – circa il {1}% di me quando sono caldo.",
+ "אולי נשארו מהמקלחת הקודמת פחות מים חמים ממה שחשבתי, ואולי המים היו רק פושרים, וזה מרגיש קר למי שאוהב מקלחת חמה מאוד.": "Forse la doccia precedente ha lasciato meno acqua calda di quanto pensassi, o forse l’acqua era solo tiepida, e sembra fredda a chi ama la doccia molto calda.",
+ "אולי המקלחת הזאת הייתה ארוכה או חמה ממה שחשבתי, ואולי נשארו פחות מים חמים מהמקלחת הקודמת. עוד כמה מקלחות יעזרו לי להבין.": "Forse questa doccia è stata più lunga o più calda di quanto pensassi, o forse la precedente ha lasciato meno acqua calda. Qualche altra doccia mi aiuterà a capire."
 }
