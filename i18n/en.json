@@ -430,7 +430,6 @@
  "<p><b>התקנה ב-Mac:</b> בתפריט \"קובץ\" בוחרים \"הוסף ל-Dock\".</p>": "<p><b>Install on a Mac:</b> in the “File” menu choose “Add to Dock”.</p>",
  "<p>הדפדפן הזה לא מתקין אתרים כאפליקציה. אפשר לפתוח את האתר ב-Chrome או ב-Edge ולהתקין משם – או לשמור אותו במועדפים.</p>": "<p>This browser can’t install websites as apps. Open the site in Chrome or Edge and install it there – or just bookmark it.</p>",
  "<p><b>התקנה במחשב:</b> לוחצים על סמל ההתקנה בסוף שורת הכתובת, או בתפריט הדפדפן (⋮) ← \"התקנה\" / \"שמירה והתקנה\".</p>": "<p><b>Install on a computer:</b> click the install icon at the end of the address bar, or in the browser menu (⋮) → “Install” / “Save and share → Install”.</p>",
- "המקלחות של {0} ארוכות ממה שחשבתי – כ-{1}% ממני כשאני חם.": "{0}’s showers are longer than I thought – about {1}% of me when I’m hot.",
  "המקלחות של {0} קצרות ממה שחשבתי – כ-{1}% ממני כשאני חם.": "{0}’s showers are shorter than I thought – about {1}% of me when I’m hot.",
  "אני מתחמם מהשמש מהר יותר ממה שחשבתי.": "I heat up from the sun faster than I thought.",
  "אני מתחמם מהשמש לאט יותר ממה שחשבתי.": "I heat up from the sun slower than I thought.",
@@ -460,7 +459,6 @@
  "<p>מה נשאר עכשיו: <b>אין מים חמים</b> למי שעוד לא התקלח – צריך להדליק דוד.</p>": "<p>What’s left now: <b>no hot water</b> for whoever hasn’t showered yet – switch on the heater.</p>",
  "מישהו לא מתקלח עכשיו? לוחצים על השם (לא בבית, כבר התקלח בבריכה…) – והחשבון מתעדכן.": "Anyone not showering now? Tap their name (not home, already showered at the pool…) – and the forecast updates.",
  "מישהו לא מתקלח הערב? לוחצים על השם (לא בבית, כבר התקלח בבריכה…) – והחשבון מתעדכן.": "Anyone not showering tonight? Tap their name (not home, already showered at the pool…) – and the forecast updates.",
- "המקלחות בבית ארוכות ממה שחשבתי – כ-{0}% ממני כשאני חם.": "Showers at home are longer than I thought – about {0}% of me when I’m hot.",
  "המקלחות בבית קצרות ממה שחשבתי – כ-{0}% ממני כשאני חם.": "Showers at home are shorter than I thought – about {0}% of me when I’m hot.",
  " · אתמול היה {0}": " · yesterday was {0}",
  " · מחר יהיה {0}": " · tomorrow will be {0}",
@@ -558,10 +556,12 @@
  "הופתעתי לטובה!": "A pleasant surprise!",
  "חשבתי שלא יהיו מספיק מים חמים, והיו.": "I didn’t expect enough hot water, and there was.",
  "לקחתי את זה בחשבון. מקרה אחד משנה מעט, ואם זה יחזור – ההמלצות ישתנו יותר.": "I took it into account. One case changes little; if it happens again, my advice will change more.",
- "ייתכן שמי שהתקלח קודם ({0}) השתמש ביותר מים חמים ממה שחשבתי.": "Whoever showered before ({0}) may have used more hot water than I thought.",
- "אולי המקלחת הזאת הייתה ארוכה ממה שחשבתי, ואולי דווקא מי שהתקלח קודם ({0}) השתמש ביותר מים חמים. עוד כמה מקלחות יעזרו לי להבין.": "Maybe this shower was longer than I thought, or maybe whoever showered before ({0}) used more hot water. A few more showers will help me tell.",
  "תוך כמה זמן דוד מתחמם בחשמל?": "How long does an electric water heater take to heat up?",
  "בערך, לחימום של דוד מלא מ-<span dir=\"ltr\">20°</span> ל-<span dir=\"ltr\">60°</span> בחשמל בלבד. למשל, דוד של <span dir=\"ltr\">80</span> ליטר עם גוף חימום של <span dir=\"ltr\">2 kW</span> מתחמם תוך כשעה ו-<span dir=\"ltr\">50</span> דקות, ודוד של <span dir=\"ltr\">150</span> ליטר עם <span dir=\"ltr\">2.5 kW</span> תוך כשעתיים ו-<span dir=\"ltr\">45</span> דקות.": "Roughly, to heat a full tank from <span dir=\"ltr\">20°</span> to <span dir=\"ltr\">60°</span> with electricity only. For example, an <span dir=\"ltr\">80</span>-liter tank with a <span dir=\"ltr\">2 kW</span> element takes about 1 hour <span dir=\"ltr\">50</span> minutes, and a <span dir=\"ltr\">150</span>-liter tank with <span dir=\"ltr\">2.5 kW</span> takes about 2 hours <span dir=\"ltr\">45</span> minutes.",
  "נפח הדוד": "Tank size",
- "הזמנים בשעות ובדקות. כל <span dir=\"ltr\">10°</span> לוקחות בערך רבע מהזמן, אז אם המים כבר ב-<span dir=\"ltr\">40°</span>, צריך רק חצי ממנו. למקלחת אחת בדרך כלל לא צריך לחמם את כל הדוד עד <span dir=\"ltr\">60°</span>. בפועל זה לוקח קצת יותר, כי הדוד גם מאבד חום תוך כדי.": "Times are in hours and minutes. Every <span dir=\"ltr\">10°</span> takes about a quarter of the time, so if the water is already at <span dir=\"ltr\">40°</span>, you need only half. For a single shower you usually don’t need to heat the whole tank to <span dir=\"ltr\">60°</span>. In practice it takes a little longer, because the tank also loses heat along the way."
+ "הזמנים בשעות ובדקות. כל <span dir=\"ltr\">10°</span> לוקחות בערך רבע מהזמן, אז אם המים כבר ב-<span dir=\"ltr\">40°</span>, צריך רק חצי ממנו. למקלחת אחת בדרך כלל לא צריך לחמם את כל הדוד עד <span dir=\"ltr\">60°</span>. בפועל זה לוקח קצת יותר, כי הדוד גם מאבד חום תוך כדי.": "Times are in hours and minutes. Every <span dir=\"ltr\">10°</span> takes about a quarter of the time, so if the water is already at <span dir=\"ltr\">40°</span>, you need only half. For a single shower you usually don’t need to heat the whole tank to <span dir=\"ltr\">60°</span>. In practice it takes a little longer, because the tank also loses heat along the way.",
+ "המקלחות בבית ארוכות או חמות ממה שחשבתי – כ-{0}% ממני כשאני חם.": "Showers at home are longer or hotter than I thought – about {0}% of me when I’m hot.",
+ "המקלחות של {0} ארוכות או חמות ממה שחשבתי – כ-{1}% ממני כשאני חם.": "{0}’s showers are longer or hotter than I thought – about {1}% of me when I’m hot.",
+ "אולי נשארו מהמקלחת הקודמת פחות מים חמים ממה שחשבתי, ואולי המים היו רק פושרים, וזה מרגיש קר למי שאוהב מקלחת חמה מאוד.": "Maybe the previous shower left less hot water than I thought, or maybe the water was only lukewarm, which feels cold if you like a very hot shower.",
+ "אולי המקלחת הזאת הייתה ארוכה או חמה ממה שחשבתי, ואולי נשארו פחות מים חמים מהמקלחת הקודמת. עוד כמה מקלחות יעזרו לי להבין.": "Maybe this shower was longer or hotter than I thought, or maybe the previous one left less hot water. A few more showers will help me tell."
 }
