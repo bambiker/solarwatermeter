@@ -1832,6 +1832,22 @@
   "ctx": "faq.html: <p>"
  },
  {
+  "key": "תוך כמה זמן דוד מתחמם בחשמל?",
+  "ctx": "faq.html: <summary>"
+ },
+ {
+  "key": "בערך, לחימום של דוד מלא מ-<span dir=\"ltr\">20°</span> ל-<span dir=\"ltr\">60°</span> בחשמל בלבד. למשל, דוד של <span dir=\"ltr\">80</span> ליטר עם גוף חימום של <span dir=\"ltr\">2 kW</span> מתחמם תוך כשעה ו-<span dir=\"ltr\">50</span> דקות, ודוד של <span dir=\"ltr\">150</span> ליטר עם <span dir=\"ltr\">2.5 kW</span> תוך כשעתיים ו-<span dir=\"ltr\">45</span> דקות.",
+  "ctx": "faq.html: <p>"
+ },
+ {
+  "key": "נפח הדוד",
+  "ctx": "faq.html: <th>"
+ },
+ {
+  "key": "הזמנים בשעות ובדקות. כל <span dir=\"ltr\">10°</span> לוקחות בערך רבע מהזמן, אז אם המים כבר ב-<span dir=\"ltr\">40°</span>, צריך רק חצי ממנו. למקלחת אחת בדרך כלל לא צריך לחמם את כל הדוד עד <span dir=\"ltr\">60°</span>. בפועל זה לוקח קצת יותר, כי הדוד גם מאבד חום תוך כדי.",
+  "ctx": "faq.html: <p>"
+ },
+ {
   "key": "כמה עולה להדליק את הדוד?",
   "ctx": "faq.html: <summary>"
  },
